@@ -95,6 +95,8 @@ npx convex dev --once  # push the Convex schema to the dev deployment
 
 ## Deploy notes
 
+- The Vercel project is connected to this repo. A merge to `main` deploys production. No other
+  branch deploys, and a pull request gets no preview.
 - The Vercel build command is `npx convex deploy --cmd 'npm run build'`. With `--cmd`, the
   site is built before the Convex functions are pushed. That is safe only while no page calls
   Convex during the build. If a page ever does, deploy Convex first
