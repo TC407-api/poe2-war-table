@@ -21,6 +21,12 @@ export type SourceKind = z.infer<typeof SourceKind>;
 export const Id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id must be kebab-case");
 
 /**
+ * A link stored in the data. Only https is accepted, so a data file can never
+ * carry a `javascript:` or other script link into a page.
+ */
+export const HttpsUrl = z.url({ protocol: /^https$/ });
+
+/**
  * A value with its source. Every number and every game fact uses this.
  * A null value means "not known yet"; the UI shows it as unknown.
  */
@@ -28,7 +34,7 @@ export function sourced<T extends z.ZodType>(value: T) {
   return z.strictObject({
     value: value.nullable(),
     source: SourceKind,
-    ref: z.url().optional(),
+    ref: HttpsUrl.optional(),
     note: z.string().min(1).optional(),
   });
 }
@@ -67,7 +73,7 @@ const entityBase = {
   id: Id,
   name: z.string().min(1),
   source: SourceKind,
-  ref: z.url().optional(),
+  ref: HttpsUrl.optional(),
 };
 
 const BuildingRequirement = z.strictObject({
@@ -83,7 +89,7 @@ export const PatchInfo = z.strictObject({
   gameVersion: z.string().min(1).nullable(),
   league: z.string().min(1),
   createdAt: z.iso.date(),
-  sources: z.array(z.url()),
+  sources: z.array(HttpsUrl),
 });
 export type PatchInfo = z.infer<typeof PatchInfo>;
 
@@ -155,7 +161,7 @@ export const Counter = z.strictObject({
   strong: EntityRef,
   weak: EntityRef,
   source: SourceKind,
-  ref: z.url().optional(),
+  ref: HttpsUrl.optional(),
   note: z.string().min(1).optional(),
 });
 export type Counter = z.infer<typeof Counter>;

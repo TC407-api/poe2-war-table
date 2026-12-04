@@ -16,11 +16,19 @@ Wraeclast league (launch: Friday, December 11, 2026 PST). Public repo: `TC407-ap
 - The app never reads the game client or its files, and never calls GGG's internal site APIs.
 - No GGG logos or art. Every page's footer says: "War Table is a fan-made tool and is not
   affiliated with or endorsed by Grinding Gear Games."
+- Security comes first: many players may use this site every day. Never add a login, and never
+  ask for or store a Path of Exile account name, password, session cookie, token or any other
+  credential. Load no third-party scripts, ads or trackers. Treat share links and submitted
+  records as untrusted input: validate with the schema, cap sizes, never render as HTML.
+  Links in data must be `https` (`HttpsUrl`). Keep the security headers in `next.config.ts`.
+  See `SECURITY.md`.
 - Never print, echo, log or commit a secret. The Convex deploy key lives only in Vercel.
 - Vercel preview deployments stay off (`previewDeploymentsDisabled` on the project, and
   `git.deploymentEnabled` in `vercel.json`). Production deploys from `main` only.
 - This repo is public. No workflow may run on a self-hosted runner, because an outside pull
-  request would then run its code on that machine. CI uses `ubuntu-latest` only.
+  request would then run its code on that machine. CI uses `ubuntu-latest` only, with a
+  read-only token, no secrets, no remote reusable workflows, and actions pinned to commit SHAs.
+  (The Millwright repo carrier refuses a repo whose pull-request CI breaks any of these.)
 - Work on a branch and open a pull request. Don't commit to `main` directly.
 
 ## Stack

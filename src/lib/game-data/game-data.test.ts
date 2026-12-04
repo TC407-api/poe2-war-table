@@ -41,6 +41,13 @@ describe("the schema", () => {
     expect(Rules.safeParse(rules).success).toBe(false);
   });
 
+  it("accepts only https links", () => {
+    const withRef = (ref: string) => SourcedNumber.safeParse({ value: 1, source: "preview", ref });
+    expect(withRef("https://example.com/page").success).toBe(true);
+    expect(withRef("http://example.com/page").success).toBe(false);
+    expect(withRef("javascript:alert(1)").success).toBe(false);
+  });
+
   it("rejects a source kind it does not know", () => {
     expect(SourcedNumber.safeParse({ value: 1, source: "rumour" }).success).toBe(false);
   });

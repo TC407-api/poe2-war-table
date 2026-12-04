@@ -42,6 +42,10 @@ export default function AboutPage() {
           ))}
         </ul>
         <p>
+          War Table has no login and never asks for your Path of Exile account, password or session
+          cookie.
+        </p>
+        <p>
           War Table never reads the game client or its files, and never calls Grinding Gear Games&apos;
           internal site APIs.
         </p>
