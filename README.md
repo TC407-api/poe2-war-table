@@ -8,6 +8,8 @@ The league launches on Friday, December 11, 2026 (PST). Until then every number 
 is **preview data**, taken from public announcements and coverage. Anything not announced is
 shown as "unknown". Nothing is guessed.
 
+The live site is https://poe2-war-table.vercel.app.
+
 ## Run it
 
 You need Node 24 (see `.nvmrc`) and npm.
