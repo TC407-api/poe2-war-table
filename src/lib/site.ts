@@ -11,5 +11,7 @@ export const REPO_URL = "https://github.com/TC407-api/poe2-war-table";
 
 export const NAV_LINKS = [
   { href: "/codex", label: "Codex" },
+  { href: "/counters", label: "Counters" },
+  { href: "/plan", label: "Plan" },
   { href: "/about", label: "About" },
 ] as const;
