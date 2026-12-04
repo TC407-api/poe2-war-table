@@ -1,0 +1,172 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { patchIndex } from "@/lib/game-data";
+import type { Patch } from "@/lib/game-data/schema";
+import type { PlanState } from "@/lib/game-data/share-state";
+import { adviseAgainst, findWeaknesses } from "@/lib/planner/counters";
+import { PLAN_PARAM } from "@/lib/planner/share-url";
+import {
+  formatCostTotal,
+  formatTroopTotal,
+  totalArmyCosts,
+  totalStrongholdCosts,
+  totalTroopsProduced,
+} from "@/lib/planner/totals";
+import { AdviceList, WeaknessList } from "./counter-advice";
+import { fieldClass, PickList } from "./pick-list";
+import { armyGroups, armyPicks, editArmy, editEnemy, enemyGroups, enemyPicks } from "./plan-options";
+import { StrongholdSection } from "./stronghold-section";
+import { planToParam, usePlanUrl } from "./use-plan-url";
+
+const NO_BUILDING_DATA = "building data arrives with the patch";
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="font-heading text-xl font-semibold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+/** Lines shown above a plan: an unreadable link, or a plan pinned to older data. */
+export function PlanNotices({ patch, unreadable }: { patch: Patch; unreadable: boolean }) {
+  const current = patchIndex.patches.find((p) => p.id === patchIndex.current);
+  return (
+    <>
+      {unreadable ? (
+        <p role="alert" className="rounded-md border px-3 py-2 text-sm">
+          This link couldn&apos;t be read, so here is an empty plan.
+        </p>
+      ) : null}
+      {patch.patch.id !== patchIndex.current ? (
+        <p className="rounded-md border px-3 py-2 text-sm">
+          This plan uses older data ({patch.patch.label}). The current data is {current?.label}.
+        </p>
+      ) : null}
+    </>
+  );
+}
+
+function CopyLinkButton({ plan }: { plan: PlanState }) {
+  const pathname = usePathname();
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const copy = async () => {
+    try {
+      const param = await planToParam(plan);
+      const query = param ? `?${PLAN_PARAM}=${param}` : "";
+      await navigator.clipboard.writeText(`${window.location.origin}${pathname}${query}`);
+      setStatus("copied");
+    } catch {
+      setStatus("failed");
+    }
+  };
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button type="button" onClick={copy}>
+        Copy link
+      </Button>
+      <span role="status" className="text-sm text-muted-foreground">
+        {status === "copied" ? "Link copied." : null}
+        {status === "failed" ? "Couldn't copy. Copy the address from your browser instead." : null}
+      </span>
+    </div>
+  );
+}
+
+function Totals({ patch, plan }: { patch: Patch; plan: PlanState }) {
+  const army = totalArmyCosts(patch, plan.army);
+  const troops = totalTroopsProduced(patch, plan.stronghold);
+  const hasBuildingData = patch.buildings.length + patch.upgrades.length > 0;
+  return (
+    <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">
+      <dt className="font-medium">Army, to recruit</dt>
+      <dd>{formatCostTotal(army.recruit)}</dd>
+      <dt className="font-medium">Army, to fight</dt>
+      <dd>{formatCostTotal(army.fight)}</dd>
+      <dt className="font-medium">Stronghold</dt>
+      <dd>{hasBuildingData ? formatCostTotal(totalStrongholdCosts(patch, plan)) : NO_BUILDING_DATA}</dd>
+      <dt className="font-medium">Troops produced</dt>
+      <dd>
+        {hasBuildingData
+          ? troops.length > 0
+            ? troops.map(formatTroopTotal).join("; ")
+            : "none"
+          : NO_BUILDING_DATA}
+      </dd>
+    </dl>
+  );
+}
+
+/** The planner. The plan lives in the URL, so every change here rewrites the link. */
+export function PlanEditor() {
+  const { view, update } = usePlanUrl();
+  if (!view) return <p className="text-sm text-muted-foreground">Loading the plan…</p>;
+  const { plan, patch, unreadable } = view;
+
+  return (
+    <div className="flex flex-col gap-10">
+      <PlanNotices patch={patch} unreadable={unreadable} />
+
+      <Section title="Faction">
+        <label className="flex flex-col gap-1 text-sm font-medium">
+          Your faction
+          <select
+            className={`${fieldClass} w-fit`}
+            value={plan.factionId ?? ""}
+            onChange={(e) => update({ ...plan, factionId: e.target.value || null })}
+          >
+            <option value="">Not picked yet</option>
+            {patch.factions.map((faction) => (
+              <option key={faction.id} value={faction.id}>
+                {faction.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      </Section>
+
+      <Section title="Your army">
+        <PickList
+          label="Add a unit"
+          groups={armyGroups(patch, plan.factionId)}
+          picks={armyPicks(patch, plan.army)}
+          emptyText="No units yet."
+          onAdd={(id) => update({ ...plan, army: editArmy(plan.army, id, 1) })}
+          onCount={(id, count) => update({ ...plan, army: editArmy(plan.army, id, count) })}
+          onRemove={(id) => update({ ...plan, army: editArmy(plan.army, id, null) })}
+        />
+      </Section>
+
+      <Section title="The enemy">
+        <PickList
+          label="Add an enemy unit or class"
+          groups={enemyGroups(patch)}
+          picks={enemyPicks(patch, plan.enemy)}
+          emptyText="No enemies yet."
+          onAdd={(value) => update({ ...plan, enemy: editEnemy(plan.enemy, value, 1) })}
+          onCount={(value, count) => update({ ...plan, enemy: editEnemy(plan.enemy, value, count) })}
+          onRemove={(value) => update({ ...plan, enemy: editEnemy(plan.enemy, value, null) })}
+        />
+      </Section>
+
+      <Section title="Stronghold">
+        <StrongholdSection patch={patch} plan={plan} onChange={update} />
+      </Section>
+
+      <Section title="Counter advice">
+        <AdviceList advice={adviseAgainst(patch, plan.enemy)} />
+        <WeaknessList matchups={findWeaknesses(patch, plan.army.map((a) => a.unitId))} />
+      </Section>
+
+      <Section title="Costs">
+        <Totals patch={patch} plan={plan} />
+      </Section>
+
+      <CopyLinkButton plan={plan} />
+    </div>
+  );
+}

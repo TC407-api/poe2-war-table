@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { CounterChart } from "@/components/plan/counter-chart";
+import { getCurrentPatch } from "@/lib/game-data";
+import { entityName } from "@/lib/game-data/format";
+
+export const metadata: Metadata = { title: "Counters" };
+
+export default function CountersPage() {
+  const patch = getCurrentPatch();
+  return (
+    <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-2">
+        <h1 className="font-heading text-3xl font-semibold">Counters</h1>
+        <p className="text-muted-foreground">
+          Pick the enemies you face to see what to field against them, and where each counter comes
+          from.
+        </p>
+      </div>
+
+      <Suspense fallback={<p className="text-sm text-muted-foreground">Loading…</p>}>
+        <CounterChart />
+      </Suspense>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="font-heading text-xl font-semibold">Every known counter</h2>
+        <p className="text-sm text-muted-foreground">{patch.patch.label}</p>
+        {patch.counters.length === 0 ? (
+          <p className="text-sm">No known counter yet.</p>
+        ) : (
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b">
+                <th className="py-2 pr-4 font-medium">Field</th>
+                <th className="py-2 pr-4 font-medium">Against</th>
+                <th className="py-2 pr-4 font-medium">Source</th>
+                <th className="py-2 font-medium">Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {patch.counters.map((counter) => (
+                <tr key={counter.id} className="border-b">
+                  <td className="py-2 pr-4">{entityName(patch, counter.strong)}</td>
+                  <td className="py-2 pr-4">{entityName(patch, counter.weak)}</td>
+                  <td className="py-2 pr-4">{counter.source}</td>
+                  <td className="py-2 text-muted-foreground">{counter.note ?? ""}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+    </div>
+  );
+}

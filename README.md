@@ -3,6 +3,8 @@
 War Table is a free, open-source web planner for armies and strongholds in Path of Exile 2's
 Conquerors of Wraeclast league. It lists the units, unit classes and counters that are known,
 shows what to field against an enemy, and lets you build a plan and share it as a link.
+A plan is stored in its link, not on a server, and War Table has no login: it never asks
+for your Path of Exile account, password or session cookie (see [SECURITY.md](SECURITY.md)).
 
 The league launches on Friday, December 11, 2026 (PST). Until then every number in War Table
 is **preview data**, taken from public announcements and coverage. Anything not announced is

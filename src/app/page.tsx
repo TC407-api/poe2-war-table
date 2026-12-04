@@ -22,6 +22,16 @@ export default function HomePage() {
           </Link>
         </li>
         <li>
+          <Link href="/counters" className="underline underline-offset-4">
+            Counters
+          </Link>
+        </li>
+        <li>
+          <Link href="/plan" className="underline underline-offset-4">
+            Plan
+          </Link>
+        </li>
+        <li>
           <Link href="/about" className="underline underline-offset-4">
             About
           </Link>
