@@ -1,0 +1,74 @@
+[
+  {
+    "id": "siege-engine",
+    "name": "Siege engine",
+    "source": "preview",
+    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+    "factionId": null,
+    "classIds": [],
+    "role": {
+      "value": null,
+      "source": "preview",
+      "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+      "note": "faction and recruitment not announced"
+    },
+    "playerRecruitable": {
+      "value": null,
+      "source": "preview",
+      "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+      "note": "faction and recruitment not announced"
+    },
+    "recruitCost": [],
+    "fightCost": [],
+    "stats": {},
+    "producedBy": []
+  },
+  {
+    "id": "war-elephant",
+    "name": "War elephant",
+    "source": "preview",
+    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+    "factionId": null,
+    "classIds": [],
+    "role": {
+      "value": null,
+      "source": "preview",
+      "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+      "note": "faction and recruitment not announced"
+    },
+    "playerRecruitable": {
+      "value": null,
+      "source": "preview",
+      "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+      "note": "faction and recruitment not announced"
+    },
+    "recruitCost": [],
+    "fightCost": [],
+    "stats": {},
+    "producedBy": []
+  },
+  {
+    "id": "two-headed-chimera",
+    "name": "Two-headed Chimera",
+    "source": "preview",
+    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+    "factionId": null,
+    "classIds": [],
+    "role": {
+      "value": null,
+      "source": "preview",
+      "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+      "note": "faction and recruitment not announced"
+    },
+    "playerRecruitable": {
+      "value": null,
+      "source": "preview",
+      "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+      "note": "faction and recruitment not announced"
+    },
+    "recruitCost": [],
+    "fightCost": [],
+    "stats": {},
+    "producedBy": []
+  }
+]

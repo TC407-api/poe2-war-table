@@ -37,7 +37,7 @@ the schema and checks that every reference points at something in the same patch
 Game data lives in `data/patches/<patchId>/*.json`. Every value records where it came from:
 
 - **preview**: announcements by Grinding Gear Games and press coverage of them.
-- **datamined**: exports from [RePoE](https://github.com/repoe-fork/repoe) and
+- **datamined**: exports from [RePoE](https://github.com/repoe-fork/poe2) and
   [poe2db](https://poe2db.tw), from patch day.
 - **verified**: checked in the game.
 - **community**: player reports and corrections.

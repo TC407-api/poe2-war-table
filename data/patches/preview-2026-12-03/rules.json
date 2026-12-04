@@ -1,0 +1,110 @@
+{
+  "castleCount": {
+    "value": 100,
+    "source": "preview",
+    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+    "note": "Some coverage says \"over 100\"."
+  },
+  "maxCommanders": {
+    "value": 3,
+    "source": "preview",
+    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1"
+  },
+  "campaignBattles": {
+    "value": 23,
+    "source": "preview",
+    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1"
+  },
+  "newPointsOfInterest": {
+    "value": 70,
+    "source": "preview",
+    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+    "note": "over 70"
+  },
+  "buildingsAndUpgradesPerFaction": {
+    "value": 20,
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
+    "note": "over 20, upgrades included"
+  },
+  "castleDifficultyScalesWithHoldings": {
+    "value": true,
+    "source": "preview",
+    "ref": "https://outputlag.com/news/path-of-exile-2-1-0-league-pits-factions-against-each-other-for-100-shared-castles/",
+    "note": "Taking more castles gets harder the more your faction already holds"
+  },
+  "factionSwitch": {
+    "cost": {
+      "value": null,
+      "source": "preview",
+      "ref": "https://expcarry.com/poe-2-conquerors-factions-guide",
+      "note": "GGG has discussed a cost to switch factions but hasn't confirmed it."
+    },
+    "cooldownHours": {
+      "value": null,
+      "source": "preview",
+      "ref": "https://expcarry.com/poe-2-conquerors-factions-guide",
+      "note": "An 8-hour cooldown is rumoured and unconfirmed."
+    }
+  },
+  "castleRewards": [
+    {
+      "kind": "itemRarity",
+      "appliesTo": "holder",
+      "amount": {
+        "value": null,
+        "source": "preview",
+        "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
+        "note": "significant bonus"
+      }
+    },
+    {
+      "kind": "itemRarity",
+      "appliesTo": "faction",
+      "amount": {
+        "value": null,
+        "source": "preview",
+        "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
+        "note": "smaller bonus"
+      }
+    },
+    {
+      "kind": "huntingGrounds",
+      "appliesTo": "holder",
+      "amount": {
+        "value": null,
+        "source": "preview",
+        "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+        "note": "access to special Hunting Grounds"
+      }
+    }
+  ],
+  "commanderRules": {
+    "returnsItems": {
+      "value": true,
+      "source": "preview",
+      "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+    },
+    "keepsGold": {
+      "value": true,
+      "source": "preview",
+      "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+    },
+    "consumes": {
+      "value": [
+        "troops",
+        "Waystones"
+      ],
+      "source": "preview",
+      "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+    },
+    "durationDependsOn": {
+      "value": [
+        "map difficulty",
+        "distance"
+      ],
+      "source": "preview",
+      "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "knight-beats-undead",
+    "strong": {
+      "kind": "unitClass",
+      "id": "knight"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "undead"
+    },
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
+    "note": "Knight is strong against Undead."
+  },
+  {
+    "id": "shield-beats-archer",
+    "strong": {
+      "kind": "unitClass",
+      "id": "shield"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "archer"
+    },
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
+    "note": "Shield is strong against Archer."
+  }
+]
