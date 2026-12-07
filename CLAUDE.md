@@ -74,9 +74,10 @@ data/patches/<patchId>/*.json      one file per entity type
 ```
 data/patches/                 game data, one folder per patch
 scripts/validate-data.ts      schema and reference check for every patch folder
-src/app/                      pages: /, /codex, /counters, /plan, /about
+src/app/                      pages: /, /codex, /counters, /compare, /plan, /about
 src/components/               shared components; ui/ holds shadcn components
 src/components/plan/          client components for /counters and /plan; the plan lives in the URL
+src/components/compare/       the faction table and cards for /compare
 src/lib/game-data/            schema, share-link state, reference checks, patch registry
 src/lib/planner/              pure planner logic: counters, totals, share-url; each takes the patch
 src/lib/planner/__fixtures__/ made-up patches for tests only; never put fixtures in data/patches

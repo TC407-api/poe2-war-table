@@ -1,12 +1,47 @@
-import { formatSourced, type Showable } from "@/lib/game-data/format";
-import type { Sourced } from "@/lib/game-data/schema";
+import { Fragment } from "react";
+import { SourceBadge } from "@/components/source-badge";
+import { formatValue, type Showable } from "@/lib/game-data/format";
+import type { Cost, Patch, Sourced } from "@/lib/game-data/schema";
 
-/** A value with its source label as plain text, followed by its note if it has one. */
-export function SourcedValue({ sourced }: { sourced: Sourced<Showable> }) {
+/**
+ * A value with its source badge, followed by its note if it has one. `unit`
+ * goes after a known value, as in "8 hours".
+ */
+export function SourcedValue({ sourced, unit }: { sourced: Sourced<Showable>; unit?: string }) {
+  const text = formatValue(sourced.value);
   return (
     <>
-      {formatSourced(sourced)}
+      {sourced.value !== null && unit ? `${text} ${unit}` : text}{" "}
+      <SourceBadge source={sourced.source} sourceRef={sourced.ref} />
       {sourced.note ? <span className="text-muted-foreground"> · {sourced.note}</span> : null}
+    </>
+  );
+}
+
+/** "100 Gold [Preview], ...". An empty cost list means the cost is not known yet. */
+export function CostList({ patch, costs }: { patch: Patch; costs: Cost[] }) {
+  if (costs.length === 0) return <>unknown</>;
+  return (
+    <>
+      {costs.map((cost, index) => {
+        const resource = patch.resources.find((r) => r.id === cost.resourceId);
+        return (
+          <Fragment key={cost.resourceId}>
+            {index > 0 ? ", " : null}
+            {formatValue(cost.amount.value)} {resource?.name ?? cost.resourceId}{" "}
+            <SourceBadge
+              source={cost.amount.source}
+              sourceRef={cost.amount.ref}
+            />
+            {cost.amount.note ? (
+              <span className="text-muted-foreground">
+                {" "}
+                · {cost.amount.note}
+              </span>
+            ) : null}
+          </Fragment>
+        );
+      })}
     </>
   );
 }

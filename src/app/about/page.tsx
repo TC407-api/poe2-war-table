@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SourceDescriptions } from "@/components/source-badge";
 import { getCurrentPatch } from "@/lib/game-data";
 import { DISCLAIMER, REPO_URL } from "@/lib/site";
 
@@ -31,6 +32,8 @@ export default function AboutPage() {
           Every value is labelled with its source: preview, datamined, verified or community. A value
           that is not known yet is shown as unknown. Nothing is guessed.
         </p>
+        <h3 className="font-heading text-lg font-medium">What the labels mean</h3>
+        <SourceDescriptions />
         <p>The current data ({patch.label}) was built from these pages:</p>
         <ul className="flex list-disc flex-col gap-1 pl-6">
           {patch.sources.map((url) => (

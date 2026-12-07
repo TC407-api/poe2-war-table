@@ -8,7 +8,7 @@ export type PickGroup = { label: string; options: PickOption[] };
 export type Pick = { value: string; label: string; count: number };
 
 export const fieldClass =
-  "h-9 rounded-md border border-input bg-background px-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "h-11 rounded-md border border-input bg-background px-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-9 sm:text-sm";
 
 type Props = {
   label: string;
@@ -36,10 +36,10 @@ export function PickList({ label, groups, picks, showCounts = true, emptyText, .
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-end gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-end">
         <label htmlFor={id} className="flex flex-col gap-1 text-sm font-medium">
           {label}
-          <select id={id} className={fieldClass} value={selected} onChange={(e) => setSelected(e.target.value)}>
+          <select id={id} className={`${fieldClass} w-full sm:w-auto`} value={selected} onChange={(e) => setSelected(e.target.value)}>
             <option value="">Choose…</option>
             {groups.map((group) => (
               <optgroup key={group.label} label={group.label}>
@@ -55,6 +55,7 @@ export function PickList({ label, groups, picks, showCounts = true, emptyText, .
         <Button
           type="button"
           variant="outline"
+          className="w-full sm:w-auto"
           disabled={!canAdd}
           onClick={() => {
             on.onAdd(selected);
@@ -73,6 +74,8 @@ export function PickList({ label, groups, picks, showCounts = true, emptyText, .
               {showCounts ? (
                 <input
                   type="number"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
                   min={1}
                   max={9999}
                   aria-label={`How many ${pick.label}`}

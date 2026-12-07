@@ -12,6 +12,12 @@ export const REPO_URL = "https://github.com/TC407-api/poe2-war-table";
 export const NAV_LINKS = [
   { href: "/codex", label: "Codex" },
   { href: "/counters", label: "Counters" },
+  { href: "/compare", label: "Compare" },
   { href: "/plan", label: "Plan" },
   { href: "/about", label: "About" },
 ] as const;
+
+/** The anchor of a unit on the codex page, so other pages can link to it. */
+export function unitAnchor(unitId: string): string {
+  return `unit-${unitId}`;
+}

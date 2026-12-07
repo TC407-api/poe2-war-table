@@ -1,11 +1,13 @@
+import { SourceBadge } from "@/components/source-badge";
 import type { Advice, CounterMatch, UnitMatchups } from "@/lib/planner/counters";
 
-/** "Knight (preview) · units: Paladin · note", all as plain text. */
+/** "Knight [Preview] · units: Paladin · note". */
 function MatchLine({ match }: { match: CounterMatch }) {
   const units = match.other.kind === "unitClass" ? match.units.map((u) => u.name) : [];
   return (
     <>
-      <span className="font-medium">{match.otherName}</span> ({match.counter.source})
+      <span className="font-medium">{match.otherName}</span>{" "}
+      <SourceBadge source={match.counter.source} sourceRef={match.counter.ref} />
       {units.length > 0 ? <> · units: {units.join(", ")}</> : null}
       {match.counter.note ? <span className="text-muted-foreground"> · {match.counter.note}</span> : null}
     </>
