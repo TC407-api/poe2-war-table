@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { patchIndex } from "@/lib/game-data";
 import type { Patch } from "@/lib/game-data/schema";
@@ -51,27 +51,63 @@ export function PlanNotices({ patch, unreadable }: { patch: Patch; unreadable: b
   );
 }
 
-function CopyLinkButton({ plan }: { plan: PlanState }) {
+async function planUrl(plan: PlanState, pathname: string): Promise<string> {
+  const param = await planToParam(plan);
+  const query = param ? `?${PLAN_PARAM}=${param}` : "";
+  return `${window.location.origin}${pathname}${query}`;
+}
+
+const noSubscription = () => () => {};
+const browserCanShare = () => typeof navigator.share === "function";
+
+type ShareStatus = "idle" | "copied" | "failed" | "shareFailed";
+
+const STATUS_TEXT: Record<ShareStatus, string | null> = {
+  idle: null,
+  copied: "Link copied.",
+  failed: "Couldn't copy. Copy the address from your browser instead.",
+  shareFailed: "Couldn't share. Use Copy link instead.",
+};
+
+/**
+ * Copy link, and Share where the browser offers it. On a phone the bar
+ * stays at the bottom of the screen so it is always in reach.
+ */
+function ShareBar({ plan }: { plan: PlanState }) {
   const pathname = usePathname();
-  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const [status, setStatus] = useState<ShareStatus>("idle");
+  // navigator.share only exists in the browser: the server render says no, and hydration fixes it.
+  const canShare = useSyncExternalStore(noSubscription, browserCanShare, () => false);
+
   const copy = async () => {
     try {
-      const param = await planToParam(plan);
-      const query = param ? `?${PLAN_PARAM}=${param}` : "";
-      await navigator.clipboard.writeText(`${window.location.origin}${pathname}${query}`);
+      await navigator.clipboard.writeText(await planUrl(plan, pathname));
       setStatus("copied");
     } catch {
       setStatus("failed");
     }
   };
+  const share = async () => {
+    try {
+      await navigator.share({ title: "War Table plan", url: await planUrl(plan, pathname) });
+      setStatus("idle");
+    } catch (error) {
+      // Closing the share sheet is not an error.
+      setStatus(error instanceof DOMException && error.name === "AbortError" ? "idle" : "shareFailed");
+    }
+  };
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-3 border-t bg-background px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:p-0">
       <Button type="button" onClick={copy}>
         Copy link
       </Button>
+      {canShare ? (
+        <Button type="button" variant="outline" onClick={share}>
+          Share
+        </Button>
+      ) : null}
       <span role="status" className="text-sm text-muted-foreground">
-        {status === "copied" ? "Link copied." : null}
-        {status === "failed" ? "Couldn't copy. Copy the address from your browser instead." : null}
+        {STATUS_TEXT[status]}
       </span>
     </div>
   );
@@ -115,7 +151,7 @@ export function PlanEditor() {
         <label className="flex flex-col gap-1 text-sm font-medium">
           Your faction
           <select
-            className={`${fieldClass} w-fit`}
+            className={`${fieldClass} w-full sm:w-fit`}
             value={plan.factionId ?? ""}
             onChange={(e) => update({ ...plan, factionId: e.target.value || null })}
           >
@@ -166,7 +202,7 @@ export function PlanEditor() {
         <Totals patch={patch} plan={plan} />
       </Section>
 
-      <CopyLinkButton plan={plan} />
+      <ShareBar plan={plan} />
     </div>
   );
 }

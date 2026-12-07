@@ -1,37 +1,56 @@
 import type { Metadata } from "next";
-import { SourcedValue } from "@/components/sourced-value";
+import { Fragment } from "react";
+import { SourceBadge, SourceLegend } from "@/components/source-badge";
+import { CostList, SourcedValue } from "@/components/sourced-value";
 import { NO_FACTION_LABEL } from "@/components/plan/plan-options";
 import { getCurrentPatch } from "@/lib/game-data";
-import { entityName, formatSourced } from "@/lib/game-data/format";
-import type { Cost, Patch, Unit } from "@/lib/game-data/schema";
+import { entityName } from "@/lib/game-data/format";
+import type { Patch, Unit } from "@/lib/game-data/schema";
+import { unitAnchor } from "@/lib/site";
 import { findStrengths, findWeaknesses, type CounterMatch } from "@/lib/planner/counters";
 
 export const metadata: Metadata = { title: "Codex" };
 
-/** "100 (preview) Gold". An empty cost list means the cost is not known yet. */
-function formatCosts(patch: Patch, costs: Cost[]): string {
-  if (costs.length === 0) return "unknown";
-  return costs
-    .map((c) => {
-      const resource = patch.resources.find((r) => r.id === c.resourceId);
-      return `${formatSourced(c.amount)} ${resource?.name ?? c.resourceId}`;
-    })
-    .join(", ");
+function MatchList({ matches }: { matches: CounterMatch[] }) {
+  if (matches.length === 0) return <>nothing known yet</>;
+  return (
+    <>
+      {matches.map((match, index) => (
+        <Fragment key={match.counter.id}>
+          {index > 0 ? ", " : null}
+          {match.otherName} <SourceBadge source={match.counter.source} sourceRef={match.counter.ref} />
+        </Fragment>
+      ))}
+    </>
+  );
 }
 
-function formatMatches(matches: CounterMatch[]): string {
-  if (matches.length === 0) return "nothing known yet";
-  return matches.map((m) => `${m.otherName} (${m.counter.source})`).join(", ");
+function ClassList({ patch, unit }: { patch: Patch; unit: Unit }) {
+  if (unit.classIds.length === 0) return <>none announced</>;
+  return (
+    <>
+      {unit.classIds.map((id, index) => {
+        const unitClass = patch.unitClasses.find((c) => c.id === id);
+        return (
+          <Fragment key={id}>
+            {index > 0 ? ", " : null}
+            {unitClass?.name ?? id}{" "}
+            {unitClass ? <SourceBadge source={unitClass.source} sourceRef={unitClass.ref} /> : null}
+          </Fragment>
+        );
+      })}
+    </>
+  );
 }
 
 function UnitCard({ patch, unit }: { patch: Patch; unit: Unit }) {
-  const classes = unit.classIds.map((id) => entityName(patch, { kind: "unitClass", id }));
   const [strong] = findStrengths(patch, [unit.id]);
   const [weak] = findWeaknesses(patch, [unit.id]);
   return (
-    <li className="flex flex-col gap-1">
+    <li id={unitAnchor(unit.id)} className="flex scroll-mt-4 flex-col gap-1">
       <span>
-        <span className="font-medium">{unit.name}</span> ({unit.source})
+        <span className="font-medium">{unit.name}</span>{" "}
+        <SourceBadge source={unit.source} sourceRef={unit.ref} />
       </span>
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-sm">
         <dt className="text-muted-foreground">Role</dt>
@@ -39,15 +58,25 @@ function UnitCard({ patch, unit }: { patch: Patch; unit: Unit }) {
           <SourcedValue sourced={unit.role} />
         </dd>
         <dt className="text-muted-foreground">Classes</dt>
-        <dd>{classes.length > 0 ? `${classes.join(", ")} (${unit.source})` : "none announced"}</dd>
+        <dd>
+          <ClassList patch={patch} unit={unit} />
+        </dd>
         <dt className="text-muted-foreground">Recruit cost</dt>
-        <dd>{formatCosts(patch, unit.recruitCost)}</dd>
+        <dd>
+          <CostList patch={patch} costs={unit.recruitCost} />
+        </dd>
         <dt className="text-muted-foreground">Fight cost</dt>
-        <dd>{formatCosts(patch, unit.fightCost)}</dd>
+        <dd>
+          <CostList patch={patch} costs={unit.fightCost} />
+        </dd>
         <dt className="text-muted-foreground">Strong against</dt>
-        <dd>{formatMatches(strong.counters)}</dd>
+        <dd>
+          <MatchList matches={strong.counters} />
+        </dd>
         <dt className="text-muted-foreground">Weak against</dt>
-        <dd>{formatMatches(weak.counters)}</dd>
+        <dd>
+          <MatchList matches={weak.counters} />
+        </dd>
       </dl>
     </li>
   );
@@ -86,6 +115,7 @@ export default function CodexPage() {
         <p className="text-muted-foreground">
           {patch.patch.league} · {patch.patch.label}. Each value shows where it came from.
         </p>
+        <SourceLegend />
       </div>
 
       <Section title="Units by faction">
@@ -110,7 +140,8 @@ export default function CodexPage() {
         <ul className="flex flex-wrap gap-x-6 gap-y-1">
           {patch.unitClasses.map((unitClass) => (
             <li key={unitClass.id}>
-              <span className="font-medium">{unitClass.name}</span> ({unitClass.source})
+              <span className="font-medium">{unitClass.name}</span>{" "}
+              <SourceBadge source={unitClass.source} sourceRef={unitClass.ref} />
             </li>
           ))}
         </ul>
@@ -121,8 +152,8 @@ export default function CodexPage() {
             {patch.counters.map((counter) => (
               <li key={counter.id}>
                 <span className="font-medium">{entityName(patch, counter.strong)}</span> is strong
-                against <span className="font-medium">{entityName(patch, counter.weak)}</span> (
-                {counter.source})
+                against <span className="font-medium">{entityName(patch, counter.weak)}</span>{" "}
+                <SourceBadge source={counter.source} sourceRef={counter.ref} />
                 {counter.note ? <span className="text-muted-foreground"> · {counter.note}</span> : null}
               </li>
             ))}

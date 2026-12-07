@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { getCurrentPatch } from "@/lib/game-data";
 
+const PAGES = [
+  { href: "/codex", label: "Codex", text: "Every known unit, with its role, classes, costs and counters." },
+  { href: "/counters", label: "Counters", text: "Pick the enemies you face and see what to field against them." },
+  { href: "/compare", label: "Compare", text: "The factions and their strongholds side by side." },
+  { href: "/plan", label: "Plan", text: "Build an army and a stronghold, then send the plan as a link." },
+] as const;
+
 export default function HomePage() {
   const { patch } = getCurrentPatch();
   return (
@@ -15,28 +22,26 @@ export default function HomePage() {
         The numbers are preview data until the league launches. Anything that has not been announced
         is shown as unknown.
       </p>
-      <ul className="flex gap-6">
-        <li>
-          <Link href="/codex" className="underline underline-offset-4">
-            Codex
-          </Link>
-        </li>
-        <li>
-          <Link href="/counters" className="underline underline-offset-4">
-            Counters
-          </Link>
-        </li>
-        <li>
-          <Link href="/plan" className="underline underline-offset-4">
-            Plan
-          </Link>
-        </li>
-        <li>
-          <Link href="/about" className="underline underline-offset-4">
-            About
-          </Link>
-        </li>
+      <ul className="flex flex-col gap-3">
+        {PAGES.map((page) => (
+          <li key={page.href} className="flex flex-col sm:flex-row sm:gap-2">
+            <Link
+              href={page.href}
+              className="inline-flex min-h-11 w-fit items-center font-medium underline underline-offset-4 sm:min-h-0"
+            >
+              {page.label}
+            </Link>
+            <span className="text-muted-foreground">{page.text}</span>
+          </li>
+        ))}
       </ul>
+      <p className="text-sm">
+        Where the data comes from, and what War Table never does, is on the{" "}
+        <Link href="/about" className="underline underline-offset-4">
+          About
+        </Link>{" "}
+        page.
+      </p>
     </div>
   );
 }

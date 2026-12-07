@@ -34,7 +34,7 @@ export function CounterChart() {
         onRemove={(value) => update({ ...plan, enemy: editEnemy(plan.enemy, value, null) })}
       />
       <AdviceList advice={adviseAgainst(patch, plan.enemy)} />
-      <Link href={query ? `/plan?${query}` : "/plan"} className="w-fit text-sm underline underline-offset-4">
+      <Link href={query ? `/plan?${query}` : "/plan"} className="inline-flex min-h-11 w-fit items-center text-sm underline underline-offset-4 sm:min-h-0">
         Open these picks as a plan
       </Link>
     </div>
