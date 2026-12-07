@@ -7,7 +7,7 @@ import { patchIndex } from "@/lib/game-data";
 import type { Patch } from "@/lib/game-data/schema";
 import type { PlanState } from "@/lib/game-data/share-state";
 import { adviseAgainst, findWeaknesses } from "@/lib/planner/counters";
-import { PLAN_PARAM } from "@/lib/planner/share-url";
+import { PLAN_PARAM, PlanTooLargeError } from "@/lib/planner/share-url";
 import {
   formatCostTotal,
   formatTroopTotal,
@@ -18,6 +18,7 @@ import {
 import { AdviceList, WeaknessList } from "./counter-advice";
 import { fieldClass, PickList } from "./pick-list";
 import { armyGroups, armyPicks, editArmy, editEnemy, enemyGroups, enemyPicks } from "./plan-options";
+import { ShortLinkButton } from "./short-link-button";
 import { StrongholdSection } from "./stronghold-section";
 import { planToParam, usePlanUrl } from "./use-plan-url";
 
@@ -60,18 +61,20 @@ async function planUrl(plan: PlanState, pathname: string): Promise<string> {
 const noSubscription = () => () => {};
 const browserCanShare = () => typeof navigator.share === "function";
 
-type ShareStatus = "idle" | "copied" | "failed" | "shareFailed";
+type ShareStatus = "idle" | "copied" | "failed" | "shareFailed" | "tooLarge";
 
 const STATUS_TEXT: Record<ShareStatus, string | null> = {
   idle: null,
   copied: "Link copied.",
   failed: "Couldn't copy. Copy the address from your browser instead.",
   shareFailed: "Couldn't share. Use Copy link instead.",
+  tooLarge: "This plan is too big for a link. Remove some units or buildings, then try again.",
 };
 
 /**
- * Copy link, and Share where the browser offers it. On a phone the bar
- * stays at the bottom of the screen so it is always in reach.
+ * Copy link, Share where the browser offers it, and Short link where the
+ * site has a Convex URL. On a phone the bar stays at the bottom of the
+ * screen so it is always in reach.
  */
 function ShareBar({ plan }: { plan: PlanState }) {
   const pathname = usePathname();
@@ -80,16 +83,28 @@ function ShareBar({ plan }: { plan: PlanState }) {
   const canShare = useSyncExternalStore(noSubscription, browserCanShare, () => false);
 
   const copy = async () => {
+    let url: string;
     try {
-      await navigator.clipboard.writeText(await planUrl(plan, pathname));
+      url = await planUrl(plan, pathname);
+    } catch (error) {
+      return setStatus(error instanceof PlanTooLargeError ? "tooLarge" : "failed");
+    }
+    try {
+      await navigator.clipboard.writeText(url);
       setStatus("copied");
     } catch {
       setStatus("failed");
     }
   };
   const share = async () => {
+    let url: string;
     try {
-      await navigator.share({ title: "War Table plan", url: await planUrl(plan, pathname) });
+      url = await planUrl(plan, pathname);
+    } catch (error) {
+      return setStatus(error instanceof PlanTooLargeError ? "tooLarge" : "failed");
+    }
+    try {
+      await navigator.share({ title: "War Table plan", url });
       setStatus("idle");
     } catch (error) {
       // Closing the share sheet is not an error.
@@ -97,18 +112,22 @@ function ShareBar({ plan }: { plan: PlanState }) {
     }
   };
   return (
-    <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-3 border-t bg-background px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:p-0">
-      <Button type="button" onClick={copy}>
-        Copy link
-      </Button>
-      {canShare ? (
-        <Button type="button" variant="outline" onClick={share}>
-          Share
+    <div className="sticky bottom-0 -mx-4 flex flex-col gap-2 border-t bg-background px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:p-0">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="button" onClick={copy}>
+          Copy link
         </Button>
-      ) : null}
-      <span role="status" className="text-sm text-muted-foreground">
+        {canShare ? (
+          <Button type="button" variant="outline" onClick={share}>
+            Share
+          </Button>
+        ) : null}
+        {/* A new plan clears the last short link, which was for the old plan. */}
+        <ShortLinkButton key={JSON.stringify(plan)} plan={plan} />
+      </div>
+      <p role="status" className="text-sm text-muted-foreground empty:hidden">
         {STATUS_TEXT[status]}
-      </span>
+      </p>
     </div>
   );
 }

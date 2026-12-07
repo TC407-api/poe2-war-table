@@ -27,6 +27,9 @@ Tell us what you found, how to reproduce it and what an attacker could do with i
 - Share links are untrusted input. A link is size-limited, checked against a schema and never
   rendered as HTML.
 - Every link stored in the game data must be an `https` URL.
+- A short link stores only the plan you shared (the same text as the long link) and its patch
+  id. Nothing about you is stored. Creating short links is capped per hour, and an existing
+  short link is never overwritten.
 - Every page is served with a content security policy and cannot be framed by another site.
 - Dependencies are installed from the committed lockfile, and Dependabot proposes updates.
 - CI runs on GitHub-hosted runners with a read-only token and no secrets, and its actions are
