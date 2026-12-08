@@ -75,13 +75,15 @@ data/patches/<patchId>/*.json      one file per entity type
 data/patches/                 game data, one folder per patch
 scripts/validate-data.ts      schema and reference check for every patch folder
 src/app/                      pages: /, /codex, /counters, /compare, /plan, /about
+src/app/s/[slug]/             opens a short link; looks the slug up at request time, never at build
 src/components/               shared components; ui/ holds shadcn components
 src/components/plan/          client components for /counters and /plan; the plan lives in the URL
 src/components/compare/       the faction table and cards for /compare
 src/lib/game-data/            schema, share-link state, reference checks, patch registry
 src/lib/planner/              pure planner logic: counters, totals, share-url; each takes the patch
 src/lib/planner/__fixtures__/ made-up patches for tests only; never put fixtures in data/patches
-convex/                       Convex schema (tables only) and committed _generated code
+src/lib/short-links.ts        pure short-link logic (checks, slug, hourly cap) shared with convex/
+convex/                       Convex schema, shortLinks.ts and committed _generated code
 .github/workflows/ci.yml      lint, typecheck, tests, data validation, build
 ```
 
@@ -102,5 +104,10 @@ npx convex dev --once  # push the Convex schema to the dev deployment
   site is built before the Convex functions are pushed. That is safe only while no page calls
   Convex during the build. If a page ever does, deploy Convex first
   (`npx convex deploy -y && npm run build`) and set `NEXT_PUBLIC_CONVEX_URL` in Vercel by hand.
+- Convex has two public functions, both in `convex/shortLinks.ts`: `create({state, patchId})`
+  (capped at `SHORT_LINK_HOURLY_CAP` new links an hour) and `get({slug})`. There is no list
+  function. A short link stores only the slug, the plan state and its patch id.
+- No page calls Convex during the build. `/s/[slug]` is dynamic and the Short link button calls
+  Convex only when tapped. Keep it that way, or the build command above stops being safe.
 - The Convex client provider renders its children unchanged when `NEXT_PUBLIC_CONVEX_URL` is
   missing, so the app always builds without Convex.

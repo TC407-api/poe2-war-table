@@ -64,11 +64,16 @@ export function usePlanUrl(): { view: PlanView | null; update: (plan: PlanState)
     (plan: PlanState) => {
       setView((old) => (old ? { plan, patch: old.patch, unreadable: false } : old));
       const edit = ++latestEdit.current;
-      void planToParam(plan).then((next) => {
-        if (edit !== latestEdit.current) return;
-        written.current = next;
-        router.replace(next ? `${pathname}?${PLAN_PARAM}=${next}` : pathname, { scroll: false });
-      });
+      planToParam(plan).then(
+        (next) => {
+          if (edit !== latestEdit.current) return;
+          written.current = next;
+          router.replace(next ? `${pathname}?${PLAN_PARAM}=${next}` : pathname, { scroll: false });
+        },
+        // Too big for a link: the address keeps the last plan that fit, and
+        // Copy link says why.
+        () => {},
+      );
     },
     [pathname, router],
   );

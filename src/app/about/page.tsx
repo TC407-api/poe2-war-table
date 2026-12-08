@@ -49,6 +49,10 @@ export default function AboutPage() {
           cookie.
         </p>
         <p>
+          A plan lives in its link. If you make a short link, War Table stores only that plan, so the
+          short link can open it. Nothing about you is stored.
+        </p>
+        <p>
           War Table never reads the game client or its files, and never calls Grinding Gear Games&apos;
           internal site APIs.
         </p>

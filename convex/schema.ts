@@ -2,7 +2,8 @@ import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
 /**
- * Tables only. The functions that read and write them come later.
+ * The tables. Only `shortLinks` and `shortLinkHours` have functions so far
+ * (convex/shortLinks.ts); the others wait for their features.
  * Convex adds `_creationTime` to every row, so no table keeps its own
  * created-at field.
  */
@@ -28,6 +29,13 @@ export default defineSchema({
     state: v.string(),
     patchId: v.string(),
   }).index("by_slug", ["slug"]),
+
+  /** How many short links were made in each clock hour, for the global cap. */
+  shortLinkHours: defineTable({
+    /** Hours since 1970, from `hourOf` in src/lib/short-links.ts. */
+    hour: v.number(),
+    count: v.number(),
+  }).index("by_hour", ["hour"]),
 
   battleReports: defineTable({
     patchId: v.string(),

@@ -1,5 +1,5 @@
 import { Patch, type Cost, type Sourced } from "@/lib/game-data/schema";
-import type { PatchLookup } from "@/lib/game-data/share-state";
+import type { PatchLookup, PlanState } from "@/lib/game-data/share-state";
 
 /**
  * Made-up patches for tests only. They live with the tests, never under
@@ -112,3 +112,18 @@ export const olderFixturePatch = buildPatch("fixture-1");
 const fixtures = new Map([fixturePatch, olderFixturePatch].map((p) => [p.patch.id, p]));
 
 export const getFixturePatch: PatchLookup = (id) => fixtures.get(id);
+
+/**
+ * A plan too big for a link: hundreds of enemy picks with ids that don't
+ * compress. Its ids are not in any patch; only its size matters.
+ */
+export function oversizedPlan(): PlanState {
+  let seed = 7;
+  const next = () => (seed = (seed * 48271) % 2147483647);
+  const enemy = Array.from({ length: 600 }, () => ({
+    kind: "unit" as const,
+    id: `u${next().toString(36)}-${next().toString(36)}`,
+    count: (next() % 9999) + 1,
+  }));
+  return { v: 1, patch: "fixture-2", factionId: null, army: [], enemy, stronghold: [], upgrades: [] };
+}

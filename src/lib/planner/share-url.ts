@@ -4,6 +4,7 @@ import {
   type PlanCheck,
   type PlanState,
 } from "@/lib/game-data/share-state";
+import { MAX_PARAM_LENGTH } from "./limits";
 
 /**
  * A plan in a share link: compact JSON, compressed with the built-in
@@ -14,8 +15,6 @@ import {
 
 export const PLAN_PARAM = "p";
 
-/** Longest `p` value that decode will look at. */
-const MAX_PARAM_LENGTH = 4096;
 /** Largest JSON that decode will inflate, which stops a decompression bomb. */
 const MAX_JSON_BYTES = 64 * 1024;
 
@@ -51,10 +50,26 @@ function fromBase64Url(text: string): Uint8Array {
   return Uint8Array.from(binary, (char) => char.charCodeAt(0));
 }
 
+/** Thrown by `encodePlan` when a plan's link would be too long to open. */
+export class PlanTooLargeError extends Error {
+  constructor() {
+    super("plan too large for a link");
+    this.name = "PlanTooLargeError";
+  }
+}
+
+/** Throws `PlanTooLargeError` when the `p` value would pass the limit decoding uses. */
 export async function encodePlan(plan: PlanState): Promise<string> {
   const json = new TextEncoder().encode(JSON.stringify(plan));
-  const packed = await transform(json, new CompressionStream("deflate-raw"), MAX_JSON_BYTES);
-  return toBase64Url(packed);
+  let packed: Uint8Array;
+  try {
+    packed = await transform(json, new CompressionStream("deflate-raw"), MAX_JSON_BYTES);
+  } catch {
+    throw new PlanTooLargeError();
+  }
+  const param = toBase64Url(packed);
+  if (param.length > MAX_PARAM_LENGTH) throw new PlanTooLargeError();
+  return param;
 }
 
 async function unpack(param: string): Promise<unknown> {
