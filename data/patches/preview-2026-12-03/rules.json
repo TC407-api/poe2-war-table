@@ -14,8 +14,8 @@
   "campaignBattles": {
     "value": 23,
     "source": "preview",
-    "ref": "https://pathofexile2.com/fullrelease",
-    "note": "GGG's full-release page says \"over 20 new missions\"; 23 comes from earlier preview coverage (forum thread 4013917)."
+    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+    "note": "GGG's full-release page (https://pathofexile2.com/fullrelease) says \"over 20 new missions\"; the exact 23 comes from this earlier preview."
   },
   "newPointsOfInterest": {
     "value": 70,

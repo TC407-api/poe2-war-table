@@ -51,7 +51,10 @@ export default function AboutPage() {
       <section className="flex flex-col gap-3">
         <h2 className="font-heading text-xl font-semibold">What GGG&apos;s 1.0.0 notes say</h2>
         <ul className="flex list-disc flex-col gap-1 pl-6">
-          <li>The faction war is open to everyone who has completed the endgame storyline.</li>
+          <li>
+            Teaming up with your faction to capture castles is described as a new global feature for
+            everyone who has completed the endgame storyline.
+          </li>
           <li>Any castle held by your faction can serve as a launching point for exploring the Atlas.</li>
           <li>
             Standard, Hardcore and Solo Self-Found versions of the league share the same core
