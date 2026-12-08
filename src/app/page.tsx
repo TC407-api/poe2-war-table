@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HomeDataNote } from "@/components/data-stage";
 import { getCurrentPatch } from "@/lib/game-data";
 
 const PAGES = [
@@ -18,10 +19,7 @@ export default function HomePage() {
         {patch.league} league. It lists the units, unit classes and counters that are known so far, so
         you can work out what to field before a battle.
       </p>
-      <p className="text-muted-foreground">
-        The numbers are preview data until the league launches. Anything that has not been announced
-        is shown as unknown.
-      </p>
+      <HomeDataNote patch={patch} />
       <ul className="flex flex-col gap-3">
         {PAGES.map((page) => (
           <li key={page.href} className="flex flex-col sm:flex-row sm:gap-2">

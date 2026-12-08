@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutDataSource, AboutThanks } from "@/components/data-stage";
 import { SourceDescriptions } from "@/components/source-badge";
 import { getCurrentPatch } from "@/lib/game-data";
 import { DISCLAIMER, REPO_URL } from "@/lib/site";
@@ -15,19 +16,7 @@ export default function AboutPage() {
 
       <section className="flex flex-col gap-3">
         <h2 className="font-heading text-xl font-semibold">Where the data comes from</h2>
-        <p>
-          Right now War Table holds preview data: what Grinding Gear Games has announced about the{" "}
-          {patch.league} league, and press coverage of those announcements. From patch day the numbers
-          will come from the{" "}
-          <a className={linkClass} href="https://github.com/repoe-fork/poe2">
-            RePoE
-          </a>{" "}
-          and{" "}
-          <a className={linkClass} href="https://poe2db.tw">
-            poe2db
-          </a>{" "}
-          exports, and from players checking them in the game.
-        </p>
+        <AboutDataSource patch={patch} />
         <p>
           Every value is labelled with its source: preview, datamined, verified or community. A value
           that is not known yet is shown as unknown. Nothing is guessed.
@@ -68,10 +57,7 @@ export default function AboutPage() {
           </a>
           , and corrections are welcome there.
         </p>
-        <p>
-          Thanks to Grinding Gear Games for the game, to the writers whose coverage is linked above,
-          and to the RePoE and poe2db maintainers for their data exports.
-        </p>
+        <AboutThanks patch={patch} />
       </section>
 
       <section className="flex flex-col gap-3">

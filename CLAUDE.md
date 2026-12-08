@@ -56,6 +56,8 @@ The schema is `src/lib/game-data/schema.ts` (Zod; the TypeScript types are infer
 - Records people submit (battle reports, corrections) store `Realm` (`pc`, `xbox`, `sony`) and
   `LeagueMode` (`league`, `hardcore`, `ssf`) from the start.
 - Every shared plan pins its patch id, so a hotfix never breaks an old link.
+- `patch.json` has a `stage`: `preview` before launch, `live` for data from the launched game.
+  The home and About pages word themselves from it (`src/components/data-stage.tsx`).
 
 ## Patches
 
@@ -74,8 +76,11 @@ data/patches/<patchId>/*.json      one file per entity type
 ```
 data/patches/                 game data, one folder per patch
 scripts/validate-data.ts      schema and reference check for every patch folder
+scripts/smoke.ts              smoke check of a deployed site (checks in src/lib/smoke.ts)
 src/app/                      pages: /, /codex, /counters, /compare, /plan, /about
-src/app/s/[slug]/             opens a short link; looks the slug up at request time, never at build
+src/app/s/[slug]/             short link page; the fallback when src/proxy.ts can't reach Convex
+src/app/version.json/         prerendered { site, patch, stage, commit } for the smoke check and Watchdog
+src/proxy.ts                  /s/<slug> only: 404 for an unknown slug, else redirect to its plan
 src/components/               shared components; ui/ holds shadcn components
 src/components/plan/          client components for /counters and /plan; the plan lives in the URL
 src/components/compare/       the faction table and cards for /compare
@@ -93,6 +98,7 @@ convex/                       Convex schema, shortLinks.ts and committed _genera
 npm run check          # lint, typecheck, test, validate:data, in that order
 npm run build          # must also pass with NEXT_PUBLIC_CONVEX_URL unset
 npm run validate:data  # the data check on its own
+npm run smoke -- https://poe2-war-table.vercel.app [--expect-patch <id>] [--slug <id>]
 npx convex dev --once  # push the Convex schema to the dev deployment
 ```
 
@@ -107,7 +113,8 @@ npx convex dev --once  # push the Convex schema to the dev deployment
 - Convex has two public functions, both in `convex/shortLinks.ts`: `create({state, patchId})`
   (capped at `SHORT_LINK_HOURLY_CAP` new links an hour) and `get({slug})`. There is no list
   function. A short link stores only the slug, the plan state and its patch id.
-- No page calls Convex during the build. `/s/[slug]` is dynamic and the Short link button calls
-  Convex only when tapped. Keep it that way, or the build command above stops being safe.
+- No page calls Convex during the build. `src/proxy.ts` looks a short link up at request time
+  (with Cache Components a page can't set a 404 status after its shell streams), and the Short
+  link button calls Convex only when tapped. Keep it that way, or the build command above stops being safe.
 - The Convex client provider renders its children unchanged when `NEXT_PUBLIC_CONVEX_URL` is
   missing, so the app always builds without Convex.

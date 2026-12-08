@@ -1,4 +1,4 @@
-import { Patch, type Cost, type Sourced } from "@/lib/game-data/schema";
+import { Patch, type Cost, type PatchStage, type Sourced } from "@/lib/game-data/schema";
 import type { PatchLookup, PlanState } from "@/lib/game-data/share-state";
 
 /**
@@ -26,9 +26,9 @@ const unit = (id: string, name: string, classIds: string[], recruit: Cost[], fig
   producedBy: [],
 });
 
-function buildPatch(id: string): Patch {
+export function buildPatch(id: string, stage: PatchStage = "preview"): Patch {
   return Patch.parse({
-    patch: { id, label: id, gameVersion: null, league: "Test League", createdAt: "2026-01-01", sources: [] },
+    patch: { id, label: id, stage, gameVersion: null, league: "Test League", createdAt: "2026-01-01", sources: [] },
     rules: {
       castleCount: known(1),
       maxCommanders: known(1),

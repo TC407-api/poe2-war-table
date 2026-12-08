@@ -83,9 +83,14 @@ const BuildingRequirement = z.strictObject({
 
 // ---------- Patch and league-wide rules ----------
 
+/** `preview` is announcement data from before launch; `live` is data from the launched game. */
+export const PatchStage = z.enum(["preview", "live"]);
+export type PatchStage = z.infer<typeof PatchStage>;
+
 export const PatchInfo = z.strictObject({
   id: Id,
   label: z.string().min(1),
+  stage: PatchStage,
   gameVersion: z.string().min(1).nullable(),
   league: z.string().min(1),
   createdAt: z.iso.date(),

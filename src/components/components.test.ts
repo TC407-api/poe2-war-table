@@ -4,8 +4,9 @@ import { describe, expect, it } from "vitest";
 import { FactionCards, FactionTable, NONE_YET } from "@/components/compare/faction-compare";
 import { SOURCE_KINDS, type Faction, type Patch, type Unit } from "@/lib/game-data/schema";
 import { checkPatchReferences } from "@/lib/game-data/validate";
-import { fixturePatch } from "@/lib/planner/__fixtures__/patches";
+import { buildPatch, fixturePatch } from "@/lib/planner/__fixtures__/patches";
 import { compareFactions } from "@/lib/planner/compare";
+import { AboutDataSource, AboutThanks, HomeDataNote } from "./data-stage";
 import { SOURCE_LABELS, SourceBadge } from "./source-badge";
 import { SourcedValue } from "./sourced-value";
 
@@ -96,6 +97,33 @@ describe("compareFactions", () => {
       expect(cells).toContain("unknown");
       expect(html).toContain('href="/codex#unit-ghoul"');
       expect(html).toContain('href="/plan?p=x"');
+    }
+  });
+});
+
+describe("data stage text", () => {
+  const preview = buildPatch("fixture-preview", "preview").patch;
+  const live = buildPatch("fixture-live", "live").patch;
+  const text = (element: Parameters<typeof render>[0]) => render(element).replace(/<[^>]*>/g, "").replace(/\s+/g, " ");
+
+  it("says the numbers are preview data while the patch is preview", () => {
+    expect(text(createElement(HomeDataNote, { patch: preview }))).toBe(
+      "The numbers are preview data until the league launches. Anything that has not been announced is shown as unknown.",
+    );
+    expect(text(createElement(AboutDataSource, { patch: preview }))).toContain(
+      "Right now War Table holds preview data: what Grinding Gear Games has announced about the Test League league",
+    );
+  });
+
+  it("drops the preview sentence once the patch is live", () => {
+    const home = text(createElement(HomeDataNote, { patch: live }));
+    expect(home).toBe(
+      "Each number is labelled with where it came from. Anything that is not known yet is shown as unknown.",
+    );
+    const about = text(createElement(AboutDataSource, { patch: live }));
+    expect(about).not.toMatch(/preview/i);
+    for (const element of [createElement(AboutDataSource, { patch: live }), createElement(AboutThanks, { patch: live })]) {
+      expect(text(element)).not.toMatch(/RePoE|poe2db/);
     }
   });
 });
