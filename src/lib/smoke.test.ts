@@ -5,6 +5,7 @@ import {
   checkNotFound,
   checkPage,
   checkVersion,
+  formatResult,
   sameOriginTarget,
   type Fetched,
 } from "./smoke";
@@ -114,6 +115,16 @@ describe("smoke checks", () => {
     expect(
       sameOriginTarget("http://poe2-war-table.vercel.app/", `${base}/`, base),
     ).toBeNull();
+    expect(sameOriginTarget("http://[invalid", "not-a-url", base)).toBeNull();
+  });
+
+  it("formats pass and fail check results", () => {
+    expect(formatResult({ name: "/", ok: true, detail: "200 with disclaimer" })).toBe(
+      "PASS  /  200 with disclaimer",
+    );
+    expect(formatResult({ name: "/missing", ok: false, detail: "status 200, expected 404" })).toBe(
+      "FAIL  /missing  status 200, expected 404",
+    );
   });
 });
 

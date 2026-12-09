@@ -1,9 +1,11 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { fixturePatch, getFixturePatch } from "@/lib/planner/__fixtures__/patches";
+import { entityName, formatSourced, formatValue } from "./format";
 import { getCurrentPatch, getPatch, patchIndex } from "./index";
 import { patches } from "./patches";
-import { Patch, Rules, SourcedNumber } from "./schema";
+import { describeIssues, Patch, Rules, SourcedNumber } from "./schema";
 import { checkPlanState, emptyPlan } from "./share-state";
 import { checkPatchIndex, checkPatchReferences } from "./validate";
 
@@ -51,6 +53,50 @@ describe("the schema", () => {
   it("rejects a source kind it does not know", () => {
     expect(SourcedNumber.safeParse({ value: 1, source: "rumour" }).success).toBe(false);
   });
+
+  it("formats schema issues with and without field paths", () => {
+    const rootError = SourcedNumber.safeParse(100);
+    expect(rootError.success).toBe(false);
+    if (!rootError.success) {
+      const lines = describeIssues("rules.json", rootError.error);
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toMatch(/^rules\.json: /);
+      expect(lines[0]).not.toContain("value:");
+    }
+
+    const nestedError = SourcedNumber.safeParse({ value: "nope", source: "preview" });
+    expect(nestedError.success).toBe(false);
+    if (!nestedError.success) {
+      const lines = describeIssues("rules.json", nestedError.error);
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toMatch(/^rules\.json: value: /);
+    }
+  });
+});
+
+describe("formatting helpers", () => {
+  it("formats null, booleans, arrays, numbers, and strings", () => {
+    expect(formatValue(null)).toBe("unknown");
+    expect(formatValue(true)).toBe("yes");
+    expect(formatValue(false)).toBe("no");
+    expect(formatValue(["gold", "wood"])).toBe("gold, wood");
+    expect(formatValue([])).toBe("none");
+    expect(formatValue(42)).toBe("42");
+    expect(formatValue("siege")).toBe("siege");
+  });
+
+  it("formats sourced values with their source label", () => {
+    expect(formatSourced({ value: 100, source: "preview" })).toBe("100 (preview)");
+    expect(formatSourced({ value: null, source: "datamined" })).toBe("unknown (datamined)");
+  });
+
+  it("resolves entity names and falls back to the id when missing", () => {
+    const patch = getCurrentPatch();
+    expect(entityName(patch, { kind: "faction", id: "karui" })).toBe(
+      patch.factions.find((f) => f.id === "karui")?.name,
+    );
+    expect(entityName(patch, { kind: "unit", id: "missing-unit" })).toBe("missing-unit");
+  });
 });
 
 describe("the reference checks", () => {
@@ -81,6 +127,34 @@ describe("the reference checks", () => {
     const patch = clonePreview();
     patch.units.push(patch.units[0]);
     expect(checkPatchReferences(patch)).toEqual(['units.json: duplicate id "siege-engine"']);
+  });
+
+  it("catches bad building levels, requirements, factionSwitch costs, and campaign battle units", () => {
+    const patch = structuredClone(fixturePatch);
+    const amount = { value: 5, source: "preview" as const };
+    patch.units[0].producedBy = ["no-building"];
+    patch.buildings[0].levels.push(structuredClone(patch.buildings[0].levels[0]));
+    patch.buildings[0].levels[0].produces.push({ unitId: "missing-unit", amount });
+    patch.buildings[0].levels[0].requires.push({ buildingId: "crypt", level: 9 });
+    patch.upgrades[0].requires.push({ buildingId: "missing-bldg", level: 1 });
+    patch.rules.factionSwitch.cost.value = [{ resourceId: "mana", amount }];
+    patch.campaignBattles.push({
+      id: "battle-1",
+      name: "Battle 1",
+      act: 1,
+      enemyUnitIds: ["paladin", "ghost-unit"],
+      source: "preview",
+    });
+
+    expect(checkPatchReferences(patch)).toEqual([
+      'units.json: paladin.producedBy: unknown building "no-building"',
+      "buildings.json: barracks.levels: a level number is repeated",
+      'buildings.json: barracks.levels[1].produces: unknown unit "missing-unit"',
+      'buildings.json: barracks.levels[1].requires: "crypt" has no level 9',
+      'upgrades.json: sharp-swords.requires: unknown building "missing-bldg"',
+      'rules.json: factionSwitch.cost: unknown resource "mana"',
+      'campaign-battles.json: battle-1.enemyUnitIds: unknown unit "ghost-unit"',
+    ]);
   });
 });
 
@@ -113,6 +187,18 @@ describe("PlanState", () => {
   it("does not treat object keys like constructor as patches", () => {
     expect(checkPlanState({ ...good, patch: "constructor" }, getPatch).ok).toBe(false);
   });
+
+  it("rejects a stronghold building level that does not exist", () => {
+    const plan = {
+      ...emptyPlan(fixturePatch.patch.id),
+      stronghold: [{ buildingId: "barracks", level: 99 }],
+      upgrades: ["missing-upgrade"],
+    };
+    expect(checkPlanState(plan, getFixturePatch)).toEqual({
+      ok: false,
+      problems: ['unknown upgrade "missing-upgrade"', 'building "barracks" has no level 99'],
+    });
+  });
 });
 
 describe("the registry", () => {
@@ -134,5 +220,33 @@ describe("the registry", () => {
   it("reports a folder that index.json does not list", () => {
     const loaded = new Map<string, Patch | null>([[PREVIEW, patches[PREVIEW]], ["extra", null]]);
     expect(checkPatchIndex(patchIndex, loaded)).toEqual(['index.json: folder "extra" is not listed']);
+  });
+
+  it("reports mismatched folder ids, missing folders, and an unlisted current patch", () => {
+    const index = {
+      current: "unlisted",
+      patches: [
+        { id: PREVIEW, label: "Preview", gameVersion: null, createdAt: "2026-12-03" },
+        { id: "missing-folder", label: "Missing", gameVersion: null, createdAt: "2026-12-04" },
+      ],
+    };
+    const wrongIdPatch = clonePreview();
+    wrongIdPatch.patch.id = "other-id";
+    const loaded = new Map<string, Patch | null>([[PREVIEW, wrongIdPatch]]);
+    expect(checkPatchIndex(index, loaded)).toEqual([
+      `${PREVIEW}/patch.json: id "other-id" does not match its folder`,
+      'index.json: patch "missing-folder" has no folder',
+      'index.json: current patch "unlisted" is not listed',
+    ]);
+  });
+
+  it("throws when getCurrentPatch cannot find patchIndex.current", () => {
+    const original = patchIndex.current;
+    patchIndex.current = "missing-patch";
+    try {
+      expect(() => getCurrentPatch()).toThrow('Current patch "missing-patch" is not in the registry');
+    } finally {
+      patchIndex.current = original;
+    }
   });
 });
