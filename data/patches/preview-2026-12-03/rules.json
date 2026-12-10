@@ -79,6 +79,16 @@
         "ref": "https://pathofexile2.com/community/post/683",
         "note": "GGG's 1.0.0 patch notes say capturing a castle from another faction gives \"increased item rarity and access to special maps with rewarding modifiers\". They do not say which benefits go to the player who holds it and which to the whole faction. Earlier preview coverage (forum thread 4013917): \"access to special Hunting Grounds\"."
       }
+    },
+    {
+      "kind": "treasury",
+      "appliesTo": "holder",
+      "amount": {
+        "value": null,
+        "source": "preview",
+        "ref": "https://pathofexile2.com/community/post/683",
+        "note": "GGG's 1.0.0 patch notes: conquering a castle uncovers its treasury room, with gold, useful items and often a new crafting material that replaces unwanted modifiers with random fractured ones. No amounts are given, and the notes don't say whether the treasury goes to the player who conquers the castle or to the whole faction."
+      }
     }
   ],
   "commanderRules": {

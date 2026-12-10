@@ -99,7 +99,7 @@ export const PatchInfo = z.strictObject({
 export type PatchInfo = z.infer<typeof PatchInfo>;
 
 export const CastleReward = z.strictObject({
-  kind: z.enum(["itemRarity", "huntingGrounds"]),
+  kind: z.enum(["itemRarity", "huntingGrounds", "treasury"]),
   appliesTo: z.enum(["holder", "faction"]),
   amount: SourcedNumber,
 });

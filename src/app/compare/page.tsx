@@ -14,6 +14,7 @@ export const metadata: Metadata = { title: "Compare factions" };
 const REWARD_LABELS: Record<CastleReward["kind"], string> = {
   itemRarity: "Item rarity",
   huntingGrounds: "Hunting Grounds",
+  treasury: "Treasury room",
 };
 
 /**
