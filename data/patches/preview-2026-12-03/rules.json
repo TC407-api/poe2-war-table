@@ -2,30 +2,32 @@
   "castleCount": {
     "value": 100,
     "source": "preview",
-    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
-    "note": "Some coverage says \"over 100\"."
+    "ref": "https://pathofexile2.com/community/post/683",
+    "note": "GGG's 1.0.0 patch notes say \"over 100 castles to siege across the league\"."
   },
   "maxCommanders": {
     "value": 3,
     "source": "preview",
-    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1"
+    "ref": "https://pathofexile2.com/fullrelease",
+    "note": "GGG's full-release page: \"recruit up to three commanders\" as your stronghold grows."
   },
   "campaignBattles": {
     "value": 23,
     "source": "preview",
-    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1"
+    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
+    "note": "GGG's full-release page (https://pathofexile2.com/fullrelease) says \"over 20 new missions\"; the exact 23 comes from this earlier preview."
   },
   "newPointsOfInterest": {
     "value": 70,
     "source": "preview",
-    "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
-    "note": "over 70"
+    "ref": "https://pathofexile2.com/community/post/683",
+    "note": "GGG's 1.0.0 patch notes: \"over 70 new points of interest\"."
   },
   "buildingsAndUpgradesPerFaction": {
     "value": 20,
     "source": "preview",
-    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
-    "note": "over 20, upgrades included"
+    "ref": "https://pathofexile2.com/fullrelease",
+    "note": "GGG's full-release page: \"over 20 buildings and upgrades for each faction\"."
   },
   "castleDifficultyScalesWithHoldings": {
     "value": true,
@@ -54,8 +56,8 @@
       "amount": {
         "value": null,
         "source": "preview",
-        "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
-        "note": "significant bonus"
+        "ref": "https://pathofexile2.com/community/post/683",
+        "note": "GGG's 1.0.0 patch notes say capturing a castle from another faction gives \"increased item rarity and access to special maps with rewarding modifiers\". They do not say which benefits go to the player who holds it and which to the whole faction. Earlier preview coverage (poe-vault.com): \"significant bonus\"."
       }
     },
     {
@@ -64,8 +66,8 @@
       "amount": {
         "value": null,
         "source": "preview",
-        "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
-        "note": "smaller bonus"
+        "ref": "https://pathofexile2.com/community/post/683",
+        "note": "GGG's 1.0.0 patch notes say capturing a castle from another faction gives \"increased item rarity and access to special maps with rewarding modifiers\". They do not say which benefits go to the player who holds it and which to the whole faction. Earlier preview coverage (poe-vault.com): \"smaller bonus\"."
       }
     },
     {
@@ -74,8 +76,18 @@
       "amount": {
         "value": null,
         "source": "preview",
-        "ref": "https://www.pathofexile.com/forum/view-thread/4013917/page/1",
-        "note": "access to special Hunting Grounds"
+        "ref": "https://pathofexile2.com/community/post/683",
+        "note": "GGG's 1.0.0 patch notes say capturing a castle from another faction gives \"increased item rarity and access to special maps with rewarding modifiers\". They do not say which benefits go to the player who holds it and which to the whole faction. Earlier preview coverage (forum thread 4013917): \"access to special Hunting Grounds\"."
+      }
+    },
+    {
+      "kind": "treasury",
+      "appliesTo": "holder",
+      "amount": {
+        "value": null,
+        "source": "preview",
+        "ref": "https://pathofexile2.com/community/post/683",
+        "note": "GGG's 1.0.0 patch notes: conquering a castle uncovers its treasury room, with gold, useful items and often a new crafting material that replaces unwanted modifiers with random fractured ones. No amounts are given, and the notes don't say whether the treasury goes to the player who conquers the castle or to the whole faction."
       }
     }
   ],
@@ -96,7 +108,8 @@
         "Waystones"
       ],
       "source": "preview",
-      "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+      "ref": "https://pathofexile2.com/community/post/683",
+      "note": "GGG's 1.0.0 patch notes: \"Assign your commander with troops and Waystones\". The full-release page adds that commanders can complete Towers or hunt for specific rewards using Tablets; it does not say Tablets are used up."
     },
     "durationDependsOn": {
       "value": [

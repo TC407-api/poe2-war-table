@@ -99,7 +99,7 @@ export const PatchInfo = z.strictObject({
 export type PatchInfo = z.infer<typeof PatchInfo>;
 
 export const CastleReward = z.strictObject({
-  kind: z.enum(["itemRarity", "huntingGrounds"]),
+  kind: z.enum(["itemRarity", "huntingGrounds", "treasury"]),
   appliesTo: z.enum(["holder", "faction"]),
   amount: SourcedNumber,
 });
@@ -282,8 +282,11 @@ export const Realm = z.enum(["pc", "xbox", "sony"]);
 export type Realm = z.infer<typeof Realm>;
 
 /**
- * Stored with every battle report and correction from the start, because how
- * SSF, Hardcore and consoles fit the faction war is still unknown.
+ * Stored with every battle report and correction from the start. GGG's 1.0.0 patch
+ * notes (https://pathofexile2.com/community/post/683) say the Standard, Hardcore and
+ * SSF versions of the league share the same core mechanics, and that Hardcore falls
+ * back to Standard Conquerors of Wraeclast on death. Whether they share one faction
+ * war, and how consoles fit it, is still unknown.
  */
 export const LeagueMode = z.strictObject({
   league: z.string().min(1),

@@ -7,6 +7,7 @@ import { DISCLAIMER, REPO_URL } from "@/lib/site";
 export const metadata: Metadata = { title: "About" };
 
 const linkClass = "underline underline-offset-4";
+const PATCH_NOTES_URL = "https://pathofexile2.com/community/post/683";
 
 export default function AboutPage() {
   const { patch } = getCurrentPatch();
@@ -44,6 +45,32 @@ export default function AboutPage() {
         <p>
           War Table never reads the game client or its files, and never calls Grinding Gear Games&apos;
           internal site APIs.
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="font-heading text-xl font-semibold">What GGG&apos;s 1.0.0 notes say</h2>
+        <ul className="flex list-disc flex-col gap-1 pl-6">
+          <li>
+            Teaming up with your faction to capture castles is described as a new global feature for
+            everyone who has completed the endgame storyline.
+          </li>
+          <li>Any castle held by your faction can serve as a launching point for exploring the Atlas.</li>
+          <li>
+            Standard, Hardcore and Solo Self-Found versions of the league share the same core
+            mechanics. If you die in Hardcore, you continue in the Standard version of the league.
+          </li>
+          <li>
+            There are three factions, but the notes don&apos;t name them. The faction names here come
+            from earlier preview coverage.
+          </li>
+        </ul>
+        <p>
+          Source:{" "}
+          <a className={linkClass} href={PATCH_NOTES_URL}>
+            Content Update 1.0.0
+          </a>
+          .
         </p>
       </section>
 
