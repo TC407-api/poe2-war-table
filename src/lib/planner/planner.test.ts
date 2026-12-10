@@ -3,8 +3,9 @@ import { getCurrentPatch, getPatch } from "@/lib/game-data";
 import { emptyPlan, type PlanState } from "@/lib/game-data/share-state";
 import { checkPatchReferences } from "@/lib/game-data/validate";
 import { fixturePatch, getFixturePatch, olderFixturePatch } from "./__fixtures__/patches";
+import { compareFactions } from "./compare";
 import { adviseAgainst, findStrengths, findWeaknesses } from "./counters";
-import { decodePlan, encodePlan } from "./share-url";
+import { decodePlan, encodePlan, PlanTooLargeError } from "./share-url";
 import {
   formatCostTotal,
   formatTroopTotal,
@@ -71,6 +72,51 @@ describe("counters", () => {
     const [strong] = findStrengths(fixturePatch, ["paladin"]);
     expect(strong.counters.map((c) => c.otherName)).toEqual(["Undead", "Ghoul"]);
   });
+
+  it("returns no counters for an unknown enemy unit", () => {
+    const [advice] = adviseAgainst(fixturePatch, [{ kind: "unit", id: "missing-unit" }]);
+    expect(advice.name).toBe("missing-unit");
+    expect(advice.counters).toEqual([]);
+  });
+
+  it("returns an empty unit list when a counter points at a non-unit entity", () => {
+    const withBuildingCounter = {
+      ...fixturePatch,
+      counters: [
+        ...fixturePatch.counters,
+        {
+          id: "crypt-beats-paladin",
+          strong: { kind: "building" as const, id: "crypt" },
+          weak: { kind: "unit" as const, id: "paladin" },
+          note: "building counter",
+          source: "preview" as const,
+          sourceUrl: null,
+        },
+      ],
+    };
+    const [advice] = adviseAgainst(withBuildingCounter, [{ kind: "unit", id: "paladin" }]);
+    expect(advice.counters).toHaveLength(1);
+    expect(advice.counters[0].otherName).toBe("Crypt");
+    expect(advice.counters[0].units).toEqual([]);
+  });
+});
+
+describe("compareFactions", () => {
+  it("deduplicates shared class counters across multiple units in the same faction", () => {
+    const twoKnights = {
+      ...fixturePatch,
+      units: [
+        ...fixturePatch.units,
+        { ...fixturePatch.units[0], id: "crusader", name: "Crusader" },
+      ],
+    };
+    const [red] = compareFactions(twoKnights);
+    expect(red.units.map((u) => u.id)).toEqual(["paladin", "skeleton", "crusader"]);
+    expect(red.strongAgainst.map((m) => m.counter.id)).toEqual([
+      "knight-beats-undead",
+      "paladin-beats-ghoul",
+    ]);
+  });
 });
 
 describe("totals", () => {
@@ -122,6 +168,58 @@ describe("totals", () => {
       { buildingId: "crypt", level: 1 },
     ]);
     expect(troops.map(formatTroopTotal)).toEqual(["8 Paladin", "Skeleton: unknown"]);
+  });
+
+  it("marks totals unknown for missing army units, buildings, levels, and upgrades", () => {
+    const army = totalArmyCosts(fixturePatch, [{ unitId: "missing", count: 2 }]);
+    expect(formatCostTotal(army.recruit)).toBe("unknown");
+    expect(formatCostTotal(army.fight)).toBe("unknown");
+
+    const stronghold = totalStrongholdCosts(fixturePatch, {
+      stronghold: [{ buildingId: "missing-building", level: 1 }],
+      upgrades: ["missing-upgrade"],
+    });
+    expect(formatCostTotal(stronghold)).toBe("unknown");
+
+    expect(
+      totalTroopsProduced(fixturePatch, [
+        { buildingId: "missing-building", level: 1 },
+        { buildingId: "barracks", level: 99 },
+      ]),
+    ).toEqual([]);
+  });
+
+  it("combines known and unknown troop production for the same unit and falls back to unitId", () => {
+    const patchWithMixed = {
+      ...fixturePatch,
+      buildings: [
+        ...fixturePatch.buildings,
+        {
+          ...fixturePatch.buildings[0],
+          id: "outpost",
+          name: "Outpost",
+          levels: [
+            {
+              level: 1,
+              cost: [],
+              requires: [],
+              produces: [
+                { unitId: "paladin", amount: { value: null, source: "preview" as const } },
+                { unitId: "mystery-unit", amount: { value: 3, source: "preview" as const } },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const troops = totalTroopsProduced(patchWithMixed, [
+      { buildingId: "barracks", level: 2 },
+      { buildingId: "outpost", level: 1 },
+    ]);
+    expect(troops.map(formatTroopTotal)).toEqual([
+      "at least 8 Paladin, some amounts unknown",
+      "3 mystery-unit",
+    ]);
   });
 });
 
@@ -180,5 +278,18 @@ describe("share links", () => {
     const old = { ...plan, patch: "fixture-1" };
     const result = await decodePlan(await encodePlan(old), getFixturePatch);
     expect(result).toEqual({ ok: true, plan: old, patch: olderFixturePatch });
+  });
+
+  it("throws PlanTooLargeError when the encoded link exceeds the URL limit", async () => {
+    const upgrades = Array.from({ length: 400 }, (_, i) => `u-${i}-${(i * 2654435761).toString(36)}`);
+    await expect(encodePlan({ ...plan, upgrades })).rejects.toBeInstanceOf(PlanTooLargeError);
+  });
+
+  it("rejects a compressed payload that inflates past the 64KB decompression limit", async () => {
+    const bomb = await encodePlan({
+      ...plan,
+      upgrades: ["a".repeat(70_000)],
+    });
+    expect((await decodePlan(bomb, getFixturePatch)).ok).toBe(false);
   });
 });
