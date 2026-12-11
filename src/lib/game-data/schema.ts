@@ -100,7 +100,8 @@ export type PatchInfo = z.infer<typeof PatchInfo>;
 
 export const CastleReward = z.strictObject({
   kind: z.enum(["itemRarity", "huntingGrounds", "treasury"]),
-  appliesTo: z.enum(["holder", "faction"]),
+  /** null: the sources don't say whether the holder or the whole faction gets it. */
+  appliesTo: z.enum(["holder", "faction"]).nullable(),
   amount: SourcedNumber,
 });
 export type CastleReward = z.infer<typeof CastleReward>;
