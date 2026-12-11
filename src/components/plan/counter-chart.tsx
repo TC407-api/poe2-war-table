@@ -21,7 +21,7 @@ export function CounterChart() {
   const { plan, patch, unreadable } = view;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="panel flex flex-col gap-6 p-4 sm:p-6">
       <PlanNotices patch={patch} unreadable={unreadable} />
       <PickList
         label="Add an enemy unit or class"

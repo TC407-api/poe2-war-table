@@ -9,6 +9,8 @@ import { compareFactions } from "@/lib/planner/compare";
 import { AboutDataSource, AboutThanks, HomeDataNote } from "./data-stage";
 import { SOURCE_LABELS, SourceBadge } from "./source-badge";
 import { SourcedValue } from "./sourced-value";
+import { SiteFooter } from "./site-footer";
+import { DISCLAIMER } from "@/lib/site";
 
 const render = (element: Parameters<typeof renderToStaticMarkup>[0]) => renderToStaticMarkup(element);
 
@@ -125,5 +127,12 @@ describe("data stage text", () => {
     for (const element of [createElement(AboutDataSource, { patch: live }), createElement(AboutThanks, { patch: live })]) {
       expect(text(element)).not.toMatch(/RePoE|poe2db/);
     }
+  });
+});
+
+describe("SiteFooter", () => {
+  it("keeps the disclaimer word for word", () => {
+    const html = renderToStaticMarkup(createElement(SiteFooter));
+    expect(html).toContain(DISCLAIMER);
   });
 });

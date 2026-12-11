@@ -9,7 +9,10 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
+  --color-faction-karui: var(--faction-karui);
+  --color-faction-ezomyte: var(--faction-ezomyte);
+  --color-faction-maraketh: var(--faction-maraketh);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -83,48 +86,299 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/*
+ * The war room: warm charcoal, bone text, brass and ember. Every text pair is
+ * checked for contrast in the PR description; re-check if you change one.
+ */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+  --background: oklch(0.16 0.01 60);
+  --foreground: oklch(0.93 0.02 85);
+  --card: oklch(0.21 0.012 60);
+  --card-foreground: oklch(0.93 0.02 85);
+  --popover: oklch(0.21 0.012 60);
+  --popover-foreground: oklch(0.93 0.02 85);
+  --primary: oklch(0.78 0.12 80);
+  --primary-foreground: oklch(0.18 0.012 60);
+  --secondary: oklch(0.25 0.014 60);
+  --secondary-foreground: oklch(0.93 0.02 85);
+  --muted: oklch(0.25 0.014 60);
+  --muted-foreground: oklch(0.74 0.025 80);
+  --accent: oklch(0.72 0.16 48);
+  --accent-foreground: oklch(0.18 0.012 60);
+  --destructive: oklch(0.66 0.19 25);
+  --border: oklch(0.78 0.12 80 / 22%);
+  --input: oklch(0.78 0.12 80 / 30%);
+  --ring: oklch(0.8 0.13 80);
+  --chart-1: oklch(0.78 0.12 80);
+  --chart-2: oklch(0.72 0.16 48);
+  --chart-3: oklch(0.7 0.11 180);
+  --chart-4: oklch(0.7 0.1 140);
+  --chart-5: oklch(0.8 0.12 85);
+  --sidebar: oklch(0.21 0.012 60);
+  --sidebar-foreground: oklch(0.93 0.02 85);
+  --sidebar-primary: oklch(0.78 0.12 80);
+  --sidebar-primary-foreground: oklch(0.18 0.012 60);
+  --sidebar-accent: oklch(0.25 0.014 60);
+  --sidebar-accent-foreground: oklch(0.93 0.02 85);
+  --sidebar-border: oklch(0.78 0.12 80 / 22%);
+  --sidebar-ring: oklch(0.8 0.13 80);
+  /* Faction accents, keyed by faction id. */
+  --faction-karui: oklch(0.72 0.11 180);
+  --faction-ezomyte: oklch(0.72 0.11 140);
+  --faction-maraketh: oklch(0.82 0.12 85);
+  --texture: url("/art/texture-leather.webp");
+  --glow-ember:
+    0 0 0 1px oklch(0.72 0.16 48 / 35%),
+    0 8px 28px -6px oklch(0.72 0.16 48 / 35%);
+  --shadow-panel:
+    inset 0 1px 0 oklch(1 0 0 / 6%), 0 10px 30px -12px oklch(0 0 0 / 70%);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Candlelight from above and a soft vignette at the edges, painted once behind everything. */
+    background-image:
+      radial-gradient(
+        ellipse 80% 50% at 50% -10%,
+        oklch(0.72 0.16 48 / 10%),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 120% 90% at 50% 40%,
+        transparent 55%,
+        oklch(0 0 0 / 55%) 100%
+      ),
+      linear-gradient(oklch(0.16 0.01 60 / 72%), oklch(0.16 0.01 60 / 72%)),
+      var(--texture, none);
+
+  }
+  ::selection {
+    background: oklch(0.78 0.12 80 / 35%);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  h1,
+  h2 {
+    letter-spacing: 0.02em;
+  }
+  a {
+    transition: color 160ms ease-out;
+  }
+
+  /* Native form controls match the theme everywhere, without touching their markup. */
+  select,
+  input:not([type="checkbox"], [type="radio"]) {
+    background-color: oklch(0.13 0.01 60);
+    color: var(--foreground);
+    border-color: var(--input);
+    transition:
+      border-color 160ms ease-out,
+      box-shadow 160ms ease-out;
+  }
+  select:hover,
+  input:not([type="checkbox"], [type="radio"]):hover {
+    border-color: oklch(0.78 0.12 80 / 55%);
+  }
+  select:focus-visible,
+  input:not([type="checkbox"], [type="radio"]):focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px oklch(0.8 0.13 80 / 30%);
+    outline: none;
+  }
+  select {
+    appearance: none;
+    /* Room for the chevron, over any padding utility on the element. */
+    padding-inline-end: 2rem !important;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--primary) 50%),
+      linear-gradient(135deg, var(--primary) 50%, transparent 50%);
+    background-position:
+      calc(100% - 1rem) 55%,
+      calc(100% - 0.65rem) 55%;
+    background-size: 0.35rem 0.35rem;
+    background-repeat: no-repeat;
+  }
+  option {
+    background-color: var(--card);
+    color: var(--foreground);
+  }
+  details > summary {
+    list-style: none;
+    transition: color 160ms ease-out;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+  details > summary::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-right: 0.6rem;
+    border-right: 2px solid var(--primary);
+    border-bottom: 2px solid var(--primary);
+    transform: rotate(-45deg);
+    transition: transform 180ms ease-out;
+    flex-shrink: 0;
+  }
+  details[open] > summary::before {
+    transform: rotate(45deg);
+  }
+  details > summary:hover {
+    color: var(--primary);
+  }
+  table th {
+    color: var(--muted-foreground);
+  }
+}
+
+@layer components {
+  /* A panel is an object on the table: brass hairline, top highlight, soft shadow. */
+  .panel {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(to bottom, oklch(0.23 0.013 60), var(--card));
+    box-shadow: var(--shadow-panel);
+  }
+  /* Faction accent, keyed by the faction id the markup already carries. */
+  [data-faction="karui"] {
+    --faction: var(--faction-karui);
+  }
+  [data-faction="ezomyte"] {
+    --faction: var(--faction-ezomyte);
+  }
+  [data-faction="maraketh"] {
+    --faction: var(--faction-maraketh);
+  }
+  /* A small inline link (a source badge) keeps a 44 px tap area on phones. */
+  @media (pointer: coarse) {
+    a[data-source] {
+      position: relative;
+    }
+    a[data-source]::after {
+      content: "";
+      position: absolute;
+      inset: -11px -4px;
+    }
+  }
+  .faction-accent {
+    border-top: 3px solid var(--faction, var(--primary));
+  }
+  .lift {
+    transition:
+      transform 200ms ease-out,
+      border-color 200ms ease-out,
+      box-shadow 200ms ease-out;
+  }
+  .lift:hover,
+  .lift:focus-within {
+    transform: translateY(-3px);
+    border-color: oklch(0.78 0.12 80 / 60%);
+    box-shadow: var(--shadow-panel), var(--glow-ember);
+  }
+  .lift:active {
+    transform: translateY(-1px) scale(0.99);
+  }
+  .lift .lift-art {
+    transition: transform 220ms ease-out;
+  }
+  .lift:hover .lift-art {
+    transform: scale(1.04);
+  }
+  .rise-in {
+    animation: rise-in 200ms ease-out both;
+  }
+  .embers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        1.5px 1.5px at 20% 80%,
+        oklch(0.8 0.17 55 / 90%),
+        transparent
+      ),
+      radial-gradient(
+        1px 1px at 65% 70%,
+        oklch(0.8 0.17 55 / 80%),
+        transparent
+      ),
+      radial-gradient(
+        2px 2px at 40% 95%,
+        oklch(0.75 0.17 45 / 70%),
+        transparent
+      ),
+      radial-gradient(
+        1px 1px at 85% 90%,
+        oklch(0.85 0.15 70 / 80%),
+        transparent
+      ),
+      radial-gradient(
+        1.5px 1.5px at 10% 60%,
+        oklch(0.8 0.17 55 / 60%),
+        transparent
+      );
+    background-size: 100% 100%;
+    animation: ember-drift 14s linear infinite;
+    opacity: 0.8;
+  }
+  .flicker {
+    animation: flicker 5s ease-in-out infinite;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes ember-drift {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(-45%);
+    opacity: 0;
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.88;
+  }
+  60% {
+    opacity: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .lift:hover,
+  .lift:focus-within,
+  .lift:active,
+  .lift:hover .lift-art {
+    transform: none;
   }
 }
