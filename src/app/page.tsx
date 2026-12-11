@@ -4,7 +4,7 @@ import { preload } from "react-dom";
 import { HomeDataNote } from "@/components/data-stage";
 import { Emblem } from "@/components/icons/emblem";
 import { BrassDivider } from "@/components/panel";
-import { pageArt, type PageArtId } from "@/lib/art";
+import { pageArt, type ArtRef, type PageArtId } from "@/lib/art";
 import { getCurrentPatch } from "@/lib/game-data";
 
 const PAGES = [
@@ -51,19 +51,25 @@ function HeroArt() {
   if (!wide) return null;
   const tall = pageArt("hero-portrait");
   const common = { alt: wide.alt, unoptimized: true, sizes: "100vw", loading: "eager" as const };
-  const { props: wideProps } = getImageProps({ ...common, ...wide });
-  const tallProps = tall ? getImageProps({ ...common, ...tall }).props : null;
-  // Preload only the file this screen will show, so a phone never fetches the wide one.
-  preload(wide.src, { as: "image", fetchPriority: "high", media: tall ? PHONE_UP : undefined });
-  if (tall) preload(tall.src, { as: "image", fetchPriority: "high", media: PHONE });
+  const { src, width, height } = wide;
+  const { props: wideProps } = getImageProps({ ...common, src, width, height });
+  // Preload only the file this screen will show, so a phone never fetches the wide one,
+  // and the AVIF copy where there is one: about 40% of the WebP's bytes. A browser without
+  // AVIF skips a preload typed image/avif and falls back to the WebP in <picture>.
+  const preloadArt = (art: ArtRef, media: string | undefined) =>
+    preload(art.avif ?? art.src, {
+      as: "image",
+      fetchPriority: "high",
+      media,
+      ...(art.avif ? { type: "image/avif" } : {}),
+    });
+  preloadArt(wide, tall ? PHONE_UP : undefined);
+  if (tall) preloadArt(tall, PHONE);
   return (
     <picture>
-      {tallProps ? (
-        <source
-          media={PHONE}
-          srcSet={tallProps.srcSet ?? tallProps.src}
-        />
-      ) : null}
+      {tall?.avif ? <source media={PHONE} type="image/avif" srcSet={tall.avif} /> : null}
+      {tall ? <source media={PHONE} srcSet={tall.src} /> : null}
+      {wide.avif ? <source type="image/avif" srcSet={wide.avif} /> : null}
       {/* eslint-disable-next-line jsx-a11y/alt-text -- getImageProps supplies alt */}
       <img
         {...wideProps}
@@ -90,6 +96,8 @@ function PageCard({ page }: { page: (typeof PAGES)[number] }) {
               width={art.width}
               height={art.height}
               unoptimized
+              // Below the hero on a phone: never compete with the hero art for a slow connection.
+              fetchPriority="low"
               className="lift-art h-full w-full object-cover"
             />
           ) : (

@@ -116,5 +116,6 @@ npx convex dev --once  # push the Convex schema to the dev deployment
 - No page calls Convex during the build. `src/proxy.ts` looks a short link up at request time
   (with Cache Components a page can't set a 404 status after its shell streams), and the Short
   link button calls Convex only when tapped. Keep it that way, or the build command above stops being safe.
-- The Convex client provider renders its children unchanged when `NEXT_PUBLIC_CONVEX_URL` is
-  missing, so the app always builds without Convex.
+- There is no Convex React provider: nothing subscribes to Convex, and the provider only added
+  JavaScript to every page. The Short link button uses `ConvexHttpClient` when tapped, so the
+  app always builds and runs without `NEXT_PUBLIC_CONVEX_URL`.

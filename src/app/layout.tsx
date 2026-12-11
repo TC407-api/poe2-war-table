@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Cinzel, Geist, Geist_Mono } from "next/font/google";
-import { ConvexClientProvider } from "@/components/convex-client-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -54,11 +53,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`dark ${geistSans.variable} ${geistMono.variable} ${cinzel.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <ConvexClientProvider>
-          <SiteHeader />
-          <main className="flex w-full flex-1 flex-col">{children}</main>
-          <SiteFooter />
-        </ConvexClientProvider>
+        <SiteHeader />
+        <main className="flex w-full flex-1 flex-col">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

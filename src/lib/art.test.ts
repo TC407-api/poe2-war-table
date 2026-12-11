@@ -57,6 +57,10 @@ describe("art map", () => {
     for (const ref of allArt()) {
       expect(ref.src).toMatch(/^\/art\/[a-z0-9-]+\.(webp|png)$/);
       expect(existsSync(join(process.cwd(), "public", ref.src))).toBe(true);
+      if (ref.avif !== undefined) {
+        expect(ref.avif).toMatch(/^\/art\/[a-z0-9-]+\.avif$/);
+        expect(existsSync(join(process.cwd(), "public", ref.avif))).toBe(true);
+      }
       expect(typeof ref.alt).toBe("string");
       expect(ref.width).toBeGreaterThan(0);
       expect(ref.height).toBeGreaterThan(0);
