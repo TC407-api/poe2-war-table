@@ -54,10 +54,13 @@ type Room = {
   poppedOut: boolean;
 };
 
-function joinRoom(): Room | null {
+/** The War Room's own page. It always opens its own room, even if a pop-out navigated to it. */
+const ROOM_PATH = "/plan";
+
+function joinRoom(pathname: string): Room | null {
   if (typeof BroadcastChannel === "undefined") return null;
   try {
-    const fromHash = roomFromHash(window.location.hash);
+    const fromHash = pathname === ROOM_PATH ? null : roomFromHash(window.location.hash);
     return { id: fromHash ?? newRoomId(), self: newRoomId(), poppedOut: fromHash !== null };
   } catch {
     return null; // No crypto.randomUUID outside a secure context: no sync, the page still works.
@@ -93,7 +96,7 @@ export function usePlanUrl(): {
   const current = useRef(param);
   const channel = useRef<BroadcastChannel | null>(null);
   // Never shown, so reading it on the first browser render can't mismatch.
-  const [room] = useState(() => (typeof window === "undefined" ? null : joinRoom()));
+  const [room] = useState(() => (typeof window === "undefined" ? null : joinRoom(pathname)));
   /** The newest plan this window knows of, and its version, whether or not the URL shows it yet. */
   const known = useRef<{ param: string | null } & Version>({
     param,
@@ -101,8 +104,12 @@ export function usePlanUrl(): {
     from: room?.self ?? "",
   });
 
+  /** The `p` this window last asked the router for, which the URL may not show yet. */
+  const target = useRef(param);
+
   const replaceUrl = useCallback(
     (next: string | null) => {
+      target.current = next;
       const hash = room?.poppedOut ? roomHash(room.id) : "";
       router.replace(next ? `${pathname}?${PLAN_PARAM}=${next}${hash}` : `${pathname}${hash}`, {
         scroll: false,
@@ -126,7 +133,7 @@ export function usePlanUrl(): {
       }
       if (!isNewer(message, known.current)) return;
       known.current = { param: message.param, seq: message.seq, from: message.from };
-      if (message.param === current.current) return;
+      if (message.param === target.current) return;
       // A newer change wins over any edit of ours still encoding, and our own
       // writes that haven't come back can't be told apart from it now.
       latestEdit.current++;
