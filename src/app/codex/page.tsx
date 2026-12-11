@@ -7,6 +7,7 @@ import { getCurrentPatch } from "@/lib/game-data";
 import { entityName } from "@/lib/game-data/format";
 import type { Patch, Unit } from "@/lib/game-data/schema";
 import { unitAnchor } from "@/lib/site";
+import { PageHeader, PageShell, Panel } from "@/components/panel";
 import { findStrengths, findWeaknesses, type CounterMatch } from "@/lib/planner/counters";
 
 export const metadata: Metadata = { title: "Codex" };
@@ -83,12 +84,7 @@ function UnitCard({ patch, unit }: { patch: Patch; unit: Unit }) {
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="font-heading text-xl font-semibold">{title}</h2>
-      {children}
-    </section>
-  );
+  return <Panel title={title}>{children}</Panel>;
 }
 
 export default function CodexPage() {
@@ -109,14 +105,13 @@ export default function CodexPage() {
   ];
 
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex flex-col gap-2">
-        <h1 className="font-heading text-3xl font-semibold">Codex</h1>
+    <PageShell>
+      <PageHeader title="Codex">
         <p className="text-muted-foreground">
           {patch.patch.league} · {patch.patch.label}. Each value shows where it came from.
         </p>
         <SourceLegend />
-      </div>
+      </PageHeader>
 
       <Section title="Units by faction">
         {groups.map((group) => (
@@ -160,6 +155,6 @@ export default function CodexPage() {
           </ul>
         )}
       </Section>
-    </div>
+    </PageShell>
   );
 }

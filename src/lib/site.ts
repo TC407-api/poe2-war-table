@@ -9,6 +9,9 @@ export const DISCLAIMER =
 
 export const REPO_URL = "https://github.com/TC407-api/poe2-war-table";
 
+/** Production address, so share cards get absolute image links. */
+export const SITE_URL = "https://poe2-war-table.vercel.app";
+
 export const NAV_LINKS = [
   { href: "/codex", label: "Codex" },
   { href: "/counters", label: "Counters" },

@@ -7,6 +7,7 @@ import { getCurrentPatch } from "@/lib/game-data";
 import type { CastleReward, Patch } from "@/lib/game-data/schema";
 import { emptyPlan } from "@/lib/game-data/share-state";
 import { compareFactions } from "@/lib/planner/compare";
+import { PageHeader, PageShell, Panel } from "@/components/panel";
 import { encodePlan, PLAN_PARAM } from "@/lib/planner/share-url";
 
 export const metadata: Metadata = { title: "Compare factions" };
@@ -90,26 +91,23 @@ export default async function ComparePage() {
     patch.factions.map((faction) => faction.id),
   );
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex flex-col gap-2">
-        <h1 className="font-heading text-3xl font-semibold">Compare factions</h1>
+    <PageShell>
+      <PageHeader title="Compare factions">
         <p className="text-muted-foreground">
           What the data says about each faction, side by side, from {patch.patch.label}. Most of it
           is unknown until the league launches.
         </p>
         <SourceLegend />
-      </div>
+      </PageHeader>
 
-      <section className="flex flex-col gap-3">
-        <h2 className="font-heading text-xl font-semibold">The same for every faction</h2>
+      <Panel title={"The same for every faction"}>
         <LeagueRules patch={patch} />
-      </section>
+      </Panel>
 
-      <section className="flex flex-col gap-3">
-        <h2 className="font-heading text-xl font-semibold">Each faction</h2>
+      <Panel title={"Each faction"}>
         <FactionTable patch={patch} columns={columns} planHrefs={planHrefs} />
         <FactionCards patch={patch} columns={columns} planHrefs={planHrefs} />
-      </section>
-    </div>
+      </Panel>
+    </PageShell>
   );
 }

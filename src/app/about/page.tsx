@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AboutDataSource, AboutThanks } from "@/components/data-stage";
 import { SourceDescriptions } from "@/components/source-badge";
 import { getCurrentPatch } from "@/lib/game-data";
+import { PageHeader, PageShell, Panel } from "@/components/panel";
 import { DISCLAIMER, REPO_URL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "About" };
@@ -12,11 +13,10 @@ const PATCH_NOTES_URL = "https://pathofexile2.com/community/post/683";
 export default function AboutPage() {
   const { patch } = getCurrentPatch();
   return (
-    <div className="flex flex-col gap-8">
-      <h1 className="font-heading text-3xl font-semibold">About</h1>
+    <PageShell>
+      <PageHeader title="About" />
 
-      <section className="flex flex-col gap-3">
-        <h2 className="font-heading text-xl font-semibold">Where the data comes from</h2>
+      <Panel title={"Where the data comes from"}>
         <AboutDataSource patch={patch} />
         <p>
           Every value is labelled with its source: preview, datamined, verified or community. A value
@@ -46,10 +46,9 @@ export default function AboutPage() {
           War Table never reads the game client or its files, and never calls Grinding Gear Games&apos;
           internal site APIs.
         </p>
-      </section>
+      </Panel>
 
-      <section className="flex flex-col gap-3">
-        <h2 className="font-heading text-xl font-semibold">What GGG&apos;s 1.0.0 notes say</h2>
+      <Panel title={"What GGG's 1.0.0 notes say"}>
         <ul className="flex list-disc flex-col gap-1 pl-6">
           <li>
             Teaming up with your faction to capture castles is described as a new global feature for
@@ -72,10 +71,9 @@ export default function AboutPage() {
           </a>
           .
         </p>
-      </section>
+      </Panel>
 
-      <section className="flex flex-col gap-3">
-        <h2 className="font-heading text-xl font-semibold">Credits</h2>
+      <Panel title={"Credits"}>
         <p>
           War Table is free and open source under the MIT license, built by the War Table
           contributors. The code and the data are on{" "}
@@ -85,12 +83,11 @@ export default function AboutPage() {
           , and corrections are welcome there.
         </p>
         <AboutThanks patch={patch} />
-      </section>
+      </Panel>
 
-      <section className="flex flex-col gap-3">
-        <h2 className="font-heading text-xl font-semibold">Disclaimer</h2>
+      <Panel title={"Disclaimer"}>
         <p>{DISCLAIMER}</p>
-      </section>
-    </div>
+      </Panel>
+    </PageShell>
   );
 }

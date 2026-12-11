@@ -17,6 +17,7 @@ import {
 } from "@/lib/planner/totals";
 import { AdviceList, WeaknessList } from "./counter-advice";
 import { fieldClass, PickList } from "./pick-list";
+import { Panel } from "@/components/panel";
 import { armyGroups, armyPicks, editArmy, editEnemy, enemyGroups, enemyPicks } from "./plan-options";
 import { ShortLinkButton } from "./short-link-button";
 import { StrongholdSection } from "./stronghold-section";
@@ -25,12 +26,7 @@ import { planToParam, usePlanUrl } from "./use-plan-url";
 const NO_BUILDING_DATA = "building data arrives with the patch";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="flex flex-col gap-3">
-      <h2 className="font-heading text-xl font-semibold">{title}</h2>
-      {children}
-    </section>
-  );
+  return <Panel title={title}>{children}</Panel>;
 }
 
 /** Lines shown above a plan: an unreadable link, or a plan pinned to older data. */

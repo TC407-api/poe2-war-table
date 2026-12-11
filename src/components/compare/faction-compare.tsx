@@ -160,7 +160,7 @@ export function FactionCards({ patch, columns, planHrefs }: Props) {
   return (
     <ul className="flex flex-col gap-4 md:hidden">
       {columns.map((column) => (
-        <li key={column.faction.id} className="flex flex-col gap-2 rounded-md border p-4" data-faction={column.faction.id}>
+        <li key={column.faction.id} className="panel faction-accent flex flex-col gap-2 p-4" data-faction={column.faction.id}>
           <h3 className="font-heading text-lg font-semibold">
             <FactionName column={column} />
           </h3>
