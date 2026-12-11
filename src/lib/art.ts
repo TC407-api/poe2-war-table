@@ -10,6 +10,8 @@ export type ArtRef = {
   alt: string;
   width: number;
   height: number;
+  /** A smaller AVIF copy of the same picture, same size, for browsers that take it. */
+  avif?: string;
 };
 
 export type EntityArtKind = "units" | "factions" | "classes" | "resources";
@@ -23,8 +25,20 @@ export type PageArtId =
   | "card-plan";
 
 export const PAGE_ART: Partial<Record<PageArtId, ArtRef>> = {
-  hero: { src: "/art/hero-war-table.webp", alt: "", width: 1600, height: 900 },
-  "hero-portrait": { src: "/art/hero-war-table-portrait.webp", alt: "", width: 480, height: 640 },
+  hero: {
+    src: "/art/hero-war-table.webp",
+    avif: "/art/hero-war-table.avif",
+    alt: "",
+    width: 1600,
+    height: 900,
+  },
+  "hero-portrait": {
+    src: "/art/hero-war-table-portrait.webp",
+    avif: "/art/hero-war-table-portrait.avif",
+    alt: "",
+    width: 480,
+    height: 640,
+  },
   "card-codex": { src: "/art/card-codex.webp", alt: "", width: 640, height: 480 },
   "card-counters": { src: "/art/card-counters.webp", alt: "", width: 640, height: 480 },
   "card-compare": { src: "/art/card-compare.webp", alt: "", width: 640, height: 480 },

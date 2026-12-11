@@ -8,7 +8,7 @@ The emblem (`src/app/icon.svg`, `src/components/icons/emblem.tsx`) is drawn by h
 is rendered from it. `opengraph-image.png` and `twitter-image.png` are cut from the hero, with the
 words set afterwards in Cinzel and Geist; the model drew no text.
 
-## hero-war-table.webp
+## hero-war-table.webp (and hero-war-table.avif)
 
 - Model: `gpt-image-2.6-sunburst`, 2048x1152, quality `xhigh`, variant 1 of 3
 - Date: 2026-12-11
@@ -17,7 +17,7 @@ words set afterwards in Cinzel and Geist; the model drew no text.
 
   > STYLE: original dark-fantasy concept art, painterly digital painting, dramatic low-key lighting from candles and embers, warm brass and ember highlights against deep charcoal shadows, gritty and weathered materials, rich texture, cinematic composition, no text, no letters, no logos, no watermarks, no UI. A heavy oak war table in a stone keep at night seen from a low three-quarter angle, a large hand-inked map of a ruined land spread across it, carved wooden army figurines and small banner pins clustered around a castle drawn on the map, an iron candelabra and guttering candles, a dagger pinning the map's corner, wax seals and a brass compass, smoke and drifting embers, empty dark space on the left third for a headline. Wide 16:9 composition with the table and candles in the right two thirds.
 
-## hero-war-table-portrait.webp
+## hero-war-table-portrait.webp (and hero-war-table-portrait.avif)
 
 - Model: `gpt-image-2.6-sunburst`, 2048x1152, quality `xhigh`, variant 1 of 3
 - Date: 2026-12-11
@@ -67,3 +67,9 @@ words set afterwards in Cinzel and Geist; the model drew no text.
 
   > Seamless tileable texture of dark worn leather with faint scratches, very low contrast, near-black warm brown, flat even lighting, no vignette, no text, no logos.
 
+
+## AVIF copies
+
+`hero-war-table.avif` and `hero-war-table-portrait.avif` are the same pictures re-encoded from the
+WebP files with Pillow (AVIF, quality 40, speed 2) outside the repo, for a faster home page on
+slow phones. No new art.
