@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { MAX_PARAM_LENGTH } from "@/lib/planner/limits";
 import {
   channelName,
+  isNewer,
   isRoomId,
   newRoomId,
   parseSyncMessage,
@@ -27,13 +28,31 @@ describe("room ids", () => {
   });
 });
 
+const FROM = "0b5c7c1e-1111-4222-8333-944455556666";
+const v = { seq: 3, from: FROM };
+
+describe("isNewer", () => {
+  it("orders by counter, then by sender id, so every window picks the same winner", () => {
+    expect(isNewer({ seq: 2, from: "a" }, { seq: 1, from: "z" })).toBe(true);
+    expect(isNewer({ seq: 1, from: "z" }, { seq: 2, from: "a" })).toBe(false);
+    expect(isNewer({ seq: 2, from: "b" }, { seq: 2, from: "a" })).toBe(true);
+    expect(isNewer({ seq: 2, from: "a" }, { seq: 2, from: "b" })).toBe(false);
+    expect(isNewer({ seq: 2, from: "a" }, { seq: 2, from: "a" })).toBe(false);
+  });
+});
+
 describe("parseSyncMessage", () => {
   it("reads the two message shapes", () => {
     expect(parseSyncMessage({ type: "hello" })).toEqual({ type: "hello" });
-    expect(parseSyncMessage({ type: "plan", param: null })).toEqual({ type: "plan", param: null });
-    expect(parseSyncMessage({ type: "plan", param: "abc_-123" })).toEqual({
+    expect(parseSyncMessage({ type: "plan", param: null, ...v })).toEqual({
+      type: "plan",
+      param: null,
+      ...v,
+    });
+    expect(parseSyncMessage({ type: "plan", param: "abc_-123", ...v })).toEqual({
       type: "plan",
       param: "abc_-123",
+      ...v,
     });
   });
 
@@ -46,18 +65,26 @@ describe("parseSyncMessage", () => {
       [],
       {},
       { type: "hello", extra: 1 },
-      { type: "plan" },
-      { type: "plan", param: 7 },
-      { type: "plan", param: "" },
-      { type: "plan", param: "a b" },
-      { type: "plan", param: "<b>x</b>" },
-      { type: "plan", param: "abc=" },
-      { type: "plan", param: "a".repeat(MAX_PARAM_LENGTH + 1) },
-      { type: "plan", param: "abc", extra: true },
-      { type: "layout", param: "abc" },
+      { type: "plan", ...v },
+      { type: "plan", param: "abc" },
+      { type: "plan", param: "abc", seq: 1 },
+      { type: "plan", param: "abc", seq: -1, from: FROM },
+      { type: "plan", param: "abc", seq: 1.5, from: FROM },
+      { type: "plan", param: "abc", seq: "1", from: FROM },
+      { type: "plan", param: "abc", seq: 1, from: "bad" },
+      { type: "plan", param: 7, ...v },
+      { type: "plan", param: "", ...v },
+      { type: "plan", param: "a b", ...v },
+      { type: "plan", param: "<b>x</b>", ...v },
+      { type: "plan", param: "abc=", ...v },
+      { type: "plan", param: "a".repeat(MAX_PARAM_LENGTH + 1), ...v },
+      { type: "plan", param: "abc", extra: true, ...v },
+      { type: "layout", param: "abc", ...v },
     ]) {
       expect(parseSyncMessage(data)).toBeNull();
     }
-    expect(parseSyncMessage({ type: "plan", param: "a".repeat(MAX_PARAM_LENGTH) })).not.toBeNull();
+    expect(
+      parseSyncMessage({ type: "plan", param: "a".repeat(MAX_PARAM_LENGTH), ...v }),
+    ).not.toBeNull();
   });
 });
