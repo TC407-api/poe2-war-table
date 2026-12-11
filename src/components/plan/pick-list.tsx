@@ -97,7 +97,7 @@ export function PickList({ label, groups, picks, showCounts = true, emptyText, .
       ) : (
         <ul className="flex flex-col gap-2">
           {picks.map((pick) => (
-            <li key={pick.value} className="flex flex-wrap items-center gap-2 text-sm">
+            <li key={pick.value} data-pick={pick.value} className="flex flex-wrap items-center gap-2 text-sm">
               {showCounts ? (
                 <CountInput
                   label={`How many ${pick.label}`}
