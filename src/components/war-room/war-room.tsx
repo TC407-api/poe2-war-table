@@ -21,6 +21,7 @@ import {
 } from "@/components/plan/plan-editor";
 import { SourceLegend } from "@/components/source-badge";
 import { usePlanUrl } from "@/components/plan/use-plan-url";
+import { roomHash } from "@/lib/war-room/plan-sync";
 import {
   closePanel,
   defaultPresetFor,
@@ -122,7 +123,7 @@ const SHORTCUTS: [string, string][] = [
  * browser. On a phone the panels become a deck you swipe through.
  */
 export function WarRoom() {
-  const { view, update } = usePlanUrl();
+  const { view, update, roomId } = usePlanUrl();
   // Only ever rendered in the browser: useSearchParams keeps it out of the static shell.
   const [layout, setLayout] = useState<Layout>(() =>
     typeof window === "undefined" ? preset("plan-focus") : loadLayout(),
@@ -322,9 +323,12 @@ export function WarRoom() {
     },
     onPopOut: POP_OUT[id]
       ? () => {
-          const query = id === "counters" ? window.location.search : "";
+          // Counters edits the same plan, so it joins this room and stays in sync.
+          const synced = id === "counters";
+          const query = synced ? window.location.search : "";
+          const hash = synced && roomId ? roomHash(roomId) : "";
           window.open(
-            `${POP_OUT[id]}${query}`,
+            `${POP_OUT[id]}${query}${hash}`,
             `war-table-${id}`,
             "popup,width=760,height=900,noopener",
           );
