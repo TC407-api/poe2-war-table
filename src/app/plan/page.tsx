@@ -11,14 +11,22 @@ export default function PlanPage() {
     <PageShell>
       <PageHeader title="Plan">
         <p className="text-muted-foreground">
-          Build an army and a stronghold, see what counters the enemy, and share the plan as a link.
-          The plan is stored in the link itself, not on a server.
+          Build an army and a stronghold, see what counters the enemy, and share
+          the plan as a link. The plan is stored in the link itself, not on a
+          server.
         </p>
         <SourceLegend />
       </PageHeader>
-      <Suspense fallback={<p className="text-sm text-muted-foreground">Loading the plan…</p>}>
-        <PlanEditor />
-      </Suspense>
+      {/* Holds the empty plan's height so the footer doesn't jump when it renders. */}
+      <div className="min-h-[82rem] sm:min-h-[75rem]">
+        <Suspense
+          fallback={
+            <p className="text-sm text-muted-foreground">Loading the plan…</p>
+          }
+        >
+          <PlanEditor />
+        </Suspense>
+      </div>
     </PageShell>
   );
 }

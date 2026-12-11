@@ -14,13 +14,14 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 /** Display face for the wordmark and headings only; body text stays in Geist. */
 const cinzel = Cinzel({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: "700",
 });
 
 export const metadata: Metadata = {

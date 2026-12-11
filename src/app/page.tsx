@@ -1,5 +1,6 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { HomeDataNote } from "@/components/data-stage";
 import { Emblem } from "@/components/icons/emblem";
 import { BrassDivider } from "@/components/panel";
@@ -42,26 +43,28 @@ const buttonBase =
   "inline-flex min-h-11 items-center justify-center rounded-lg px-5 text-sm font-semibold transition-[transform,box-shadow,background-color,border-color] duration-150 ease-out active:scale-[0.98]";
 
 /** The hero's art: a wide picture, a portrait crop on phones, preloaded. Nothing until the art lands. */
+const PHONE = "(max-width: 640px)";
+const PHONE_UP = "(min-width: 641px)";
+
 function HeroArt() {
   const wide = pageArt("hero");
   if (!wide) return null;
   const tall = pageArt("hero-portrait");
-  const common = { alt: wide.alt, unoptimized: true, sizes: "100vw" };
-  const { props: wideProps } = getImageProps({
-    ...common,
-    ...wide,
-    preload: !tall,
-  });
+  const common = { alt: wide.alt, unoptimized: true, sizes: "100vw", loading: "eager" as const };
+  const { props: wideProps } = getImageProps({ ...common, ...wide });
   const tallProps = tall ? getImageProps({ ...common, ...tall }).props : null;
+  // Preload only the file this screen will show, so a phone never fetches the wide one.
+  preload(wide.src, { as: "image", fetchPriority: "high", media: tall ? PHONE_UP : undefined });
+  if (tall) preload(tall.src, { as: "image", fetchPriority: "high", media: PHONE });
   return (
     <picture>
       {tallProps ? (
         <source
-          media="(max-width: 640px)"
+          media={PHONE}
           srcSet={tallProps.srcSet ?? tallProps.src}
         />
       ) : null}
-      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- getImageProps supplies alt */}
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- getImageProps supplies alt */}
       <img
         {...wideProps}
         fetchPriority="high"
@@ -115,6 +118,8 @@ export default function HomePage() {
           aria-hidden
           className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,oklch(0.13_0.01_60/96%)_0%,oklch(0.13_0.01_60/80%)_45%,oklch(0.13_0.01_60/20%)_100%),linear-gradient(to_top,var(--background),transparent_35%),radial-gradient(ellipse_60%_80%_at_80%_60%,oklch(0.72_0.16_48/22%),transparent_70%)]"
         />
+        {/* Phones show the portrait crop behind the words, so darken it evenly. */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[oklch(0.13_0.01_60/62%)] sm:hidden" />
         <div aria-hidden className="embers -z-10" />
         <div className="mx-auto flex min-h-[28rem] w-full max-w-6xl flex-col justify-center gap-5 px-4 py-14 sm:min-h-[34rem] sm:px-6">
           <h1 className="font-heading text-5xl font-bold text-foreground drop-shadow-[0_2px_12px_oklch(0_0_0/60%)] sm:text-7xl">

@@ -29,10 +29,11 @@ const SAMPLE: ArtRef = {
 };
 
 describe("art map", () => {
+  const hero = PAGE_ART.hero;
   afterEach(() => {
     delete ENTITY_ART.units["sample-unit"];
     delete FALLBACK_ART.units;
-    delete PAGE_ART.hero;
+    PAGE_ART.hero = hero;
   });
 
   it("gives every id in the current patch its own art or its kind's fallback", () => {
@@ -73,6 +74,8 @@ describe("art map", () => {
   });
 
   it("returns page art or null", () => {
+    expect(pageArt("hero")).toBe(hero);
+    delete PAGE_ART.hero;
     expect(pageArt("hero")).toBeNull();
     PAGE_ART.hero = SAMPLE;
     expect(pageArt("hero")).toBe(SAMPLE);

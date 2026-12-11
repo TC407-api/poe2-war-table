@@ -127,6 +127,7 @@
   --faction-karui: oklch(0.72 0.11 180);
   --faction-ezomyte: oklch(0.72 0.11 140);
   --faction-maraketh: oklch(0.82 0.12 85);
+  --texture: url("/art/texture-leather.webp");
   --glow-ember:
     0 0 0 1px oklch(0.72 0.16 48 / 35%),
     0 8px 28px -6px oklch(0.72 0.16 48 / 35%);
@@ -155,8 +156,9 @@
         transparent 55%,
         oklch(0 0 0 / 55%) 100%
       ),
+      linear-gradient(oklch(0.16 0.01 60 / 72%), oklch(0.16 0.01 60 / 72%)),
       var(--texture, none);
-    background-attachment: fixed;
+
   }
   ::selection {
     background: oklch(0.78 0.12 80 / 35%);
@@ -195,7 +197,8 @@
   }
   select {
     appearance: none;
-    padding-right: 2rem;
+    /* Room for the chevron, over any padding utility on the element. */
+    padding-inline-end: 2rem !important;
     background-image:
       linear-gradient(45deg, transparent 50%, var(--primary) 50%),
       linear-gradient(135deg, var(--primary) 50%, transparent 50%);
@@ -255,6 +258,17 @@
   }
   [data-faction="maraketh"] {
     --faction: var(--faction-maraketh);
+  }
+  /* A small inline link (a source badge) keeps a 44 px tap area on phones. */
+  @media (pointer: coarse) {
+    a[data-source] {
+      position: relative;
+    }
+    a[data-source]::after {
+      content: "";
+      position: absolute;
+      inset: -11px -4px;
+    }
   }
   .faction-accent {
     border-top: 3px solid var(--faction, var(--primary));
