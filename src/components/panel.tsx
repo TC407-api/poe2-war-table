@@ -42,7 +42,7 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={`panel flex flex-col gap-4 p-4 sm:p-6 ${className}`}>
+    <section className={`panel @container flex flex-col gap-4 p-4 sm:p-6 ${className}`}>
       {title ? (
         <h2 className="font-heading text-xl font-semibold text-primary">
           {title}

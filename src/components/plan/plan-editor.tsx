@@ -17,16 +17,21 @@ import {
 } from "@/lib/planner/totals";
 import { AdviceList, WeaknessList } from "./counter-advice";
 import { fieldClass, PickList } from "./pick-list";
-import { Panel } from "@/components/panel";
 import { armyGroups, armyPicks, editArmy, editEnemy, enemyGroups, enemyPicks } from "./plan-options";
 import { ShortLinkButton } from "./short-link-button";
 import { StrongholdSection } from "./stronghold-section";
-import { planToParam, usePlanUrl } from "./use-plan-url";
+import { planToParam } from "./use-plan-url";
 
 const NO_BUILDING_DATA = "building data arrives with the patch";
 
+/** A titled part of a War Room panel: a heading and its content, without a second frame. */
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return <Panel title={title}>{children}</Panel>;
+  return (
+    <section className="flex flex-col gap-3">
+      <h3 className="font-heading text-base font-semibold text-primary">{title}</h3>
+      {children}
+    </section>
+  );
 }
 
 /** Lines shown above a plan: an unreadable link, or a plan pinned to older data. */
@@ -152,16 +157,12 @@ function Totals({ patch, plan }: { patch: Patch; plan: PlanState }) {
   );
 }
 
-/** The planner. The plan lives in the URL, so every change here rewrites the link. */
-export function PlanEditor() {
-  const { view, update } = usePlanUrl();
-  if (!view) return <p className="text-sm text-muted-foreground">Loading the plan…</p>;
-  const { plan, patch, unreadable } = view;
+export type PlanProps = { plan: PlanState; patch: Patch; update: (plan: PlanState) => void };
 
+/** Faction, army, stronghold, costs and sharing: the War Room's Plan panel. */
+export function PlanSections({ plan, patch, update }: PlanProps) {
   return (
-    <div className="flex flex-col gap-10">
-      <PlanNotices patch={patch} unreadable={unreadable} />
-
+    <div className="flex flex-col gap-6">
       <Section title="Faction">
         <label className="flex flex-col gap-1 text-sm font-medium">
           Your faction
@@ -192,6 +193,23 @@ export function PlanEditor() {
         />
       </Section>
 
+      <Section title="Stronghold">
+        <StrongholdSection patch={patch} plan={plan} onChange={update} />
+      </Section>
+
+      <Section title="Costs">
+        <Totals patch={patch} plan={plan} />
+      </Section>
+
+      <ShareBar plan={plan} />
+    </div>
+  );
+}
+
+/** The enemy picks and what to field against them: the War Room's Counters panel. */
+export function CounterSections({ plan, patch, update }: PlanProps) {
+  return (
+    <div className="flex flex-col gap-6">
       <Section title="The enemy">
         <PickList
           label="Add an enemy unit or class"
@@ -204,20 +222,10 @@ export function PlanEditor() {
         />
       </Section>
 
-      <Section title="Stronghold">
-        <StrongholdSection patch={patch} plan={plan} onChange={update} />
-      </Section>
-
       <Section title="Counter advice">
         <AdviceList advice={adviseAgainst(patch, plan.enemy)} />
         <WeaknessList matchups={findWeaknesses(patch, plan.army.map((a) => a.unitId))} />
       </Section>
-
-      <Section title="Costs">
-        <Totals patch={patch} plan={plan} />
-      </Section>
-
-      <ShareBar plan={plan} />
     </div>
   );
 }

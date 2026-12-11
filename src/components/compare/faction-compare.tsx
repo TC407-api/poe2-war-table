@@ -92,10 +92,28 @@ type Props = {
   patch: Patch;
   columns: FactionColumn[];
   /** The /plan link for each faction id, with that faction picked. */
-  planHrefs: Record<string, string>;
+  planHrefs?: Record<string, string>;
+  /** In the War Room: pick the faction in the open plan instead of following a link. */
+  onPick?: (factionId: string) => void;
+  pickedId?: string | null;
 };
 
-function PlanLink({ href, name }: { href: string | undefined; name: string }) {
+function PlanAction({ props, column }: { props: Props; column: FactionColumn }) {
+  const { id, name } = column.faction;
+  if (props.onPick) {
+    const picked = props.pickedId === id;
+    return (
+      <button
+        type="button"
+        aria-pressed={picked}
+        onClick={() => props.onPick?.(id)}
+        className="inline-flex min-h-11 items-center underline underline-offset-4 aria-pressed:font-semibold aria-pressed:text-primary aria-pressed:no-underline sm:min-h-0"
+      >
+        {picked ? `Planning as ${name}` : `Plan as ${name}`}
+      </button>
+    );
+  }
+  const href = props.planHrefs?.[id];
   if (!href) return null;
   return (
     <Link href={href} className="inline-flex min-h-11 items-center underline underline-offset-4 sm:min-h-0">
@@ -114,9 +132,10 @@ function FactionName({ column }: { column: FactionColumn }) {
 }
 
 /** Wide screens: a table with the factions as columns. */
-export function FactionTable({ patch, columns, planHrefs }: Props) {
+export function FactionTable(props: Props) {
+  const { patch, columns } = props;
   return (
-    <table className="hidden w-full table-fixed text-left text-sm md:table">
+    <table className="hidden w-full table-fixed text-left text-sm @3xl:table">
       <thead>
         <tr className="border-b">
           <th className="w-40 py-2 pr-4 font-medium">
@@ -146,7 +165,7 @@ export function FactionTable({ patch, columns, planHrefs }: Props) {
           </th>
           {columns.map((column) => (
             <td key={column.faction.id} className="py-2 pr-4">
-              <PlanLink href={planHrefs[column.faction.id]} name={column.faction.name} />
+              <PlanAction props={props} column={column} />
             </td>
           ))}
         </tr>
@@ -156,9 +175,10 @@ export function FactionTable({ patch, columns, planHrefs }: Props) {
 }
 
 /** Phones: one card per faction, with the rows in the same order. */
-export function FactionCards({ patch, columns, planHrefs }: Props) {
+export function FactionCards(props: Props) {
+  const { patch, columns } = props;
   return (
-    <ul className="flex flex-col gap-4 md:hidden">
+    <ul className="flex flex-col gap-4 @3xl:hidden">
       {columns.map((column) => (
         <li key={column.faction.id} className="panel faction-accent flex flex-col gap-2 p-4" data-faction={column.faction.id}>
           <h3 className="font-heading text-lg font-semibold">
@@ -172,7 +192,7 @@ export function FactionCards({ patch, columns, planHrefs }: Props) {
               </div>
             ))}
           </dl>
-          <PlanLink href={planHrefs[column.faction.id]} name={column.faction.name} />
+          <PlanAction props={props} column={column} />
         </li>
       ))}
     </ul>

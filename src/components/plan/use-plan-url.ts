@@ -45,12 +45,23 @@ export function usePlanUrl(): { view: PlanView | null; update: (plan: PlanState)
   const pathname = usePathname();
   const param = useSearchParams().get(PLAN_PARAM);
   const [view, setView] = useState<PlanView | null>(null);
-  /** The last value this hook wrote to the URL; undefined before any write. */
-  const written = useRef<string | null | undefined>(undefined);
+  /**
+   * Values this hook wrote to the URL that it has not seen come back yet,
+   * oldest first. Two quick edits each write the URL, and the first can land
+   * after the second was made: it must not be read back over the newer plan.
+   */
+  const written = useRef<(string | null)[]>([]);
   const latestEdit = useRef(0);
+  /** The `p` the URL holds now, as of the last render that changed it. */
+  const current = useRef(param);
 
   useEffect(() => {
-    if (written.current !== undefined && written.current === param) return;
+    current.current = param;
+    const own = written.current.indexOf(param);
+    if (own >= 0) {
+      written.current = written.current.slice(own + 1);
+      return;
+    }
     let stale = false;
     void loadPlan(param).then((loaded) => {
       if (!stale) setView(loaded);
@@ -67,7 +78,8 @@ export function usePlanUrl(): { view: PlanView | null; update: (plan: PlanState)
       planToParam(plan).then(
         (next) => {
           if (edit !== latestEdit.current) return;
-          written.current = next;
+          // Writing the value the URL already holds changes nothing, and nothing comes back.
+          if (next !== current.current) written.current = [...written.current, next];
           router.replace(next ? `${pathname}?${PLAN_PARAM}=${next}` : pathname, { scroll: false });
         },
         // Too big for a link: the address keeps the last plan that fit, and

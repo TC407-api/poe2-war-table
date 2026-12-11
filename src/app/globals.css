@@ -382,3 +382,325 @@
     transform: none;
   }
 }
+
+/* The War Room on /plan. One DOM for every size: from 960px wide it is a
+   grid of resizable columns that fills the window, below that the panels
+   become a deck you swipe through. */
+@layer components {
+  .war-room {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    /* On a phone the deck fills the screen under the site header; the footer follows. */
+    height: calc(100dvh - 3.125rem);
+    padding: 0.5rem 0.75rem;
+  }
+  .war-room-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .war-room-controls {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+  .war-room-tabs {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    width: 100%;
+  }
+  .war-room-tabs button {
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    border-bottom: 2px solid transparent;
+  }
+  .war-room-tabs button[aria-current="true"] {
+    color: var(--foreground);
+    border-bottom-color: var(--primary);
+  }
+  .room-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    background: color-mix(in oklch, var(--card) 70%, transparent);
+  }
+  .room-chip:hover {
+    border-color: color-mix(in oklch, var(--primary) 60%, transparent);
+  }
+  .room-chip[aria-pressed="true"] {
+    color: var(--primary-foreground);
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .room-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.375rem;
+    color: var(--muted-foreground);
+    transition: color 120ms, background-color 120ms, transform 120ms;
+  }
+  .room-btn:hover {
+    color: var(--foreground);
+    background: var(--muted);
+  }
+  .war-room-grid {
+    display: flex;
+    min-height: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.75rem;
+    flex: 1 1 auto;
+  }
+  .war-room-column,
+  .war-room-tray {
+    display: contents;
+  }
+  .war-room-panel {
+    /* Holds its absolutely placed children (screen-reader text), which would
+       otherwise widen the page from inside the deck's scroller. */
+    position: relative;
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    scroll-snap-align: start;
+    overflow: hidden;
+  }
+  /* The deck always runs Plan, Counters, Codex, Compare, whatever the desktop layout. */
+  @media (max-width: 959.98px) {
+    .war-room-panel[data-panel="plan"] { order: 1; }
+    .war-room-panel[data-panel="counters"] { order: 2; }
+    .war-room-panel[data-panel="codex"] { order: 3; }
+    .war-room-panel[data-panel="compare"] { order: 4; }
+    /* The strip scrolls sideways rather than squeezing each total to nothing. */
+    .war-room-strip > div { flex: none; }
+  }
+  .war-room-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.5rem 0.375rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(to bottom, oklch(0.24 0.014 60 / 70%), transparent);
+  }
+  .war-room-grip,
+  .war-room-head .room-btn[data-move],
+  .war-room-head .room-btn[aria-expanded],
+  .war-room-divider {
+    display: none;
+  }
+  .war-room-actions {
+    /* Moving, collapsing, popping out and closing are desktop tools. */
+    display: none;
+    gap: 0.125rem;
+    margin-inline-start: auto;
+  }
+  .war-room-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 1rem;
+  }
+  .war-room-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: color-mix(in oklch, var(--card) 85%, transparent);
+    font-size: 0.875rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .war-room .is-linked {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+  .war-room-help {
+    margin: auto;
+    max-width: min(36rem, calc(100vw - 2rem));
+    padding: 1.25rem;
+    color: var(--foreground);
+  }
+  .war-room-help::backdrop {
+    background: oklch(0.1 0.01 60 / 70%);
+  }
+
+  @media (min-width: 960px) {
+    .war-room {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 0;
+      padding: 0.5rem 1rem 0;
+    }
+    .war-room-tabs {
+      display: none;
+    }
+    .war-room-actions {
+      display: flex;
+    }
+    .war-room-controls {
+      display: flex;
+    }
+    .war-room-grid {
+      flex: 1 1 auto;
+      height: auto;
+      overflow: hidden;
+      scroll-snap-type: none;
+      gap: 0;
+    }
+    .war-room-column {
+      display: flex;
+      flex-direction: column;
+      flex: var(--grow) 1 0;
+      min-width: 0;
+      min-height: 0;
+    }
+    .war-room-tray {
+      display: none;
+    }
+    .war-room-panel {
+      flex: var(--grow) 1 0;
+      min-height: 2.75rem;
+    }
+    .war-room-panel[data-collapsed] {
+      flex: none;
+    }
+    .war-room-panel[data-collapsed] .war-room-body {
+      display: none;
+    }
+    .war-room-grip,
+    .war-room-head .room-btn[data-move],
+    .war-room-head .room-btn[aria-expanded],
+    .war-room-divider {
+      display: inline-grid;
+    }
+    .war-room-head {
+      cursor: grab;
+    }
+    .war-room-head:active {
+      cursor: grabbing;
+    }
+    .war-room-head h2,
+    .war-room-head button {
+      cursor: default;
+    }
+    .war-room-divider {
+      flex: none;
+      place-items: center;
+      touch-action: none;
+      border-radius: 9999px;
+    }
+    .war-room-divider::after {
+      content: "";
+      border-radius: 9999px;
+      background: var(--border);
+      transition: background-color 120ms;
+    }
+    .war-room-divider:hover::after,
+    .war-room-divider:focus-visible::after,
+    .war-room-divider:active::after {
+      background: var(--primary);
+    }
+    .war-room-divider-col {
+      width: 0.75rem;
+      cursor: col-resize;
+    }
+    .war-room-divider-col::after {
+      width: 3px;
+      height: 3rem;
+    }
+    .war-room-divider-row {
+      height: 0.75rem;
+      cursor: row-resize;
+    }
+    .war-room-divider-row::after {
+      height: 3px;
+      width: 3rem;
+    }
+    .war-room-strip {
+      overflow: hidden;
+    }
+    .war-room[data-dragging] .war-room-panel {
+      transition: box-shadow 120ms;
+    }
+    .war-room[data-dragging] .war-room-panel[data-panel]:not([data-drop]) {
+      opacity: 0.92;
+    }
+    .war-room-panel[data-drop="before"] { box-shadow: inset 0 3px 0 var(--primary), var(--shadow-panel); }
+    .war-room-panel[data-drop="after"] { box-shadow: inset 0 -3px 0 var(--primary), var(--shadow-panel); }
+    .war-room-panel[data-drop="left"] { box-shadow: inset 3px 0 0 var(--primary), var(--shadow-panel); }
+    .war-room-panel[data-drop="right"] { box-shadow: inset -3px 0 0 var(--primary), var(--shadow-panel); }
+  }
+
+  /* Compact: tighter panels for a second monitor. */
+  .war-room[data-density="compact"] .war-room-body {
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+  }
+  .war-room[data-density="compact"] .war-room-body > div {
+    gap: 1rem;
+  }
+
+  @media (pointer: coarse) {
+    .room-btn {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .room-chip {
+      min-height: 2.75rem;
+    }
+  }
+}
+
+/* Outside the layers so it beats the footer's own utility classes: on /plan
+   from 960px wide the footer is one line under the room. */
+@media (min-width: 960px) {
+  /* The room fills the window between the header and a one-line footer. */
+  body:has([data-war-room]) {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  body:has([data-war-room]) main {
+    min-height: 0;
+  }
+  body:has([data-war-room]) .site-footer {
+    margin-top: 0;
+  }
+  body:has([data-war-room]) .site-footer-rule,
+  body:has([data-war-room]) .site-footer-emblem {
+    display: none;
+  }
+  body:has([data-war-room]) .site-footer-inner {
+    flex-direction: row;
+    align-items: center;
+    padding-block: 0.375rem;
+    gap: 1rem;
+    font-size: 0.75rem;
+  }
+  body:has([data-war-room]) .site-footer-lines {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    row-gap: 0;
+  }
+}
