@@ -82,7 +82,7 @@
     },
     {
       "kind": "treasury",
-      "appliesTo": "holder",
+      "appliesTo": null,
       "amount": {
         "value": null,
         "source": "preview",

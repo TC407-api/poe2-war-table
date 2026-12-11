@@ -75,6 +75,14 @@ function LeagueRules({ patch }: { patch: Patch }) {
       <dd className="mb-2 sm:mb-0">
         <Rewards rewards={rules.castleRewards.filter((r) => r.appliesTo === "faction")} />
       </dd>
+      {rules.castleRewards.some((r) => r.appliesTo === null) ? (
+        <>
+          <dt className="font-medium">Castle reward, recipient not announced</dt>
+          <dd className="mb-2 sm:mb-0">
+            <Rewards rewards={rules.castleRewards.filter((r) => r.appliesTo === null)} />
+          </dd>
+        </>
+      ) : null}
       <dt className="font-medium">Castles get harder to take the more your faction holds</dt>
       <dd>
         <SourcedValue sourced={rules.castleDifficultyScalesWithHoldings} />
