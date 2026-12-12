@@ -102,8 +102,10 @@ export default async function ComparePage() {
     <PageShell>
       <PageHeader title="Compare factions">
         <p className="text-muted-foreground">
-          What the data says about each faction, side by side, from {patch.patch.label}. Most of it
-          is unknown until the league launches.
+          What the data says about each faction, side by side, from {patch.patch.label}.
+          {patch.patch.stage === "preview"
+            ? " Most of it is unknown until the league launches."
+            : null}
         </p>
         <SourceLegend />
       </PageHeader>

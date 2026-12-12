@@ -1,0 +1,1964 @@
+[
+  {
+    "id": "barracks",
+    "name": "Barracks",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 0,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ezomyte-soldier",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 5200,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ezomyte-soldier",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Faster production of this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 3,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 10800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ezomyte-champion",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "iron-hall",
+    "name": "Iron Hall",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 5500,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "hedge-knight",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 15400,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "royal-knight",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "archery-range",
+    "name": "Archery Range",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 2000,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ezomyte-sharpshooter",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 6000,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ezomyte-sharpshooter",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Faster production of this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 3,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 17200,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ezomyte-longbowman",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "tavern",
+    "name": "Tavern",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 3000,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ezomyte-cleaver",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 5500,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ezomyte-cleaver",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Faster production of this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "adventurers-guild",
+    "name": "Adventurer's Guild",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 12200,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "adventurer",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "mage-academy",
+    "name": "Mage Academy",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 2800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "iron-thaumaturgist",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 7900,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "iron-thaumaturgist",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Faster production of this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "thaumaturgic-wing",
+    "name": "Thaumaturgic Wing",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 20400,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "iron-pyromancer",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "cathedral",
+    "name": "Cathedral",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 41503,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "seraph-of-blind-devotion",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "draiocht-grove",
+    "name": "Draiocht Grove",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 4500,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "skeleton-spriggan",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 13600,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "druidic-spriggans",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "clanless-thicket",
+    "name": "Clanless Thicket",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 7800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "cultist-archer",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "witchdoctors-hut",
+    "name": "Witchdoctor's Hut",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 9100,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "cultist-witch",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "occult-altar",
+    "name": "Occult Altar",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 14800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "cultist-soothsayer",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "ritual-site",
+    "name": "Ritual Site",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 3996,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 7992,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      },
+      {
+        "level": 3,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 15984,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "trading-post",
+    "name": "Trading Post",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 4800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 10800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      },
+      {
+        "level": 3,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 18000,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      },
+      {
+        "level": 4,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 27200,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      },
+      {
+        "level": 5,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 36800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "red-guard-barracks",
+    "name": "Red Guard Barracks",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 2800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "faridun-heavy-infantry",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 9600,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "crimson-blade-hall",
+    "name": "Crimson Blade Hall",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 2400,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "faridun-swordsman",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 6800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "faridun-swordsman",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Faster production of this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "sekhemas-keep",
+    "name": "Sekhema's Keep",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 10400,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "faridun-butcher",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "javelin-range",
+    "name": "Javelin Range",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 0,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "faridun-javelineer",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 4400,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "faridun-javelineer",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Faster production of this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "spearfighter-garrison",
+    "name": "Spearfighter Garrison",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 1600,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "faridun-spearwoman",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 3600,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "dekharas-arsenal",
+    "name": "Dekharas Arsenal",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 8800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "faridun-impaler",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "lost-men-haven",
+    "name": "Lost Men Haven",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 7600,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "faridun-tormentor",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 12400,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "faridun-tormentor",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Faster production of this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "mescaline-den",
+    "name": "Mescaline Den",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 16800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "faridun-plaguebringer",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "blasphemous-spire",
+    "name": "Blasphemous Spire",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 18800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "faridun-corpse-strider",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "chimera-rookery",
+    "name": "Chimera Rookery",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 37800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "chained-chimera",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "kabala-clan-hatchery",
+    "name": "Kabala Clan Hatchery",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 2600,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "serpent-clan",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 5400,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "serpent-clan",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Faster production of this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "kabala-spirit-lodge",
+    "name": "Kabala Spirit Lodge",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 8000,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "bewitching-serpent",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "jade-quarry",
+    "name": "Jade Quarry",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 2000,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 11200,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      },
+      {
+        "level": 3,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 22400,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "jade-carver",
+    "name": "Jade Carver",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 16600,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "naval-outpost",
+    "name": "Naval Outpost",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 1600,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "tasalio-trawler",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 7200,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "honoured-warmaster",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop with Jade"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 3,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 11000,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "tasalio-trawler",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Faster production of this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "fishing-village",
+    "name": "Fishing Village",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 0,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "spearfisher",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 5000,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "spearfisher",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Faster production of this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 3,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 11800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "jade-spearwoman",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop with Jade"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "pa-bulwark",
+    "name": "Pā Bulwark",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 3600,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ancestral-warrior",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 6800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ancestral-warrior",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Faster production of this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 3,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 16000,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "pa-stronghold",
+    "name": "Pā Stronghold",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 2000,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "karui-warrior",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 4000,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ancestral-hornbearer",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 3,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 13200,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "jade-warrior",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop with Jade"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "forest-of-tawhoa",
+    "name": "Forest of Tawhoa",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 10000,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "primal-spirit",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "volcano",
+    "name": "Volcano",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 21600,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ngamahu-ravager",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop with Jade"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 31600,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ngamahu-devastator",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop with Jade"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "temple-of-ngamahu",
+    "name": "Temple of Ngamahu",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 16800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "blackbark-demolisher",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop with Jade"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "ancestral-shrine",
+    "name": "Ancestral Shrine",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 5600,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ancestral-channeler",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks recruiting this troop"
+          }
+        ],
+        "requires": []
+      },
+      {
+        "level": 2,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 21200,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ancestral-channeler",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Faster production of this troop"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  },
+  {
+    "id": "sanctum-of-hinekora",
+    "name": "Sanctum of Hinekora",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "levels": [
+      {
+        "level": 1,
+        "cost": [
+          {
+            "resourceId": "building-cost",
+            "amount": {
+              "value": 16800,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+            }
+          }
+        ],
+        "produces": [
+          {
+            "unitId": "ancestral-guide",
+            "amount": {
+              "value": null,
+              "source": "datamined",
+              "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+              "note": "poe2db gives no amount"
+            },
+            "note": "Unlocks upgrading into this troop with Jade"
+          }
+        ],
+        "requires": []
+      }
+    ]
+  }
+]

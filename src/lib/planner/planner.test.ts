@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { getCurrentPatch, getPatch } from "@/lib/game-data";
+import { getPatch } from "@/lib/game-data";
+import { patches } from "@/lib/game-data/patches";
 import { emptyPlan, type PlanState } from "@/lib/game-data/share-state";
 import { checkPatchReferences } from "@/lib/game-data/validate";
 import { fixturePatch, getFixturePatch, olderFixturePatch } from "./__fixtures__/patches";
@@ -14,7 +15,7 @@ import {
   totalTroopsProduced,
 } from "./totals";
 
-const preview = getCurrentPatch();
+const preview = patches["preview-2026-12-03"];
 const names = (advice: ReturnType<typeof adviseAgainst>) =>
   advice.map((a) => a.counters.map((c) => c.otherName));
 

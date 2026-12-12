@@ -1,11 +1,17 @@
 {
-  "current": "preview-2026-12-03",
+  "current": "v1-0-0",
   "patches": [
     {
       "id": "preview-2026-12-03",
       "label": "Preview (December 3, 2026)",
       "gameVersion": null,
       "createdAt": "2026-12-03"
+    },
+    {
+      "id": "v1-0-0",
+      "label": "Version 1.0.0",
+      "gameVersion": "1.0.0",
+      "createdAt": "2026-12-12"
     }
   ]
 }

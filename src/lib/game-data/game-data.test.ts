@@ -17,17 +17,49 @@ function clonePreview(): Patch {
 
 describe("the preview patch", () => {
   it("passes the schema and the reference checks", () => {
-    const patch = getCurrentPatch();
+    const patch = patches[PREVIEW];
     expect(Patch.safeParse(patch).success).toBe(true);
     expect(checkPatchReferences(patch)).toEqual([]);
   });
 
   it("holds the three factions, four classes, three units and two counters", () => {
-    const patch = getCurrentPatch();
+    const patch = patches[PREVIEW];
     expect(patch.factions.map((f) => f.id)).toEqual(["karui", "ezomyte", "maraketh"]);
     expect(patch.unitClasses).toHaveLength(4);
     expect(patch.units).toHaveLength(3);
     expect(patch.counters).toHaveLength(2);
+  });
+
+  it("stays in the registry as a preview after launch, so old shared plans still open", () => {
+    expect(getPatch(PREVIEW)?.patch.stage).toBe("preview");
+  });
+});
+
+describe("the launch patch", () => {
+  const patch = getCurrentPatch();
+  const POE2DB = "https://poe2db.tw/Conquerors_of_Wraeclast_league";
+
+  it("is the current patch, live, and passes the schema and the reference checks", () => {
+    expect(patch.patch.id).toBe("v1-0-0");
+    expect(patch.patch.stage).toBe("live");
+    expect(Patch.safeParse(patch).success).toBe(true);
+    expect(checkPatchReferences(patch)).toEqual([]);
+  });
+
+  it("holds only faction troops and buildings, each datamined with the poe2db link", () => {
+    const factionIds = patch.factions.map((f) => f.id);
+    expect(patch.units.length).toBeGreaterThan(0);
+    expect(patch.buildings.length).toBeGreaterThan(0);
+    for (const entity of [...patch.units, ...patch.buildings]) {
+      expect(factionIds).toContain(entity.factionId);
+      expect(entity.source).toBe("datamined");
+      expect(entity.ref).toBe(POE2DB);
+    }
+  });
+
+  it("keeps the patch-note rules labeled as preview, never datamined", () => {
+    expect(patch.rules).toEqual(patches[PREVIEW].rules);
+    expect(patch.rules.castleCount.source).toBe("preview");
   });
 });
 
@@ -218,7 +250,7 @@ describe("the registry", () => {
   });
 
   it("reports a folder that index.json does not list", () => {
-    const loaded = new Map<string, Patch | null>([[PREVIEW, patches[PREVIEW]], ["extra", null]]);
+    const loaded = new Map<string, Patch | null>([...Object.entries(patches), ["extra", null]]);
     expect(checkPatchIndex(patchIndex, loaded)).toEqual(['index.json: folder "extra" is not listed']);
   });
 
