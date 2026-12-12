@@ -1,0 +1,2374 @@
+[
+  {
+    "id": "ezomyte-soldier",
+    "name": "Ezomyte Soldier",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. 75% less Damage taken from Enemy Ranged Damage",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 75,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 4,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 512,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 26,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 200,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "barracks"
+    ]
+  },
+  {
+    "id": "ezomyte-champion",
+    "name": "Ezomyte Champion",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. 75% less Damage taken from Enemy Ranged Damage",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 88,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 8,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 1024,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 52,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "barracks"
+    ]
+  },
+  {
+    "id": "ezomyte-sharpshooter",
+    "name": "Ezomyte Sharpshooter",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "ranged"
+    ],
+    "role": {
+      "value": "Ranged. Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 82,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 4,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 160,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 10,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 200,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "archery-range"
+    ]
+  },
+  {
+    "id": "hedge-knight",
+    "name": "Hedge Knight",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Deals 100% more Damage to Undead",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 155,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 8,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 608,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 54,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 400,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "iron-hall"
+    ]
+  },
+  {
+    "id": "royal-knight",
+    "name": "Royal Knight",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Deals 100% more Damage to Undead, Takes no damage from Unholy Magic",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 90,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 12,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 912,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 73,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "iron-hall"
+    ]
+  },
+  {
+    "id": "ezomyte-longbowman",
+    "name": "Ezomyte Longbowman",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire, Targets distant Enemy Troops",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 99,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 9,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 144,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 12,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "archery-range"
+    ]
+  },
+  {
+    "id": "cultist-archer",
+    "name": "Cultist Archer",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "lightweight",
+      "ranged"
+    ],
+    "role": {
+      "value": "Ranged. Deals 100% more Damage to Beasts",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 133,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 7,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 64,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 19,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 350,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "clanless-thicket"
+    ]
+  },
+  {
+    "id": "ezomyte-cleaver",
+    "name": "Ezomyte Cleaver",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 113,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 6,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 736,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 52,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 300,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "tavern"
+    ]
+  },
+  {
+    "id": "adventurer",
+    "name": "Adventurer",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Adjacent Allied Troops have Endurance",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 67,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 9,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 1208,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 56,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "adventurers-guild"
+    ]
+  },
+  {
+    "id": "iron-thaumaturgist",
+    "name": "Iron Thaumaturgist",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "ranged"
+    ],
+    "role": {
+      "value": "Ranged. Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 166,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 8,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 176,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 21,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 400,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "mage-academy"
+    ]
+  },
+  {
+    "id": "iron-pyromancer",
+    "name": "Iron Pyromancer",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "ranged"
+    ],
+    "role": {
+      "value": "Ranged. Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 91,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 13,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 298,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 33,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "thaumaturgic-wing"
+    ]
+  },
+  {
+    "id": "seraph-of-blind-devotion",
+    "name": "Seraph of Blind Devotion",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Adjacent Allied Troops have Endurance",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 777,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 40,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 9000,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 200,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 2000,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "cathedral"
+    ]
+  },
+  {
+    "id": "skeleton-spriggan",
+    "name": "Skeleton Spriggan",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "ranged"
+    ],
+    "role": {
+      "value": "Ranged",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 123,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 6,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 192,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 23,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 300,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "draiocht-grove"
+    ]
+  },
+  {
+    "id": "druidic-spriggans",
+    "name": "Druidic Spriggans",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "ranged"
+    ],
+    "role": {
+      "value": "Ranged",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 57,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 9,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 192,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 35,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "draiocht-grove"
+    ]
+  },
+  {
+    "id": "cultist-witch",
+    "name": "Cultist Witch",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "ranged"
+    ],
+    "role": {
+      "value": "Ranged",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 126,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 6,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 96,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 24,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 300,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "witchdoctors-hut"
+    ]
+  },
+  {
+    "id": "cultist-soothsayer",
+    "name": "Cultist Soothsayer",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "ezomyte",
+    "classIds": [
+      "human",
+      "ranged"
+    ],
+    "role": {
+      "value": "Ranged. Allied Troops in front are Invigorated",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 126,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 10,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 128,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 32,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "occult-altar"
+    ]
+  },
+  {
+    "id": "faridun-spearwoman",
+    "name": "Faridun Spearwoman",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "classIds": [
+      "human",
+      "lightweight",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Deals 100% more Damage to Beasts",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 97,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 5,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 464,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 32,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 250,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "spearfighter-garrison"
+    ]
+  },
+  {
+    "id": "faridun-javelineer",
+    "name": "Faridun Javelineer",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Limited range but counts as Melee",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 107,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 5,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 464,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 24,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 250,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "javelin-range"
+    ]
+  },
+  {
+    "id": "faridun-impaler",
+    "name": "Faridun Impaler",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Deals 100% more Damage to Troops Vulnerable to Lightning. Deals 50% less Damage to Troops Resistant to Lightning",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 124,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 11,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 752,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 76,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "dekharas-arsenal"
+    ]
+  },
+  {
+    "id": "faridun-heavy-infantry",
+    "name": "Faridun Heavy Infantry",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. 75% less Damage taken from Enemy Ranged Damage",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 44,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 7,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 1163,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 33,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "red-guard-barracks"
+    ]
+  },
+  {
+    "id": "faridun-swordsman",
+    "name": "Faridun Swordsman",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Deals Damage twice",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 122,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 6,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 352,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 32,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 300,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "crimson-blade-hall"
+    ]
+  },
+  {
+    "id": "faridun-butcher",
+    "name": "Faridun Butcher",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Deals 100% more Damage to Humans",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 137,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 13,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 400,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 100,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "sekhemas-keep"
+    ]
+  },
+  {
+    "id": "faridun-corpse-strider",
+    "name": "Faridun Corpse Strider",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "classIds": [
+      "undead",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Deals 100% more Damage to Troops Vulnerable to Lightning. Deals 50% less Damage to Troops Resistant to Lightning, Limited range but counts as Melee",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 333,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 21,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 2448,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 62,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "blasphemous-spire"
+    ]
+  },
+  {
+    "id": "faridun-tormentor",
+    "name": "Faridun Tormentor",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "classIds": [
+      "undead",
+      "ranged"
+    ],
+    "role": {
+      "value": "Ranged. Dazes distant Enemy Troops, preventing them from taking actions, Uses Unholy Magic",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 139,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 7,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 80,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 10,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 350,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "lost-men-haven"
+    ]
+  },
+  {
+    "id": "faridun-plaguebringer",
+    "name": "Faridun Plaguebringer",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "classIds": [
+      "undead",
+      "ranged"
+    ],
+    "role": {
+      "value": "Ranged. Dazes distant Enemy Troops, preventing them from taking actions, Uses Unholy Magic",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 71,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 11,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 144,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 18,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "mescaline-den"
+    ]
+  },
+  {
+    "id": "serpent-clan",
+    "name": "Serpent Clan",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "classIds": [
+      "beast",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Dazes close Enemy Troops, preventing them from taking actions",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 114,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 6,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 704,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 28,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 300,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "kabala-clan-hatchery"
+    ]
+  },
+  {
+    "id": "bewitching-serpent",
+    "name": "Bewitching Serpent",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "classIds": [
+      "beast",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Dazes close Enemy Troops, preventing them from taking actions",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 106,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 11,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 1360,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 70,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "kabala-spirit-lodge"
+    ]
+  },
+  {
+    "id": "chained-chimera",
+    "name": "Chained Chimera",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "maraketh",
+    "classIds": [
+      "beast",
+      "gargantuan",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire, Deals Damage twice",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 619,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 31,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 4912,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 78,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 1550,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "chimera-rookery"
+    ]
+  },
+  {
+    "id": "tasalio-trawler",
+    "name": "Tasalio Trawler",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Deals 100% more Damage to Troops Vulnerable to Cold. Deals 50% less Damage to Troops Resistant to Cold, Deals 100% more Damage to Beasts",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 138,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 7,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 592,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 46,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 350,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "naval-outpost"
+    ]
+  },
+  {
+    "id": "honoured-warmaster",
+    "name": "Honoured Warmaster",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Resistant to Lightning",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "jade",
+        "amount": {
+          "value": null,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "upgraded with Jade; poe2db gives no amount"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 13,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 1568,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 89,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "naval-outpost"
+    ]
+  },
+  {
+    "id": "spearfisher",
+    "name": "Spearfisher",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Deals 100% more Damage to Beasts, Limited range but counts as Melee",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 142,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 7,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 304,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 26,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 350,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "fishing-village"
+    ]
+  },
+  {
+    "id": "jade-spearwoman",
+    "name": "Jade Spearwoman",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Resistant to Lightning, Limited range but counts as Melee",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "jade",
+        "amount": {
+          "value": null,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "upgraded with Jade; poe2db gives no amount"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 15,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 587,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 80,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "fishing-village"
+    ]
+  },
+  {
+    "id": "karui-warrior",
+    "name": "Karui Warrior",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 120,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 6,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 1376,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 32,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 300,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "pa-stronghold"
+    ]
+  },
+  {
+    "id": "jade-warrior",
+    "name": "Jade Warrior",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Resistant to Lightning",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "jade",
+        "amount": {
+          "value": null,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "upgraded with Jade; poe2db gives no amount"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 11,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 1995,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 44,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "pa-stronghold"
+    ]
+  },
+  {
+    "id": "ancestral-hornbearer",
+    "name": "Ancestral Hornbearer",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Aligned Allied Troops are Inspired",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 144,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 7,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 720,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 40,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 350,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "pa-stronghold"
+    ]
+  },
+  {
+    "id": "ancestral-warrior",
+    "name": "Ancestral Warrior",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "human",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Adjacent Enemy Troops cannot Block Damage",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 181,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 9,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 1760,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 45,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 450,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "pa-bulwark"
+    ]
+  },
+  {
+    "id": "blackbark-demolisher",
+    "name": "Blackbark Demolisher",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Adjacent Enemy Troops cannot Block Damage, Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "jade",
+        "amount": {
+          "value": null,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "upgraded with Jade; poe2db gives no amount"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 16,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 2928,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 64,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "temple-of-ngamahu"
+    ]
+  },
+  {
+    "id": "ancestral-channeler",
+    "name": "Ancestral Channeler",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "ranged"
+    ],
+    "role": {
+      "value": "Ranged. 90% less Physical Damage Taken, Deals 100% more Damage to Troops Vulnerable to Cold. Deals 50% less Damage to Troops Resistant to Cold",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 164,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 8,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 224,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 31,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 400,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "ancestral-shrine"
+    ]
+  },
+  {
+    "id": "ancestral-guide",
+    "name": "Ancestral Guide",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "ranged"
+    ],
+    "role": {
+      "value": "Ranged. 90% less Physical Damage Taken, Deals 100% more Damage to Troops Vulnerable to Cold. Deals 50% less Damage to Troops Resistant to Cold, Allied Troops in front are Intangible",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "jade",
+        "amount": {
+          "value": null,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "upgraded with Jade; poe2db gives no amount"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 14,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 480,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 45,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "sanctum-of-hinekora"
+    ]
+  },
+  {
+    "id": "primal-spirit",
+    "name": "Primal Spirit",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "beast",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Cannot be Dazed",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "gold",
+        "amount": {
+          "value": 198,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "Bastion Cost on poe2db"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 10,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 1560,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 70,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Atlas cost (Gold)": {
+        "value": 500,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "forest-of-tawhoa"
+    ]
+  },
+  {
+    "id": "ngamahu-ravager",
+    "name": "Ngamahu Ravager",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "beast",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Cannot be Dazed, Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "jade",
+        "amount": {
+          "value": null,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "upgraded with Jade; poe2db gives no amount"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 16,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 1880,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 90,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "volcano"
+    ]
+  },
+  {
+    "id": "ngamahu-devastator",
+    "name": "Ngamahu Devastator",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "factionId": "karui",
+    "classIds": [
+      "beast",
+      "melee"
+    ],
+    "role": {
+      "value": "Melee. Cannot be Dazed, Deals 100% more Damage to Troops Vulnerable to Fire. Deals 50% less Damage to Troops Resistant to Fire",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    },
+    "playerRecruitable": {
+      "value": true,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "a stronghold building recruits or upgrades into it"
+    },
+    "recruitCost": [
+      {
+        "resourceId": "jade",
+        "amount": {
+          "value": null,
+          "source": "datamined",
+          "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+          "note": "upgraded with Jade; poe2db gives no amount"
+        }
+      }
+    ],
+    "fightCost": [],
+    "stats": {
+      "Power": {
+        "value": 26,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Life": {
+        "value": 1936,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      },
+      "Damage": {
+        "value": 152,
+        "source": "datamined",
+        "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+      }
+    },
+    "producedBy": [
+      "volcano"
+    ]
+  }
+]

@@ -18,6 +18,22 @@ export function SourcedValue({ sourced, unit }: { sourced: Sourced<Showable>; un
   );
 }
 
+/** "Power 4 [Datamined], Life 512 [Datamined]". The stat names come from the patch data. */
+export function StatList({ stats }: { stats: Record<string, Sourced<number>> }) {
+  const entries = Object.entries(stats);
+  if (entries.length === 0) return <>unknown</>;
+  return (
+    <>
+      {entries.map(([name, stat], index) => (
+        <Fragment key={name}>
+          {index > 0 ? ", " : null}
+          {name} <SourcedValue sourced={stat} />
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
 /** "100 Gold [Preview], ...". An empty cost list means the cost is not known yet. */
 export function CostList({ patch, costs }: { patch: Patch; costs: Cost[] }) {
   if (costs.length === 0) return <>unknown</>;

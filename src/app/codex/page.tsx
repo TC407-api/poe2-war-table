@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import { SourceBadge, SourceLegend } from "@/components/source-badge";
-import { CostList, SourcedValue } from "@/components/sourced-value";
+import { CostList, SourcedValue, StatList } from "@/components/sourced-value";
 import { NO_FACTION_LABEL } from "@/components/plan/plan-options";
 import { getCurrentPatch } from "@/lib/game-data";
 import { entityName } from "@/lib/game-data/format";
@@ -61,6 +61,10 @@ function UnitCard({ patch, unit }: { patch: Patch; unit: Unit }) {
         <dt className="text-muted-foreground">Classes</dt>
         <dd>
           <ClassList patch={patch} unit={unit} />
+        </dd>
+        <dt className="text-muted-foreground">Stats</dt>
+        <dd>
+          <StatList stats={unit.stats} />
         </dd>
         <dt className="text-muted-foreground">Recruit cost</dt>
         <dd>

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "karui",
+    "name": "Karui",
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
+    "strongholdName": {
+      "value": "Island Stronghold",
+      "source": "preview",
+      "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+    }
+  },
+  {
+    "id": "ezomyte",
+    "name": "Ezomyte",
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
+    "strongholdName": {
+      "value": "River Keep",
+      "source": "preview",
+      "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+    }
+  },
+  {
+    "id": "maraketh",
+    "name": "Maraketh",
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
+    "strongholdName": {
+      "value": "Desert Rampart",
+      "source": "preview",
+      "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+    }
+  }
+]

@@ -15,6 +15,19 @@ import unitClasses from "../../../data/patches/preview-2026-12-03/unit-classes.j
 import units from "../../../data/patches/preview-2026-12-03/units.json";
 import upgrades from "../../../data/patches/preview-2026-12-03/upgrades.json";
 
+import v100Buildings from "../../../data/patches/v1-0-0/buildings.json";
+import v100CampaignBattles from "../../../data/patches/v1-0-0/campaign-battles.json";
+import v100Castles from "../../../data/patches/v1-0-0/castles.json";
+import v100Commanders from "../../../data/patches/v1-0-0/commanders.json";
+import v100Counters from "../../../data/patches/v1-0-0/counters.json";
+import v100Factions from "../../../data/patches/v1-0-0/factions.json";
+import v100Patch from "../../../data/patches/v1-0-0/patch.json";
+import v100Resources from "../../../data/patches/v1-0-0/resources.json";
+import v100Rules from "../../../data/patches/v1-0-0/rules.json";
+import v100UnitClasses from "../../../data/patches/v1-0-0/unit-classes.json";
+import v100Units from "../../../data/patches/v1-0-0/units.json";
+import v100Upgrades from "../../../data/patches/v1-0-0/upgrades.json";
+
 /**
  * The registry maps each patch id to its JSON, loaded with static imports so
  * pages stay static. A new patch folder gets a new block of imports and a new
@@ -36,5 +49,19 @@ export const patches: Record<string, Patch> = {
     castles,
     campaignBattles,
     commanders,
+  }),
+  "v1-0-0": Patch.parse({
+    patch: v100Patch,
+    rules: v100Rules,
+    resources: v100Resources,
+    factions: v100Factions,
+    unitClasses: v100UnitClasses,
+    units: v100Units,
+    counters: v100Counters,
+    buildings: v100Buildings,
+    upgrades: v100Upgrades,
+    castles: v100Castles,
+    campaignBattles: v100CampaignBattles,
+    commanders: v100Commanders,
   }),
 };

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "knight",
+    "name": "Knight",
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+  },
+  {
+    "id": "shield",
+    "name": "Shield",
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+  },
+  {
+    "id": "archer",
+    "name": "Archer",
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+  },
+  {
+    "id": "human",
+    "name": "Human",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+  },
+  {
+    "id": "melee",
+    "name": "Melee",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+  },
+  {
+    "id": "ranged",
+    "name": "Ranged",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+  },
+  {
+    "id": "lightweight",
+    "name": "Lightweight",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+  },
+  {
+    "id": "undead",
+    "name": "Undead",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+  },
+  {
+    "id": "beast",
+    "name": "Beast",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+  },
+  {
+    "id": "gargantuan",
+    "name": "Gargantuan",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+  }
+]
