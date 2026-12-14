@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SourceBadge } from "@/components/source-badge";
-import { CostList, SourcedValue } from "@/components/sourced-value";
+import { CostList, SourcedValue, StatList } from "@/components/sourced-value";
 import { fieldClass } from "@/components/plan/pick-list";
 import {
   editArmy,
@@ -171,6 +171,10 @@ export function CodexPanel({ plan, patch, update }: PlanProps) {
                     <dt className="text-muted-foreground">Role</dt>
                     <dd>
                       <SourcedValue sourced={unit.role} />
+                    </dd>
+                    <dt className="text-muted-foreground">Stats</dt>
+                    <dd>
+                      <StatList stats={unit.stats} />
                     </dd>
                     <dt className="text-muted-foreground">Recruit</dt>
                     <dd>

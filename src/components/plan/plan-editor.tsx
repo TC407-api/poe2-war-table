@@ -5,7 +5,7 @@ import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { patchIndex } from "@/lib/game-data";
 import type { Patch } from "@/lib/game-data/schema";
-import type { PlanState } from "@/lib/game-data/share-state";
+import { selectFaction, type PlanState } from "@/lib/game-data/share-state";
 import { adviseAgainst, findWeaknesses } from "@/lib/planner/counters";
 import { PLAN_PARAM, PlanTooLargeError } from "@/lib/planner/share-url";
 import {
@@ -169,7 +169,7 @@ export function PlanSections({ plan, patch, update }: PlanProps) {
           <select
             className={`${fieldClass} w-full sm:w-fit`}
             value={plan.factionId ?? ""}
-            onChange={(e) => update({ ...plan, factionId: e.target.value || null })}
+            onChange={(e) => update(selectFaction(patch, plan, e.target.value || null))}
           >
             <option value="">Not picked yet</option>
             {patch.factions.map((faction) => (

@@ -1,0 +1,168 @@
+[
+  {
+    "id": "knight-beats-undead",
+    "strong": {
+      "kind": "unitClass",
+      "id": "knight"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "undead"
+    },
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+  },
+  {
+    "id": "shield-beats-archer",
+    "strong": {
+      "kind": "unitClass",
+      "id": "shield"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "archer"
+    },
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+  },
+  {
+    "id": "ezomyte-soldier-beats-ranged",
+    "strong": {
+      "kind": "unit",
+      "id": "ezomyte-soldier"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "ranged"
+    },
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "note": "75% less Damage taken from Enemy Ranged Damage"
+  },
+  {
+    "id": "ezomyte-champion-beats-ranged",
+    "strong": {
+      "kind": "unit",
+      "id": "ezomyte-champion"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "ranged"
+    },
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "note": "75% less Damage taken from Enemy Ranged Damage"
+  },
+  {
+    "id": "hedge-knight-beats-undead",
+    "strong": {
+      "kind": "unit",
+      "id": "hedge-knight"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "undead"
+    },
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "note": "Deals 100% more Damage to Undead"
+  },
+  {
+    "id": "royal-knight-beats-undead",
+    "strong": {
+      "kind": "unit",
+      "id": "royal-knight"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "undead"
+    },
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "note": "Deals 100% more Damage to Undead"
+  },
+  {
+    "id": "cultist-archer-beats-beast",
+    "strong": {
+      "kind": "unit",
+      "id": "cultist-archer"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "beast"
+    },
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "note": "Deals 100% more Damage to Beasts"
+  },
+  {
+    "id": "faridun-spearwoman-beats-beast",
+    "strong": {
+      "kind": "unit",
+      "id": "faridun-spearwoman"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "beast"
+    },
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "note": "Deals 100% more Damage to Beasts"
+  },
+  {
+    "id": "faridun-heavy-infantry-beats-ranged",
+    "strong": {
+      "kind": "unit",
+      "id": "faridun-heavy-infantry"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "ranged"
+    },
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "note": "75% less Damage taken from Enemy Ranged Damage"
+  },
+  {
+    "id": "faridun-butcher-beats-human",
+    "strong": {
+      "kind": "unit",
+      "id": "faridun-butcher"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "human"
+    },
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "note": "Deals 100% more Damage to Humans"
+  },
+  {
+    "id": "tasalio-trawler-beats-beast",
+    "strong": {
+      "kind": "unit",
+      "id": "tasalio-trawler"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "beast"
+    },
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "note": "Deals 100% more Damage to Beasts"
+  },
+  {
+    "id": "spearfisher-beats-beast",
+    "strong": {
+      "kind": "unit",
+      "id": "spearfisher"
+    },
+    "weak": {
+      "kind": "unitClass",
+      "id": "beast"
+    },
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "note": "Deals 100% more Damage to Beasts"
+  }
+]

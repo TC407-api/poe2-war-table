@@ -9,6 +9,7 @@ import {
   type DragEvent,
   type KeyboardEvent,
 } from "react";
+import { selectFaction } from "@/lib/game-data/share-state";
 import { compareFactions } from "@/lib/planner/compare";
 import {
   FactionCards,
@@ -235,13 +236,13 @@ export function WarRoom() {
         <FactionTable
           patch={patch}
           columns={compareFactions(patch)}
-          onPick={(id) => update({ ...plan, factionId: id })}
+          onPick={(id) => update(selectFaction(patch, plan, id))}
           pickedId={plan.factionId}
         />
         <FactionCards
           patch={patch}
           columns={compareFactions(patch)}
-          onPick={(id) => update({ ...plan, factionId: id })}
+          onPick={(id) => update(selectFaction(patch, plan, id))}
           pickedId={plan.factionId}
         />
       </div>

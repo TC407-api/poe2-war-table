@@ -1,0 +1,47 @@
+[
+  {
+    "id": "gold",
+    "name": "Gold",
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
+    "use": {
+      "value": "Used to recruit troops.",
+      "source": "preview",
+      "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+    }
+  },
+  {
+    "id": "supplies",
+    "name": "Supplies",
+    "source": "preview",
+    "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army",
+    "use": {
+      "value": "Troops need Supplies to fight, and buildings cost Supplies.",
+      "source": "preview",
+      "ref": "https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-explained-path-of-exile-2s-1-0-league-has-you-raise-an-army"
+    }
+  },
+  {
+    "id": "jade",
+    "name": "Jade",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "use": {
+      "value": "Karui Jade Quarries generate it, and Karui troop upgrades use it.",
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league"
+    }
+  },
+  {
+    "id": "building-cost",
+    "name": "building cost (currency not listed)",
+    "source": "datamined",
+    "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+    "use": {
+      "value": null,
+      "source": "datamined",
+      "ref": "https://poe2db.tw/Conquerors_of_Wraeclast_league",
+      "note": "poe2db lists each building cost as a number with no currency"
+    }
+  }
+]
