@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getPatch } from "@/lib/game-data";
 import { patches } from "@/lib/game-data/patches";
-import { emptyPlan, type PlanState } from "@/lib/game-data/share-state";
+import { emptyPlan, selectFaction, type PlanState } from "@/lib/game-data/share-state";
 import { checkPatchReferences } from "@/lib/game-data/validate";
 import { fixturePatch, getFixturePatch, olderFixturePatch } from "./__fixtures__/patches";
 import { compareFactions } from "./compare";
@@ -243,6 +243,28 @@ describe("share links", () => {
     expect(param).toMatch(/^[A-Za-z0-9_-]+$/);
     const result = await decodePlan(param, getFixturePatch);
     expect(result).toEqual({ ok: true, plan, patch: fixturePatch });
+  });
+
+  it("removes incompatible choices on faction change but keeps neutral and enemy picks", () => {
+    const start = { ...plan, stronghold: [...plan.stronghold, { buildingId: "crypt", level: 1 }] };
+    const changed = selectFaction(fixturePatch, start, "blue");
+    expect(changed).toEqual({
+      ...start, factionId: "blue", army: [{ unitId: "ghoul", count: 3 }],
+      stronghold: [{ buildingId: "crypt", level: 1 }], upgrades: [],
+    });
+    expect(selectFaction(fixturePatch, start, null)).toEqual({ ...start, factionId: null });
+  });
+
+  it("never charges a hidden Barracks in a Karui plan, including shared links", async () => {
+    const patch = patches["v1-0-0"];
+    const start = { ...emptyPlan(patch.patch.id), factionId: "ezomyte",
+      army: [{ unitId: "ezomyte-soldier", count: 1 }], stronghold: [{ buildingId: "barracks", level: 2 }] };
+    const changed = selectFaction(patch, start, "karui");
+    expect(changed).toEqual({ ...emptyPlan(patch.patch.id), factionId: "karui" });
+    expect(totalStrongholdCosts(patch, changed)).toEqual(totalStrongholdCosts(patch, emptyPlan(patch.patch.id)));
+    expect((await decodePlan(await encodePlan(changed), getPatch)).ok).toBe(true);
+    const invalid = await encodePlan({ ...start, factionId: "karui" });
+    expect((await decodePlan(invalid, getPatch)).ok).toBe(false);
   });
 
   it("round-trips a plan on the real preview patch", async () => {

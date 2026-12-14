@@ -36,6 +36,22 @@ export function emptyPlan(patchId: string): PlanState {
   return { v: 1, patch: patchId, factionId: null, army: [], enemy: [], stronghold: [], upgrades: [] };
 }
 
+/** Changing sides keeps neutral choices and the opposing army. */
+export function selectFaction(patch: Patch, plan: PlanState, factionId: string | null): PlanState {
+  if (factionId === null) return { ...plan, factionId };
+  const allowed = (items: { id: string; factionId: string | null }[]) =>
+    new Set(items.filter((item) => item.factionId === null || item.factionId === factionId).map((item) => item.id));
+  const units = allowed(patch.units);
+  const buildings = allowed(patch.buildings);
+  const upgrades = allowed(patch.upgrades);
+  return {
+    ...plan, factionId,
+    army: plan.army.filter((entry) => units.has(entry.unitId)),
+    stronghold: plan.stronghold.filter((entry) => buildings.has(entry.buildingId)),
+    upgrades: plan.upgrades.filter((id) => upgrades.has(id)),
+  };
+}
+
 function findUnknownIds(plan: PlanState, patch: Patch): string[] {
   const ids = collectIds(patch);
   const problems: string[] = [];
@@ -69,5 +85,12 @@ export function checkPlanState(input: unknown, getPatch: PatchLookup): PlanCheck
   const patch = getPatch(plan.patch);
   if (!patch) return { ok: false, problems: [`unknown patch "${plan.patch}"`] };
   const problems = findUnknownIds(plan, patch);
+  if (!problems.length) {
+    const compatible = selectFaction(patch, plan, plan.factionId);
+    if (compatible.army.length !== plan.army.length || compatible.stronghold.length !== plan.stronghold.length
+      || compatible.upgrades.length !== plan.upgrades.length) {
+      problems.push("plan contains choices unavailable to its faction");
+    }
+  }
   return problems.length > 0 ? { ok: false, problems } : { ok: true, plan, patch };
 }
