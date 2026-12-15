@@ -15,7 +15,7 @@ export const CELL_WORDS: Record<Cell, string> = {
   strong: "Strong",
   weak: "Weak",
   both: "Mixed",
-  none: "No known counter",
+  none: "None known",
 };
 
 export type Matrix = {
