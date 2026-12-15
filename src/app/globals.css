@@ -901,7 +901,7 @@
     width: min(44rem, calc(100vw - 1.5rem));
     max-height: 90dvh;
   }
-  /* The welcome is a native dialog, so it paints with the page and not after a script chunk. */
+  /* The welcome is a native dialog in the main chunk, so it doesn't wait for the lazy dialog chunk. */
   .room-welcome {
     margin: 6vh auto auto;
     width: min(44rem, calc(100vw - 1.5rem));

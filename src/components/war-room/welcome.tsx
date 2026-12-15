@@ -88,7 +88,16 @@ export function Welcome({
       aria-describedby={textId}
       onClose={onClose}
       onClick={(e) => {
-        if (e.target === e.currentTarget) e.currentTarget.close();
+        // A click on the backdrop lands on the dialog element itself, and so does one on its
+        // own padding: only a click outside the box closes it.
+        if (e.target !== e.currentTarget) return;
+        const box = e.currentTarget.getBoundingClientRect();
+        const inside =
+          e.clientX >= box.left &&
+          e.clientX <= box.right &&
+          e.clientY >= box.top &&
+          e.clientY <= box.bottom;
+        if (!inside) e.currentTarget.close();
       }}
     >
       <h2 id={titleId} className="font-heading text-lg font-bold text-primary">
@@ -113,7 +122,8 @@ export function Welcome({
                   className="faction-card-main"
                   onClick={() => {
                     onFaction(faction.id);
-                    ref.current?.close();
+                    // The plan is no longer empty, so the welcome unmounts before a close event could fire.
+                    onClose();
                   }}
                 >
                   <EntityGlyph
@@ -134,8 +144,10 @@ export function Welcome({
           onSubmit={(e) => {
             e.preventDefault();
             const path = planLinkPath(link);
-            if (path) window.location.assign(path);
-            else setBad(true);
+            if (path) {
+              onClose();
+              window.location.assign(path);
+            } else setBad(true);
           }}
         >
           <label htmlFor={linkId} className="text-sm font-medium">
