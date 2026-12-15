@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { ClassIcons, EntityGlyph } from "@/components/plan/unit-glyph";
 import { SourceBadge } from "@/components/source-badge";
 import { isSelected, useRoom } from "@/components/war-room/room-context";
@@ -60,6 +61,7 @@ export function TilePicker({
   ...on
 }: Props) {
   const { inspect, selected } = useRoom();
+  const groupId = useId();
   const counts = new Map(picks.map((pick) => [pick.value, pick.count]));
   return (
     <div className="flex flex-col gap-3" role="group" aria-label={label}>
@@ -68,16 +70,22 @@ export function TilePicker({
           ? emptyText
           : `${picks.length} picked: ${picks.map((p) => p.label).join(", ")}.`}
       </p>
-      {groups.map((group) => {
+      {groups.map((group, index) => {
         const chips = group.options.every(
           (option) => resolve(option.value).kind === "unitClass",
         );
         return (
           <div key={group.label} className="flex flex-col gap-1.5">
-            <h4 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <p
+              id={`${groupId}-${index}`}
+              className="text-xs font-medium uppercase tracking-wider text-muted-foreground"
+            >
               {group.label}
-            </h4>
-            <ul className={chips ? "tile-chips" : "tile-grid"}>
+            </p>
+            <ul
+              className={chips ? "tile-chips" : "tile-grid"}
+              aria-labelledby={`${groupId}-${index}`}
+            >
               {group.options.map((option) => {
                 const target = resolve(option.value);
                 const picked = counts.has(option.value);

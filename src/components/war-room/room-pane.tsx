@@ -1,4 +1,12 @@
-import type { CSSProperties, DragEvent, KeyboardEvent, ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type DragEvent,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import {
   PANEL_LABELS,
   type DropSpot,
@@ -70,7 +78,12 @@ type Props = {
   on: PaneActions;
 };
 
-/** One panel's body. Every panel is always in the page, so the phone deck can show all four. */
+/**
+ * One panel. Every panel is always in the page, so the phone deck can show
+ * all four, but its content is only drawn once the panel has been on screen:
+ * a background tab, or a page of the deck not swiped to yet, costs nothing
+ * until it is opened. After that it stays, and keeps what was typed in it.
+ */
 export function PanelBody({
   id,
   active,
@@ -83,8 +96,20 @@ export function PanelBody({
   children: ReactNode;
 }) {
   const titleId = `room-${id}-title`;
+  const ref = useRef<HTMLElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || seen) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) setSeen(true);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [seen]);
   return (
     <section
+      ref={ref}
       className="war-room-panel"
       data-panel={id}
       data-active={active || undefined}
@@ -94,7 +119,7 @@ export function PanelBody({
       <h2 id={titleId} tabIndex={-1} className="war-room-panel-title">
         {PANEL_LABELS[id]}
       </h2>
-      <div className="war-room-body @container">{children}</div>
+      <div className="war-room-body @container">{seen ? children : null}</div>
     </section>
   );
 }

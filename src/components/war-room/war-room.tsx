@@ -17,9 +17,20 @@ import { usePathname } from "next/navigation";
 import { selectFaction } from "@/lib/game-data/share-state";
 import { compareFactions } from "@/lib/planner/compare";
 import { PLAN_PARAM } from "@/lib/planner/share-url";
-import { FactionCards, FactionTable } from "@/components/compare/faction-compare";
-import { CounterSections, PlanNotices, PlanSections } from "@/components/plan/plan-editor";
-import { isEmptyPlan, planToParam, usePlanUrl } from "@/components/plan/use-plan-url";
+import {
+  FactionCards,
+  FactionTable,
+} from "@/components/compare/faction-compare";
+import {
+  CounterSections,
+  PlanNotices,
+  PlanSections,
+} from "@/components/plan/plan-editor";
+import {
+  isEmptyPlan,
+  planToParam,
+  usePlanUrl,
+} from "@/components/plan/use-plan-url";
 import { roomHash } from "@/lib/war-room/plan-sync";
 import {
   closePanel,
@@ -56,8 +67,20 @@ import {
   type PresetId,
   type RailSide,
 } from "@/lib/war-room/layout";
-import { countVisit, parsePrefs, PREFS_KEY, shouldWelcome, tipFor, type Prefs } from "@/lib/war-room/prefs";
-import { runEntity, type Command, type Result, type Target } from "@/lib/war-room/search";
+import {
+  countVisit,
+  parsePrefs,
+  PREFS_KEY,
+  shouldWelcome,
+  tipFor,
+  type Prefs,
+} from "@/lib/war-room/prefs";
+import {
+  runEntity,
+  type Command,
+  type Result,
+  type Target,
+} from "@/lib/war-room/search";
 import { ArmyRail } from "./army-rail";
 import { CodexPanel } from "./codex-panel";
 import { Inspector } from "./inspector";
@@ -66,6 +89,7 @@ import type { DialogName } from "./room-dialogs";
 import { Icon, PanelBody, RoomPane, type PaneActions } from "./room-pane";
 import { StatusBar } from "./status-bar";
 import { TotalsStrip } from "./totals-strip";
+import { Welcome } from "./welcome";
 
 /** Command search, the welcome and the other dialogs load the first time one opens. */
 const RoomDialogs = lazy(() => import("./room-dialogs"));
@@ -84,7 +108,10 @@ const POP_OUT: Partial<Record<PanelId, string>> = {
   codex: "/codex",
   compare: "/compare",
 };
-const RAIL_LABELS: Record<RailSide, string> = { left: "Army summary", right: "Inspector" };
+const RAIL_LABELS: Record<RailSide, string> = {
+  left: "Army summary",
+  right: "Inspector",
+};
 
 function read(key: string): string | null {
   try {
@@ -104,7 +131,10 @@ function write(key: string, value: unknown) {
 }
 
 function loadLayout(): Layout {
-  return parseLayout(read(LAYOUT_KEY)) ?? defaultLayoutFor(window.innerWidth, window.innerHeight);
+  return (
+    parseLayout(read(LAYOUT_KEY)) ??
+    defaultLayoutFor(window.innerWidth, window.innerHeight)
+  );
 }
 
 /** Reads the preferences and counts this visit, so the next one shows the next tip. */
@@ -117,7 +147,8 @@ function loadPrefs(): Prefs {
 function isTyping(target: EventTarget | null): boolean {
   return (
     target instanceof HTMLElement &&
-    (target.isContentEditable || ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName))
+    (target.isContentEditable ||
+      ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName))
   );
 }
 
@@ -197,7 +228,9 @@ export function WarRoom() {
     const root = rootRef.current;
     if (!root || !highlight) return;
     const id = CSS.escape(highlight);
-    const linked = root.querySelectorAll(`[data-unit="${id}"], [data-pick="${id}"], [data-pick="unit:${id}"]`);
+    const linked = root.querySelectorAll(
+      `[data-unit="${id}"], [data-pick="${id}"], [data-pick="unit:${id}"]`,
+    );
     linked.forEach((el) => el.classList.add("is-linked"));
     return () => linked.forEach((el) => el.classList.remove("is-linked"));
   }, [highlight, view, layout, selected]);
@@ -208,14 +241,19 @@ export function WarRoom() {
       if (isDesktop()) {
         setMaximized((m) => (m && m !== id ? null : m));
         const next = openPanel(layout, id);
-        if (next === layout) document.querySelector<HTMLElement>(focus)?.focus();
+        if (next === layout)
+          document.querySelector<HTMLElement>(focus)?.focus();
         else {
           focusAfter.current = focus;
           commit(next);
         }
       } else {
-        document.querySelector(`[data-panel="${id}"]`)?.scrollIntoView({ inline: "start", block: "nearest" });
-        document.querySelector<HTMLElement>(focus)?.focus({ preventScroll: true });
+        document
+          .querySelector(`[data-panel="${id}"]`)
+          ?.scrollIntoView({ inline: "start", block: "nearest" });
+        document
+          .querySelector<HTMLElement>(focus)
+          ?.focus({ preventScroll: true });
       }
     },
     [commit, layout],
@@ -223,23 +261,35 @@ export function WarRoom() {
 
   const inspect = useCallback(
     (target: Target) => {
-      if (pinned) return setAnnouncement("The inspector is pinned. Unpin it to see something else.");
+      if (pinned)
+        return setAnnouncement(
+          "The inspector is pinned. Unpin it to see something else.",
+        );
       setSelected(target);
       setSheet(true);
-      if (isDesktop() && !layout.right.open) commit(setRail(layout, "right", { open: true }));
+      if (isDesktop() && !layout.right.open)
+        commit(setRail(layout, "right", { open: true }));
     },
     [commit, layout, pinned],
   );
   const room = useMemo(() => ({ inspect, selected }), [inspect, selected]);
 
-  const welcome = view !== null && !view.unreadable && shouldWelcome(prefs, isEmptyPlan(view.plan));
-  const open: DialogName | null = dialog ?? (welcome ? "welcome" : null);
+  const welcome =
+    view !== null &&
+    !view.unreadable &&
+    shouldWelcome(prefs, isEmptyPlan(view.plan));
+  const open: DialogName | "welcome" | null =
+    dialog ?? (welcome ? "welcome" : null);
 
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
       // A dialog owns the keyboard while it is open.
       if (open) return;
-      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        !e.altKey &&
+        e.key.toLowerCase() === "k"
+      ) {
         e.preventDefault();
         setDialog("search");
         return;
@@ -271,7 +321,9 @@ export function WarRoom() {
   if (!view) {
     return (
       <div className="war-room" data-war-room="">
-        <h1 className="font-heading text-xl font-bold tracking-wide">War Room</h1>
+        <h1 className="font-heading text-xl font-bold tracking-wide">
+          War Room
+        </h1>
         <p className="text-sm text-muted-foreground">Loading the plan…</p>
       </div>
     );
@@ -286,7 +338,9 @@ export function WarRoom() {
     codex: <CodexPanel {...props} />,
     compare: (
       <div className="flex flex-col gap-3">
-        <p className="text-sm text-muted-foreground">From {patch.patch.label}. Pick a faction here to plan as it.</p>
+        <p className="text-sm text-muted-foreground">
+          From {patch.patch.label}. Pick a faction here to plan as it.
+        </p>
         <FactionTable
           patch={patch}
           columns={compareFactions(patch)}
@@ -303,31 +357,43 @@ export function WarRoom() {
     ),
   };
 
-
   const applyPreset = (id: PresetId) => {
     setMaximized(null);
     change(preset(id, layout.density, rails), `${PRESET_LABELS[id]} layout.`);
   };
   const resetLayout = () => {
     setMaximized(null);
-    change(defaultLayoutFor(window.innerWidth, window.innerHeight), "Layout reset.");
+    change(
+      defaultLayoutFor(window.innerWidth, window.innerHeight),
+      "Layout reset.",
+    );
   };
   const toggleRail = (side: RailSide) => {
     const next = !layout[side].open;
-    change(setRail(layout, side, { open: next }), `${RAIL_LABELS[side]} ${next ? "shown" : "hidden"}.`);
+    change(
+      setRail(layout, side, { open: next }),
+      `${RAIL_LABELS[side]} ${next ? "shown" : "hidden"}.`,
+    );
   };
   const toggleDensity = () => {
     const next = layout.density === "compact" ? "comfortable" : "compact";
-    change(setDensity(layout, next), next === "compact" ? "Compact." : "Comfortable.");
+    change(
+      setDensity(layout, next),
+      next === "compact" ? "Compact." : "Comfortable.",
+    );
   };
   const copyLink = async () => {
     try {
       const param = await planToParam(plan);
       const query = param ? `?${PLAN_PARAM}=${param}` : "";
-      await navigator.clipboard.writeText(`${window.location.origin}${pathname}${query}`);
+      await navigator.clipboard.writeText(
+        `${window.location.origin}${pathname}${query}`,
+      );
       setAnnouncement("Link copied.");
     } catch {
-      setAnnouncement("Couldn't copy. Copy the address from your browser instead.");
+      setAnnouncement(
+        "Couldn't copy. Copy the address from your browser instead.",
+      );
     }
   };
 
@@ -366,7 +432,9 @@ export function WarRoom() {
 
   const maximizedAt = maximized ? locate(layout, maximized) : null;
   const shown =
-    maximizedAt && layout.columns[maximizedAt.column].panes[maximizedAt.pane].active === maximized
+    maximizedAt &&
+    layout.columns[maximizedAt.column].panes[maximizedAt.pane].active ===
+      maximized
       ? maximizedAt
       : null;
   const paneCount = layout.columns.reduce((sum, c) => sum + c.panes.length, 0);
@@ -386,12 +454,15 @@ export function WarRoom() {
 
   const paneActions = (place: Place): PaneActions => ({
     onShow: (id) => change(openPanel(layout, id)),
-    onOpen: (id) => change(openPanel(layout, id, place), `${PANEL_LABELS[id]} opened.`),
+    onOpen: (id) =>
+      change(openPanel(layout, id, place), `${PANEL_LABELS[id]} opened.`),
     onClose: (id) => {
       const next = closePanel(layout, id);
       change(
         next,
-        next === layout ? "The last panel stays open." : `${PANEL_LABELS[id]} closed. Open it again from the toolbar.`,
+        next === layout
+          ? "The last panel stays open."
+          : `${PANEL_LABELS[id]} closed. Open it again from the toolbar.`,
       );
     },
     onMoveKey: (e: KeyboardEvent<HTMLButtonElement>, id) => {
@@ -417,14 +488,25 @@ export function WarRoom() {
       if (!direction) return;
       e.preventDefault();
       if (!moving) moveStart.current = { id, layout };
-      const next = e.shiftKey ? resizePanel(layout, id, direction) : movePanel(layout, id, direction);
+      const next = e.shiftKey
+        ? resizePanel(layout, id, direction)
+        : movePanel(layout, id, direction);
       focusAfter.current = `[data-move="${id}"]`;
-      commit(next, next === layout ? `${label} can't go further that way.` : describePosition(next, id));
+      commit(
+        next,
+        next === layout
+          ? `${label} can't go further that way.`
+          : describePosition(next, id),
+      );
     },
     onMaximize: (id) => {
       focusAfter.current = `[data-maximize="${id}"]`;
       setMaximized((m) => (m === id ? null : id));
-      setAnnouncement(maximized === id ? `${PANEL_LABELS[id]} restored.` : `${PANEL_LABELS[id]} maximized. Esc restores.`);
+      setAnnouncement(
+        maximized === id
+          ? `${PANEL_LABELS[id]} restored.`
+          : `${PANEL_LABELS[id]} maximized. Esc restores.`,
+      );
     },
     popOut: (id) =>
       POP_OUT[id]
@@ -433,7 +515,11 @@ export function WarRoom() {
             const synced = id === "counters";
             const query = synced ? window.location.search : "";
             const hash = synced && roomId ? roomHash(roomId) : "";
-            window.open(`${POP_OUT[id]}${query}${hash}`, `war-table-${id}`, "popup,width=760,height=900,noopener");
+            window.open(
+              `${POP_OUT[id]}${query}${hash}`,
+              `war-table-${id}`,
+              "popup,width=760,height=900,noopener",
+            );
           }
         : null,
     onSwap: (id) => {
@@ -474,7 +560,10 @@ export function WarRoom() {
   });
 
   // Dragging a divider: between columns it trades width, inside a column it trades height.
-  const dragDivider = (e: React.PointerEvent<HTMLDivElement>, onMove: (ev: PointerEvent) => void) => {
+  const dragDivider = (
+    e: React.PointerEvent<HTMLDivElement>,
+    onMove: (ev: PointerEvent) => void,
+  ) => {
     e.preventDefault();
     const handle = e.currentTarget;
     handle.setPointerCapture(e.pointerId);
@@ -504,7 +593,13 @@ export function WarRoom() {
         onKeyDown={(e) => {
           if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
           e.preventDefault();
-          change(setColumnWidth(layout, column, width + (e.key === "ArrowRight" ? 1 : -1)));
+          change(
+            setColumnWidth(
+              layout,
+              column,
+              width + (e.key === "ArrowRight" ? 1 : -1),
+            ),
+          );
         }}
         onPointerDown={(e) => {
           const grid = gridRef.current;
@@ -514,7 +609,11 @@ export function WarRoom() {
           const total = grid.getBoundingClientRect().width;
           let current = layout;
           dragDivider(e, (ev) => {
-            const next = setColumnWidth(current, column, Math.round(((ev.clientX - left) / total) * GRID_COLUMNS));
+            const next = setColumnWidth(
+              current,
+              column,
+              Math.round(((ev.clientX - left) / total) * GRID_COLUMNS),
+            );
             if (next !== current) {
               current = next;
               change(next);
@@ -542,7 +641,14 @@ export function WarRoom() {
         onKeyDown={(e) => {
           if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
           e.preventDefault();
-          change(setSplit(layout, column, index, top.height + (e.key === "ArrowDown" ? 1 : -1)));
+          change(
+            setSplit(
+              layout,
+              column,
+              index,
+              top.height + (e.key === "ArrowDown" ? 1 : -1),
+            ),
+          );
         }}
         onPointerDown={(e) => {
           const above = e.currentTarget.previousElementSibling;
@@ -552,7 +658,12 @@ export function WarRoom() {
           const span = below.getBoundingClientRect().bottom - start;
           let current = layout;
           dragDivider(e, (ev) => {
-            const next = setSplit(current, column, index, ((ev.clientY - start) / span) * pool);
+            const next = setSplit(
+              current,
+              column,
+              index,
+              ((ev.clientY - start) / span) * pool,
+            );
             if (next !== current) {
               current = next;
               change(next);
@@ -580,16 +691,28 @@ export function WarRoom() {
         onKeyDown={(e) => {
           if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
           e.preventDefault();
-          change(setRail(layout, side, { width: width + (e.key === grows ? 1 : -1) }));
+          change(
+            setRail(layout, side, {
+              width: width + (e.key === grows ? 1 : -1),
+            }),
+          );
         }}
         onPointerDown={(e) => {
-          const rail = side === "left" ? e.currentTarget.previousElementSibling : e.currentTarget.nextElementSibling;
+          const rail =
+            side === "left"
+              ? e.currentTarget.previousElementSibling
+              : e.currentTarget.nextElementSibling;
           if (!rail) return;
           const rect = rail.getBoundingClientRect();
-          const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+          const rem =
+            parseFloat(getComputedStyle(document.documentElement).fontSize) ||
+            16;
           let current = layout;
           dragDivider(e, (ev) => {
-            const px = side === "left" ? ev.clientX - rect.left : rect.right - ev.clientX;
+            const px =
+              side === "left"
+                ? ev.clientX - rect.left
+                : rect.right - ev.clientX;
             const next = setRail(current, side, { width: px / rem });
             if (next !== current) {
               current = next;
@@ -602,15 +725,19 @@ export function WarRoom() {
   };
 
   const onPointerOver = (e: React.PointerEvent) => {
-    const el = (e.target as Element).closest<HTMLElement>("[data-unit], [data-pick]");
-    const id = el?.dataset.unit ?? el?.dataset.pick?.replace(/^unit:/, "") ?? null;
+    const el = (e.target as Element).closest<HTMLElement>(
+      "[data-unit], [data-pick]",
+    );
+    const id =
+      el?.dataset.unit ?? el?.dataset.pick?.replace(/^unit:/, "") ?? null;
     const next = id && !id.includes(":") ? id : null;
     if (next !== highlight) setHighlight(next);
   };
 
   const closeInspector = () => {
     setSheet(false);
-    if (isDesktop()) change(setRail(layout, "right", { open: false }), "Inspector hidden.");
+    if (isDesktop())
+      change(setRail(layout, "right", { open: false }), "Inspector hidden.");
   };
 
   return (
@@ -627,7 +754,9 @@ export function WarRoom() {
         onPointerLeave={() => setHighlight(null)}
       >
         <div className="war-room-toolbar">
-          <h1 className="font-heading text-xl font-bold tracking-wide">War Room</h1>
+          <h1 className="font-heading text-xl font-bold tracking-wide">
+            War Room
+          </h1>
 
           <div className="war-room-controls">
             <button
@@ -639,7 +768,11 @@ export function WarRoom() {
               <Icon name="railLeft" />
               <span className="ms-1.5">Army</span>
             </button>
-            <button type="button" className="room-chip room-search-open" onClick={() => setDialog("search")}>
+            <button
+              type="button"
+              className="room-chip room-search-open"
+              onClick={() => setDialog("search")}
+            >
               <Icon name="search" />
               <span className="ms-1.5">Search</span>
               <kbd className="ms-2 text-xs text-muted-foreground">Ctrl K</kbd>
@@ -649,12 +782,19 @@ export function WarRoom() {
                 key={id}
                 type="button"
                 className="room-chip"
-                onClick={() => change(openPanel(layout, id), `${PANEL_LABELS[id]} opened.`)}
+                onClick={() =>
+                  change(openPanel(layout, id), `${PANEL_LABELS[id]} opened.`)
+                }
               >
                 + {PANEL_LABELS[id]}
               </button>
             ))}
-            <button type="button" className="room-chip" onClick={() => setDialog("shortcuts")} aria-haspopup="dialog">
+            <button
+              type="button"
+              className="room-chip"
+              onClick={() => setDialog("shortcuts")}
+              aria-haspopup="dialog"
+            >
               Shortcuts <kbd className="ms-1 text-muted-foreground">?</kbd>
             </button>
             <button
@@ -700,7 +840,8 @@ export function WarRoom() {
             onScroll={(e) => {
               const el = e.currentTarget;
               if (isDesktop() || el.clientWidth === 0) return;
-              const next = PANEL_IDS[Math.round(el.scrollLeft / el.clientWidth)];
+              const next =
+                PANEL_IDS[Math.round(el.scrollLeft / el.clientWidth)];
               if (next && next !== active) setActive(next);
             }}
           >
@@ -753,7 +894,9 @@ export function WarRoom() {
                 data-open={layout.right.open || undefined}
                 data-sheet={(sheet && selected !== null) || undefined}
                 aria-label={RAIL_LABELS.right}
-                style={{ "--rail": `${layout.right.width}rem` } as CSSProperties}
+                style={
+                  { "--rail": `${layout.right.width}rem` } as CSSProperties
+                }
               >
                 <Inspector
                   {...props}
@@ -776,7 +919,9 @@ export function WarRoom() {
               type="button"
               aria-current={active === id ? "true" : undefined}
               onClick={() =>
-                document.querySelector(`[data-panel="${id}"]`)?.scrollIntoView({ inline: "start", block: "nearest" })
+                document
+                  .querySelector(`[data-panel="${id}"]`)
+                  ?.scrollIntoView({ inline: "start", block: "nearest" })
               }
             >
               {PANEL_LABELS[id]}
@@ -795,25 +940,30 @@ export function WarRoom() {
         />
 
         <p id="war-room-move-hint" className="sr-only">
-          Arrow keys move the panel. Shift and arrow keys resize it. Enter drops it, Escape puts it back.
+          Arrow keys move the panel. Shift and arrow keys resize it. Enter drops
+          it, Escape puts it back.
         </p>
         <p role="status" aria-live="polite" className="sr-only">
           {announcement}
         </p>
 
-        {open ? (
+        {open === "welcome" ? (
+          <Welcome
+            patch={patch}
+            layout={layout}
+            onFaction={(id) => update(selectFaction(patch, plan, id))}
+            onPreset={applyPreset}
+            onClose={() => savePrefs({ welcomed: true })}
+          />
+        ) : open ? (
           <Suspense fallback={null}>
             <RoomDialogs
               open={open}
               patch={patch}
               layout={layout}
-              onClose={() => {
-                if (open === "welcome" && dialog === null) savePrefs({ welcomed: true });
-                // A command can open another dialog; closing the search must not close that one.
-                setDialog((d) => (d === open ? null : d));
-              }}
+              // A command can open another dialog; closing the search must not close that one.
+              onClose={() => setDialog((d) => (d === open ? null : d))}
               onRun={runResult}
-              onFaction={(id) => update(selectFaction(patch, plan, id))}
               onPreset={applyPreset}
               onReset={resetLayout}
             />

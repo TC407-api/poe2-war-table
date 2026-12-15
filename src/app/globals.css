@@ -158,7 +158,6 @@
       ),
       linear-gradient(oklch(0.16 0.01 60 / 72%), oklch(0.16 0.01 60 / 72%)),
       var(--texture, none);
-
   }
   ::selection {
     background: oklch(0.78 0.12 80 / 35%);
@@ -571,12 +570,22 @@
 
   /* The deck always runs Plan, Counters, Codex, Compare, whatever the desktop layout. */
   @media (max-width: 959.98px) {
-    .war-room-panel[data-panel="plan"] { order: 1; }
-    .war-room-panel[data-panel="counters"] { order: 2; }
-    .war-room-panel[data-panel="codex"] { order: 3; }
-    .war-room-panel[data-panel="compare"] { order: 4; }
+    .war-room-panel[data-panel="plan"] {
+      order: 1;
+    }
+    .war-room-panel[data-panel="counters"] {
+      order: 2;
+    }
+    .war-room-panel[data-panel="codex"] {
+      order: 3;
+    }
+    .war-room-panel[data-panel="compare"] {
+      order: 4;
+    }
     /* The strip scrolls sideways rather than squeezing each total to nothing. */
-    .war-room-strip > div { flex: none; }
+    .war-room-strip > div {
+      flex: none;
+    }
     /* The inspector is a sheet over the deck. */
     .war-room-rail[data-side="right"][data-sheet] {
       display: block;
@@ -598,10 +607,15 @@
     place-items: center;
     flex: none;
     overflow: hidden;
-    border: 1px solid color-mix(in oklch, var(--faction, var(--primary)) 45%, transparent);
+    border: 1px solid
+      color-mix(in oklch, var(--faction, var(--primary)) 45%, transparent);
     border-radius: 0.375rem;
     color: var(--faction, var(--primary));
-    background: radial-gradient(circle at 50% 30%, color-mix(in oklch, var(--faction, var(--primary)) 18%, transparent), oklch(0.18 0.012 60));
+    background: radial-gradient(
+      circle at 50% 30%,
+      color-mix(in oklch, var(--faction, var(--primary)) 18%, transparent),
+      oklch(0.18 0.012 60)
+    );
   }
   .entity-glyph img {
     width: 100%;
@@ -715,7 +729,8 @@
     gap: 0.375rem;
     padding: 0.5rem;
     border: 1px solid var(--border);
-    border-top: 3px solid color-mix(in oklch, var(--faction, var(--border)) 80%, transparent);
+    border-top: 3px solid
+      color-mix(in oklch, var(--faction, var(--border)) 80%, transparent);
     border-radius: 0.5rem;
     background: color-mix(in oklch, var(--card) 60%, transparent);
   }
@@ -886,6 +901,18 @@
     width: min(44rem, calc(100vw - 1.5rem));
     max-height: 90dvh;
   }
+  /* The welcome is a native dialog, so it paints with the page and not after a script chunk. */
+  .room-welcome {
+    margin: 6vh auto auto;
+    width: min(44rem, calc(100vw - 1.5rem));
+    max-height: 88dvh;
+    overflow: auto;
+    padding: 1.25rem;
+    color: var(--foreground);
+  }
+  .room-welcome::backdrop {
+    background: oklch(0.1 0.01 60 / 70%);
+  }
   .room-search-input {
     width: 100%;
     height: 2.75rem;
@@ -1041,7 +1068,11 @@
       gap: 0.25rem;
       padding: 0.25rem 0.25rem 0 0.375rem;
       border-bottom: 1px solid var(--border);
-      background: linear-gradient(to bottom, oklch(0.24 0.014 60 / 70%), transparent);
+      background: linear-gradient(
+        to bottom,
+        oklch(0.24 0.014 60 / 70%),
+        transparent
+      );
     }
     .room-tabs {
       display: flex;
@@ -1203,7 +1234,11 @@
       padding: 0.125rem 0.375rem;
       border-radius: 0.25rem;
       text-decoration: underline;
-      text-decoration-color: color-mix(in oklch, var(--primary) 55%, transparent);
+      text-decoration-color: color-mix(
+        in oklch,
+        var(--primary) 55%,
+        transparent
+      );
       text-underline-offset: 3px;
     }
     .status-button:hover {
@@ -1248,10 +1283,18 @@
       background: color-mix(in oklch, var(--primary) 14%, transparent);
       pointer-events: none;
     }
-    .room-pane[data-drop="left"]::after { right: 50%; }
-    .room-pane[data-drop="right"]::after { left: 50%; }
-    .room-pane[data-drop="top"]::after { bottom: 50%; }
-    .room-pane[data-drop="bottom"]::after { top: 50%; }
+    .room-pane[data-drop="left"]::after {
+      right: 50%;
+    }
+    .room-pane[data-drop="right"]::after {
+      left: 50%;
+    }
+    .room-pane[data-drop="top"]::after {
+      bottom: 50%;
+    }
+    .room-pane[data-drop="bottom"]::after {
+      top: 50%;
+    }
   }
 
   /* Compact: tighter panels for a second monitor. */
