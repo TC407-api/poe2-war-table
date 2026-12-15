@@ -78,7 +78,7 @@ export function FactionPicker({
               <span className="font-heading font-semibold">{option.name}</span>
             </button>
             {faction ? (
-              <SourceBadge source={faction.source} sourceRef={faction.ref} />
+              <SourceBadge source={faction.source} />
             ) : null}
           </div>
         );

@@ -189,14 +189,19 @@ export function defaultLayoutFor(width: number, height: number): Layout {
 }
 
 /** The preset a layout's centre matches, for the status bar; null once it has been rearranged. */
+const shape = (layout: Layout) =>
+  JSON.stringify([
+    layout.columns.map((c) => [
+      c.width,
+      c.panes.map((p) => [p.tabs, p.height]),
+    ]),
+    layout.closed,
+  ]);
+
 export function matchingPreset(layout: Layout): PresetId | null {
-  const centre = JSON.stringify([layout.columns, layout.closed]);
-  return (
-    PRESET_IDS.find((id) => {
-      const p = preset(id);
-      return JSON.stringify([p.columns, p.closed]) === centre;
-    }) ?? null
-  );
+  // Which tab is in front is not part of a layout's shape.
+  const centre = shape(layout);
+  return PRESET_IDS.find((id) => shape(preset(id)) === centre) ?? null;
 }
 
 export type Place = { column: number; pane: number };

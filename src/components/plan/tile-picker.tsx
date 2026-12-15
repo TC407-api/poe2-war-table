@@ -118,7 +118,7 @@ export function TilePicker({
                     {chips ? null : (
                       <div className="tile-foot">
                         {unit ? <ClassIcons patch={patch} classIds={unit.classIds} /> : null}
-                        {unit ? <SourceBadge source={unit.source} sourceRef={unit.ref} /> : null}
+                        {unit ? <SourceBadge source={unit.source} /> : null}
                         {inspect ? (
                           <button
                             type="button"

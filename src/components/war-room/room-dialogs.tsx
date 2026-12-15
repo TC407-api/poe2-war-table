@@ -1,6 +1,6 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { Fragment, useId, useState, type ReactNode } from "react";
-import { FactionPicker } from "@/components/plan/faction-picker";
+import { EntityGlyph } from "@/components/plan/unit-glyph";
 import { SourceLegend } from "@/components/source-badge";
 import type { Patch } from "@/lib/game-data/schema";
 import {
@@ -249,14 +249,23 @@ function Welcome({
       <div className="mt-4 flex flex-col gap-5">
         <section className="flex flex-col gap-2">
           <h3 className="text-sm font-medium">Pick your faction</h3>
-          <FactionPicker
-            patch={patch}
-            value={null}
-            onChange={(id) => {
-              onFaction(id);
-              onClose();
-            }}
-          />
+          <div className="faction-picker">
+            {patch.factions.map((faction) => (
+              <div key={faction.id} className="faction-card" data-faction={faction.id}>
+                <button
+                  type="button"
+                  className="faction-card-main"
+                  onClick={() => {
+                    onFaction(faction.id);
+                    onClose();
+                  }}
+                >
+                  <EntityGlyph patch={patch} target={{ kind: "faction", id: faction.id }} className="size-9" />
+                  <span className="font-heading font-semibold">{faction.name}</span>
+                </button>
+              </div>
+            ))}
+          </div>
         </section>
         <form
           className="flex flex-col gap-1.5"

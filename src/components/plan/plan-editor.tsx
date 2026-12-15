@@ -123,7 +123,7 @@ function ShareBar({ plan }: { plan: PlanState }) {
     }
   };
   return (
-    <div className="sticky bottom-0 -mx-4 flex flex-col gap-2 border-t bg-background px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:p-0">
+    <div className="share-bar sticky bottom-0 -mx-4 flex flex-col gap-2 border-t bg-background px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:p-0">
       <div className="flex flex-wrap items-center gap-3">
         <Button type="button" onClick={copy}>
           Copy link
