@@ -158,7 +158,6 @@
       ),
       linear-gradient(oklch(0.16 0.01 60 / 72%), oklch(0.16 0.01 60 / 72%)),
       var(--texture, none);
-
   }
   ::selection {
     background: oklch(0.78 0.12 80 / 35%);
@@ -383,9 +382,9 @@
   }
 }
 
-/* The War Room on /plan. One DOM for every size: from 960px wide it is a
-   grid of resizable columns that fills the window, below that the panels
-   become a deck you swipe through. */
+/* The War Room on /plan. One DOM for every size: from 960px wide it is three
+   zones that fill the window (army rail, panes of tabs, inspector), below
+   that the panels become a deck you swipe through. */
 @layer components {
   .war-room {
     display: flex;
@@ -396,36 +395,50 @@
     height: calc(100dvh - 3.125rem);
     padding: 0.5rem 0.75rem;
   }
+  .war-room-toolbar,
+  .war-room-strip,
+  .war-room-tabs,
+  .war-room-status {
+    flex: none;
+  }
   .war-room-toolbar {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1rem;
   }
   .war-room-controls {
     display: none;
+    flex: 1 1 auto;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     gap: 0.5rem;
-    margin-inline-start: auto;
   }
+  .war-room-controls > :first-child {
+    margin-inline-end: auto;
+  }
+  .war-room-search-phone {
+    margin-inline-start: auto;
+    border: 1px solid var(--border);
+  }
+  /* The phone's bottom tab bar. */
   .war-room-tabs {
     display: flex;
     gap: 0.25rem;
-    overflow-x: auto;
     width: 100%;
   }
   .war-room-tabs button {
+    flex: 1 1 0;
     min-height: 2.75rem;
-    padding-inline: 0.75rem;
     border-radius: 0.375rem;
     font-size: 0.875rem;
     color: var(--muted-foreground);
-    border-bottom: 2px solid transparent;
+    border-top: 2px solid transparent;
   }
   .war-room-tabs button[aria-current="true"] {
     color: var(--foreground);
-    border-bottom-color: var(--primary);
+    border-top-color: var(--primary);
+    background: color-mix(in oklch, var(--card) 85%, transparent);
   }
   .room-chip {
     display: inline-flex;
@@ -441,9 +454,9 @@
     border-color: color-mix(in oklch, var(--primary) 60%, transparent);
   }
   .room-chip[aria-pressed="true"] {
-    color: var(--primary-foreground);
-    background: var(--primary);
-    border-color: var(--primary);
+    color: var(--primary);
+    border-color: color-mix(in oklch, var(--primary) 70%, transparent);
+    background: color-mix(in oklch, var(--primary) 12%, var(--card));
   }
   .room-btn {
     display: inline-grid;
@@ -452,23 +465,55 @@
     height: 2rem;
     border-radius: 0.375rem;
     color: var(--muted-foreground);
-    transition: color 120ms, background-color 120ms, transform 120ms;
+    transition:
+      color 120ms,
+      background-color 120ms;
   }
-  .room-btn:hover {
+  .room-btn:hover:not(:disabled) {
     color: var(--foreground);
     background: var(--muted);
   }
+  .room-btn[aria-pressed="true"] {
+    color: var(--primary);
+    background: color-mix(in oklch, var(--primary) 14%, transparent);
+  }
+  .room-btn:disabled {
+    opacity: 0.45;
+  }
+  .link-button {
+    text-align: start;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--primary) 55%, transparent);
+    text-underline-offset: 3px;
+  }
+  .link-button:hover {
+    color: var(--primary);
+  }
+
+  .war-room-main {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
   .war-room-grid {
     display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
     min-height: 0;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     gap: 0.75rem;
-    flex: 1 1 auto;
   }
   .war-room-column,
-  .war-room-tray {
+  .war-room-tray,
+  .room-pane {
     display: contents;
+  }
+  .room-pane-bar,
+  .war-room-divider,
+  .war-room-status,
+  .war-room-rail {
+    display: none;
   }
   .war-room-panel {
     /* Holds its absolutely placed children (screen-reader text), which would
@@ -480,53 +525,40 @@
     min-height: 0;
     scroll-snap-align: start;
     overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(to bottom, oklch(0.23 0.013 60), var(--card));
   }
-  /* The deck always runs Plan, Counters, Codex, Compare, whatever the desktop layout. */
-  @media (max-width: 959.98px) {
-    .war-room-panel[data-panel="plan"] { order: 1; }
-    .war-room-panel[data-panel="counters"] { order: 2; }
-    .war-room-panel[data-panel="codex"] { order: 3; }
-    .war-room-panel[data-panel="compare"] { order: 4; }
-    /* The strip scrolls sideways rather than squeezing each total to nothing. */
-    .war-room-strip > div { flex: none; }
-  }
-  .war-room-head {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.375rem 0.5rem 0.375rem 0.75rem;
+  .war-room-panel-title {
+    padding: 0.5rem 1rem;
     border-bottom: 1px solid var(--border);
-    background: linear-gradient(to bottom, oklch(0.24 0.014 60 / 70%), transparent);
-  }
-  .war-room-grip,
-  .war-room-head .room-btn[data-move],
-  .war-room-head .room-btn[aria-expanded],
-  .war-room-divider {
-    display: none;
-  }
-  .war-room-actions {
-    /* Moving, collapsing, popping out and closing are desktop tools. */
-    display: none;
-    gap: 0.125rem;
-    margin-inline-start: auto;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    color: var(--primary);
+    outline: none;
   }
   .war-room-body {
     flex: 1 1 auto;
     min-height: 0;
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 1rem;
+    --body-pad: 1rem;
+    padding: var(--body-pad);
+  }
+  /* The share bar sits on the panel's bottom edge, with nothing showing under it. */
+  .war-room-body .share-bar {
+    bottom: calc(-1 * var(--body-pad));
   }
   .war-room-strip {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 0.25rem 1.25rem;
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--border);
     border-radius: 0.5rem;
     background: color-mix(in oklch, var(--card) 85%, transparent);
     font-size: 0.875rem;
-    flex-wrap: nowrap;
     overflow-x: auto;
     white-space: nowrap;
   }
@@ -535,14 +567,446 @@
     outline-offset: 2px;
     border-radius: 0.375rem;
   }
-  .war-room-help {
-    margin: auto;
-    max-width: min(36rem, calc(100vw - 2rem));
+
+  /* The deck always runs Plan, Counters, Codex, Compare, whatever the desktop layout. */
+  @media (max-width: 959.98px) {
+    .war-room-panel[data-panel="plan"] {
+      order: 1;
+    }
+    .war-room-panel[data-panel="counters"] {
+      order: 2;
+    }
+    .war-room-panel[data-panel="codex"] {
+      order: 3;
+    }
+    .war-room-panel[data-panel="compare"] {
+      order: 4;
+    }
+    /* The strip scrolls sideways rather than squeezing each total to nothing. */
+    .war-room-strip > div {
+      flex: none;
+    }
+    /* The inspector is a sheet over the deck. */
+    .war-room-rail[data-side="right"][data-sheet] {
+      display: block;
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 40;
+      max-height: 70dvh;
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: 0.75rem 1rem 1rem;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      box-shadow: 0 -12px 40px oklch(0 0 0 / 70%);
+    }
+  }
+
+  /* Pickers: tiles for units, chips for classes, cards for factions. */
+  .entity-glyph {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    overflow: hidden;
+    border: 1px solid
+      color-mix(in oklch, var(--faction, var(--primary)) 45%, transparent);
+    border-radius: 0.375rem;
+    color: var(--faction, var(--primary));
+    background: radial-gradient(
+      circle at 50% 30%,
+      color-mix(in oklch, var(--faction, var(--primary)) 18%, transparent),
+      oklch(0.18 0.012 60)
+    );
+  }
+  .entity-glyph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap: 0.5rem;
+  }
+  .tile-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+    padding: 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: color-mix(in oklch, var(--card) 60%, transparent);
+    transition:
+      border-color 120ms,
+      background-color 120ms;
+  }
+  .tile:hover {
+    border-color: color-mix(in oklch, var(--primary) 55%, transparent);
+  }
+  .tile[data-picked] {
+    border-color: var(--primary);
+    background: color-mix(in oklch, var(--primary) 10%, var(--card));
+  }
+  .tile[data-selected] {
+    box-shadow: 0 0 0 2px color-mix(in oklch, var(--accent) 70%, transparent);
+  }
+  .tile-main {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    min-height: 2.25rem;
+    text-align: start;
+    border-radius: 0.25rem;
+  }
+  .tile-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .tile-check {
+    flex: none;
+    color: var(--primary);
+  }
+  .tile-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+  }
+  .tile-info {
+    margin-inline-start: auto;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    color: var(--muted-foreground);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .tile-info:hover {
+    color: var(--foreground);
+  }
+  .tile-chip {
+    flex-direction: row;
+    align-items: center;
+    padding: 0.125rem 0.5rem 0.125rem 0.25rem;
+  }
+  .tile-chip input {
+    width: 3.5rem;
+    height: 1.75rem;
+  }
+  .chip-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 1.75rem;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+  }
+  .chip-button:hover {
+    border-color: color-mix(in oklch, var(--primary) 55%, transparent);
+  }
+  .faction-picker {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.5rem;
+  }
+  .faction-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-top: 3px solid
+      color-mix(in oklch, var(--faction, var(--border)) 80%, transparent);
+    border-radius: 0.5rem;
+    background: color-mix(in oklch, var(--card) 60%, transparent);
+  }
+  .faction-card[data-checked] {
+    border-color: var(--primary);
+    border-top-color: var(--faction, var(--primary));
+    background: color-mix(in oklch, var(--primary) 10%, var(--card));
+  }
+  .faction-card-main {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 2.25rem;
+    text-align: start;
+    border-radius: 0.25rem;
+  }
+  .stat-tile {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: color-mix(in oklch, var(--card) 70%, transparent);
+  }
+  .stat-tile > svg {
+    align-self: center;
+    color: var(--primary);
+  }
+  .stat-number {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-unknown {
+    border-style: dashed;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+    background: none;
+  }
+
+  /* The counter matrix: an icon and a word in every cell, colour only on top. */
+  .matrix-scroll {
+    overflow-x: auto;
+  }
+  .matrix {
+    border-collapse: separate;
+    border-spacing: 0.25rem;
+    font-size: 0.8125rem;
+  }
+  .matrix caption {
+    caption-side: top;
+    padding-bottom: 0.25rem;
+  }
+  .matrix th {
+    padding: 0.25rem 0.5rem;
+    font-weight: 500;
+    text-align: start;
+    white-space: nowrap;
+  }
+  .matrix thead th {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+  .matrix td {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    white-space: nowrap;
+  }
+  .matrix-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .matrix td[data-cell="strong"] {
+    color: oklch(0.84 0.13 145);
+    border-color: oklch(0.84 0.13 145 / 45%);
+  }
+  .matrix td[data-cell="weak"] {
+    color: oklch(0.8 0.13 40);
+    border-color: oklch(0.8 0.13 40 / 45%);
+  }
+  .matrix td[data-cell="both"] {
+    color: var(--primary);
+  }
+  .matrix td[data-cell="none"] {
+    color: var(--muted-foreground);
+    border-style: dashed;
+  }
+
+  /* Rails. */
+  .rail-group > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    cursor: pointer;
+    border-top: 1px solid var(--border);
+    padding-top: 0.375rem;
+  }
+  .rail-count {
+    margin-inline-start: auto;
+    padding-inline: 0.375rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    background: var(--muted);
+  }
+  .rail-group-body {
+    padding-block: 0.375rem;
+  }
+  .rail-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 2.25rem;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+  }
+  .rail-row:hover {
+    background: var(--muted);
+  }
+  .inspector-empty {
+    padding: 1.5rem 0.75rem;
+    border: 1px dashed var(--border);
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    text-align: center;
+    color: var(--muted-foreground);
+  }
+  .inspector-facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+  }
+  .inspector-facts dt {
+    color: var(--muted-foreground);
+  }
+
+  /* Dialogs: command search, welcome, layouts, shortcuts. */
+  .room-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: oklch(0.1 0.01 60 / 70%);
+  }
+  .room-dialog {
+    position: fixed;
+    top: 12vh;
+    left: 50%;
+    z-index: 51;
+    width: min(36rem, calc(100vw - 1.5rem));
+    max-height: 80dvh;
+    overflow: auto;
+    padding: 1.25rem;
+    color: var(--foreground);
+    transform: translateX(-50%);
+    outline: none;
+  }
+  .room-dialog[data-wide] {
+    top: 6vh;
+    width: min(44rem, calc(100vw - 1.5rem));
+    max-height: 90dvh;
+  }
+  /* The welcome is a native dialog in the main chunk, so it doesn't wait for the lazy dialog chunk. */
+  .room-welcome {
+    margin: 6vh auto auto;
+    width: min(44rem, calc(100vw - 1.5rem));
+    max-height: 88dvh;
+    overflow: auto;
     padding: 1.25rem;
     color: var(--foreground);
   }
-  .war-room-help::backdrop {
+  .room-welcome::backdrop {
     background: oklch(0.1 0.01 60 / 70%);
+  }
+  .room-search-input {
+    width: 100%;
+    height: 2.75rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--input);
+    border-radius: 0.375rem;
+    background: var(--background);
+    font-size: 1rem;
+  }
+  .room-search-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.5rem;
+  }
+  .room-search-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.5rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .room-search-option[aria-selected="true"] {
+    background: color-mix(in oklch, var(--primary) 16%, transparent);
+    box-shadow: inset 2px 0 0 var(--primary);
+  }
+  .room-search-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+  .room-search-keys kbd {
+    padding: 0.0625rem 0.3125rem;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    font-family: var(--font-mono);
+    background: var(--muted);
+  }
+  .layout-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.625rem;
+  }
+  .layout-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    text-align: start;
+    background: color-mix(in oklch, var(--card) 60%, transparent);
+  }
+  .layout-card:hover {
+    border-color: color-mix(in oklch, var(--primary) 55%, transparent);
+  }
+  .layout-card[aria-pressed="true"] {
+    border-color: var(--primary);
+    background: color-mix(in oklch, var(--primary) 10%, var(--card));
+  }
+  .layout-wire {
+    display: flex;
+    gap: 3px;
+    height: 4.5rem;
+  }
+  .layout-wire > span {
+    display: flex;
+    flex-direction: column;
+    flex-basis: 0;
+    gap: 3px;
+    min-width: 0;
+  }
+  .layout-wire > span > span {
+    display: grid;
+    place-items: center;
+    flex-basis: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 1px;
+    border: 1px solid color-mix(in oklch, var(--primary) 45%, transparent);
+    border-radius: 3px;
+    font-size: 0.5625rem;
+    line-height: 1.1;
+    text-align: center;
+    color: var(--muted-foreground);
+    background: color-mix(in oklch, var(--primary) 7%, transparent);
   }
 
   @media (min-width: 960px) {
@@ -552,21 +1016,31 @@
       min-height: 0;
       padding: 0.5rem 1rem 0;
     }
-    .war-room-tabs {
+    .war-room-tabs,
+    .war-room-search-phone {
       display: none;
-    }
-    .war-room-actions {
-      display: flex;
     }
     .war-room-controls {
       display: flex;
     }
+    .war-room-rail {
+      display: block;
+      flex: 0 0 var(--rail);
+      min-width: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: 0.75rem;
+    }
+    .war-room-rail[data-side="right"]:not([data-open]) {
+      display: none;
+    }
     .war-room-grid {
-      flex: 1 1 auto;
-      height: auto;
       overflow: hidden;
       scroll-snap-type: none;
       gap: 0;
+    }
+    .war-room-tray {
+      display: none;
     }
     .war-room-column {
       display: flex;
@@ -575,36 +1049,135 @@
       min-width: 0;
       min-height: 0;
     }
-    .war-room-tray {
-      display: none;
-    }
-    .war-room-panel {
+    .room-pane {
+      position: relative;
+      display: flex;
+      flex-direction: column;
       flex: var(--grow) 1 0;
       min-height: 2.75rem;
+      overflow: hidden;
     }
-    .war-room-panel[data-collapsed] {
-      flex: none;
-    }
-    .war-room-panel[data-collapsed] .war-room-body {
+    .war-room-column[data-hidden],
+    .room-pane[data-hidden],
+    .war-room[data-max] .war-room-grid .war-room-divider {
       display: none;
     }
-    .war-room-grip,
-    .war-room-head .room-btn[data-move],
-    .war-room-head .room-btn[aria-expanded],
-    .war-room-divider {
-      display: inline-grid;
+    .room-pane-bar {
+      display: flex;
+      align-items: stretch;
+      gap: 0.25rem;
+      padding: 0.25rem 0.25rem 0 0.375rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(
+        to bottom,
+        oklch(0.24 0.014 60 / 70%),
+        transparent
+      );
     }
-    .war-room-head {
+    .room-tabs {
+      display: flex;
+      flex: 1 1 auto;
+      gap: 0.125rem;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .room-tab {
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+      border: 1px solid transparent;
+      border-bottom: 0;
+      border-radius: 0.375rem 0.375rem 0 0;
+      color: var(--muted-foreground);
       cursor: grab;
     }
-    .war-room-head:active {
+    .room-tab:active {
       cursor: grabbing;
     }
-    .war-room-head h2,
-    .war-room-head button {
-      cursor: default;
+    .room-tab:hover {
+      color: var(--foreground);
+    }
+    .room-tab[data-front] {
+      color: var(--primary);
+      border-color: var(--border);
+      background: color-mix(in oklch, var(--primary) 9%, var(--card));
+      box-shadow: inset 0 2px 0 var(--primary);
+    }
+    .room-tab-main {
+      height: 2rem;
+      padding-inline: 0.625rem 0.25rem;
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.025em;
+      cursor: inherit;
+    }
+    .room-tab-close {
+      display: inline-grid;
+      place-items: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      margin-inline-end: 0.25rem;
+      border-radius: 0.25rem;
+      color: var(--muted-foreground);
+    }
+    .room-tab-close svg {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+    .room-tab-close:hover {
+      color: var(--foreground);
+      background: var(--muted);
+    }
+    .room-pane-actions {
+      display: flex;
+      align-items: center;
+      flex: none;
+      gap: 0.125rem;
+      padding-bottom: 0.25rem;
+    }
+    .room-add {
+      position: relative;
+    }
+    .room-add > summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    .room-add > summary::-webkit-details-marker {
+      display: none;
+    }
+    .room-add-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.375rem;
+    }
+    .war-room-panel {
+      flex: 1 1 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+    .room-pane .war-room-panel:not([data-active]) {
+      display: none;
+    }
+    .war-room-panel-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      padding: 0;
+      border: 0;
     }
     .war-room-divider {
+      display: inline-grid;
       flex: none;
       place-items: center;
       touch-action: none;
@@ -637,28 +1210,105 @@
       height: 3px;
       width: 3rem;
     }
+    /* The rail carries the totals; the strip is for when it is folded away. */
+    .war-room[data-left] .war-room-strip {
+      display: none;
+    }
     .war-room-strip {
       overflow: hidden;
     }
-    .war-room[data-dragging] .war-room-panel {
-      transition: box-shadow 120ms;
+    .war-room-status {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem 1rem;
+      min-height: 1.75rem;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
     }
-    .war-room[data-dragging] .war-room-panel[data-panel]:not([data-drop]) {
-      opacity: 0.92;
+    .war-room-status [data-shared] {
+      color: var(--foreground);
     }
-    .war-room-panel[data-drop="before"] { box-shadow: inset 0 3px 0 var(--primary), var(--shadow-panel); }
-    .war-room-panel[data-drop="after"] { box-shadow: inset 0 -3px 0 var(--primary), var(--shadow-panel); }
-    .war-room-panel[data-drop="left"] { box-shadow: inset 3px 0 0 var(--primary), var(--shadow-panel); }
-    .war-room-panel[data-drop="right"] { box-shadow: inset -3px 0 0 var(--primary), var(--shadow-panel); }
+    .status-button {
+      padding: 0.125rem 0.375rem;
+      border-radius: 0.25rem;
+      text-decoration: underline;
+      text-decoration-color: color-mix(
+        in oklch,
+        var(--primary) 55%,
+        transparent
+      );
+      text-underline-offset: 3px;
+    }
+    .status-button:hover {
+      color: var(--foreground);
+      background: var(--muted);
+    }
+    .status-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      min-width: 0;
+      margin-inline-start: auto;
+    }
+    .status-tip > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-tip-close {
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 0.25rem;
+    }
+    .status-tip-close svg {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+    .status-tip-close:hover {
+      color: var(--foreground);
+      background: var(--muted);
+    }
+    /* Where a dragged tab will land. */
+    .room-pane[data-drop]::after {
+      content: "";
+      position: absolute;
+      z-index: 10;
+      inset: 0;
+      border: 2px solid var(--primary);
+      border-radius: inherit;
+      background: color-mix(in oklch, var(--primary) 14%, transparent);
+      pointer-events: none;
+    }
+    .room-pane[data-drop="left"]::after {
+      right: 50%;
+    }
+    .room-pane[data-drop="right"]::after {
+      left: 50%;
+    }
+    .room-pane[data-drop="top"]::after {
+      bottom: 50%;
+    }
+    .room-pane[data-drop="bottom"]::after {
+      top: 50%;
+    }
   }
 
   /* Compact: tighter panels for a second monitor. */
   .war-room[data-density="compact"] .war-room-body {
-    padding: 0.625rem 0.75rem;
+    --body-pad: 0.625rem;
+    padding: var(--body-pad) 0.75rem;
     font-size: 0.875rem;
   }
   .war-room[data-density="compact"] .war-room-body > div {
     gap: 1rem;
+  }
+  .war-room[data-density="compact"] .tile-grid {
+    grid-template-columns: repeat(auto-fill, minmax(9.75rem, 1fr));
+    gap: 0.375rem;
   }
 
   @media (pointer: coarse) {
@@ -666,8 +1316,27 @@
       width: 2.75rem;
       height: 2.75rem;
     }
-    .room-chip {
+    .room-chip,
+    .tile-main,
+    .faction-card-main,
+    .rail-row,
+    .room-search-option {
       min-height: 2.75rem;
+    }
+    .tile-info,
+    .chip-button {
+      min-height: 2.75rem;
+      padding-inline: 0.625rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .war-room *,
+    .war-room *::after,
+    .room-dialog * {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
     }
   }
 }
