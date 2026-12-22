@@ -50,7 +50,8 @@ The schema is `src/lib/game-data/schema.ts` (Zod; the TypeScript types are infer
 - An empty `Cost[]` means the cost is not known yet. It never means free. Free is an explicit
   amount of 0. Totals report an empty cost list as unknown.
 - A building level's `cost` is the cost of that level alone, so a level-3 building costs
-  levels 1 to 3 added up. A level's `produces` describes the building at that level.
+  levels 1 to 3 added up. A level's `produces` lists the troops that level
+  unlocks or changes, and troops from lower levels carry over.
 - Every reference (`factionId`, `classIds`, `unitId`, `buildingId`, `resourceId`, `EntityRef`)
   must point at something in the same patch. `npm run validate:data` checks this.
 - Records people submit (battle reports, corrections) store `Realm` (`pc`, `xbox`, `sony`) and

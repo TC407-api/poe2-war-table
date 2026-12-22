@@ -171,6 +171,17 @@ describe("totals", () => {
     expect(troops.map(formatTroopTotal)).toEqual(["8 Paladin", "Skeleton: unknown"]);
   });
 
+  it("keeps the troops of lower levels when a higher level only adds to the building", () => {
+    const patch = patches["v1-0-0"];
+    const made = (buildingId: string, level: number) =>
+      totalTroopsProduced(patch, [{ buildingId, level }]).map((t) => t.unitId);
+    // Level 2 makes training cheaper and lists no troop of its own.
+    expect(made("red-guard-barracks", 2)).toEqual(["faridun-heavy-infantry"]);
+    // Level 3 lists only the troop it unlocks.
+    expect(made("barracks", 3)).toEqual(["ezomyte-soldier", "ezomyte-champion"]);
+    expect(made("barracks", 1)).toEqual(["ezomyte-soldier"]);
+  });
+
   it("marks totals unknown for missing army units, buildings, levels, and upgrades", () => {
     const army = totalArmyCosts(fixturePatch, [{ unitId: "missing", count: 2 }]);
     expect(formatCostTotal(army.recruit)).toBe("unknown");
