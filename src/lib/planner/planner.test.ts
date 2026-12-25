@@ -171,6 +171,17 @@ describe("totals", () => {
     expect(troops.map(formatTroopTotal)).toEqual(["8 Paladin", "Skeleton: unknown"]);
   });
 
+  it("keeps the troops of lower levels when a higher level only adds to the building", () => {
+    const patch = patches["v1-0-0"];
+    const made = (buildingId: string, level: number) =>
+      totalTroopsProduced(patch, [{ buildingId, level }]).map((t) => t.unitId);
+    // Level 2 makes training cheaper and lists no troop of its own.
+    expect(made("red-guard-barracks", 2)).toEqual(["faridun-heavy-infantry"]);
+    // Level 3 lists only the troop it unlocks.
+    expect(made("barracks", 3)).toEqual(["ezomyte-soldier", "ezomyte-champion"]);
+    expect(made("barracks", 1)).toEqual(["ezomyte-soldier"]);
+  });
+
   it("marks totals unknown for missing army units, buildings, levels, and upgrades", () => {
     const army = totalArmyCosts(fixturePatch, [{ unitId: "missing", count: 2 }]);
     expect(formatCostTotal(army.recruit)).toBe("unknown");
@@ -295,6 +306,29 @@ describe("share links", () => {
     expect((await decodePlan(unknownPatch, getFixturePatch)).ok).toBe(false);
     const unknownUnit = await encodePlan({ ...plan, army: [{ unitId: "dragon", count: 1 }] });
     expect((await decodePlan(unknownUnit, getFixturePatch)).ok).toBe(false);
+  });
+
+  it.each<[string, Partial<PlanState>]>([
+    ["army unit", { army: [{ unitId: "paladin", count: 1 }, { unitId: "paladin", count: 2 }] }],
+    ["enemy pick", { enemy: [{ kind: "unitClass", id: "undead", count: 1 }, { kind: "unitClass", id: "undead", count: 2 }] }],
+    ["building", { stronghold: [{ buildingId: "barracks", level: 1 }, { buildingId: "barracks", level: 2 }] }],
+    ["upgrade", { upgrades: ["sharp-swords", "sharp-swords"] }],
+  ])("rejects a link that lists the same %s twice, which would count its cost twice", async (_, repeated) => {
+    const param = await encodePlan({ ...plan, ...repeated });
+    expect(await decodePlan(param, getFixturePatch)).toMatchObject({ ok: false });
+  });
+
+  it("accepts a unit and a class with the same id as two enemy picks", async () => {
+    const sameId = {
+      ...fixturePatch,
+      units: [...fixturePatch.units, { ...fixturePatch.units[1], id: "undead", name: "Undead" }],
+    };
+    const enemy: PlanState["enemy"] = [
+      { kind: "unitClass", id: "undead", count: 1 },
+      { kind: "unit", id: "undead", count: 1 },
+    ];
+    const result = await decodePlan(await encodePlan({ ...plan, enemy }), () => sameId);
+    expect(result.ok).toBe(true);
   });
 
   it("decodes a link pinned to an older patch on that patch", async () => {

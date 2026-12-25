@@ -72,9 +72,23 @@ function findUnknownIds(plan: PlanState, patch: Patch): string[] {
   return problems;
 }
 
+/** The app lists each thing once. A repeat in a link would count its cost twice. */
+function findRepeats(plan: PlanState): string[] {
+  const lists = {
+    army: plan.army.map((entry) => entry.unitId),
+    enemy: plan.enemy.map((entry) => `${entry.kind}:${entry.id}`),
+    stronghold: plan.stronghold.map((entry) => entry.buildingId),
+    upgrades: plan.upgrades,
+  };
+  return Object.entries(lists)
+    .filter(([, keys]) => new Set(keys).size !== keys.length)
+    .map(([name]) => `${name} lists the same thing twice`);
+}
+
 /**
  * Checks an untrusted value: it must be a PlanState of a known version, its
- * patch must exist, and every id in it must exist in that patch.
+ * patch must exist, every id in it must exist in that patch, and nothing may
+ * be listed twice.
  */
 export function checkPlanState(input: unknown, getPatch: PatchLookup): PlanCheck {
   const parsed = PlanState.safeParse(input);
@@ -84,7 +98,7 @@ export function checkPlanState(input: unknown, getPatch: PatchLookup): PlanCheck
   const plan = parsed.data;
   const patch = getPatch(plan.patch);
   if (!patch) return { ok: false, problems: [`unknown patch "${plan.patch}"`] };
-  const problems = findUnknownIds(plan, patch);
+  const problems = [...findUnknownIds(plan, patch), ...findRepeats(plan)];
   if (!problems.length) {
     const compatible = selectFaction(patch, plan, plan.factionId);
     if (compatible.army.length !== plan.army.length || compatible.stronghold.length !== plan.stronghold.length
