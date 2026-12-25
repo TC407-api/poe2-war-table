@@ -9,15 +9,25 @@ import { selectFaction, type PlanState } from "@/lib/game-data/share-state";
 import { adviseAgainst, findWeaknesses } from "@/lib/planner/counters";
 import { PLAN_PARAM, PlanTooLargeError } from "@/lib/planner/share-url";
 import {
-  formatCostTotal,
   formatTroopTotal,
   totalArmyCosts,
   totalStrongholdCosts,
   totalTroopsProduced,
 } from "@/lib/planner/totals";
 import { AdviceList, WeaknessList } from "./counter-advice";
-import { fieldClass, PickList } from "./pick-list";
-import { armyGroups, armyPicks, editArmy, editEnemy, enemyGroups, enemyPicks } from "./plan-options";
+import { CostTiles } from "./cost-tiles";
+import { CounterMatrix } from "./counter-matrix";
+import { FactionPicker } from "./faction-picker";
+import {
+  armyGroups,
+  armyPicks,
+  editArmy,
+  editEnemy,
+  enemyGroups,
+  enemyPicks,
+  parseEnemyValue,
+} from "./plan-options";
+import { TilePicker } from "./tile-picker";
 import { ShortLinkButton } from "./short-link-button";
 import { StrongholdSection } from "./stronghold-section";
 import { planToParam } from "./use-plan-url";
@@ -113,7 +123,7 @@ function ShareBar({ plan }: { plan: PlanState }) {
     }
   };
   return (
-    <div className="sticky bottom-0 -mx-4 flex flex-col gap-2 border-t bg-background px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:p-0">
+    <div className="share-bar sticky bottom-0 -mx-4 flex flex-col gap-2 border-t bg-background px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:p-0">
       <div className="flex flex-wrap items-center gap-3">
         <Button type="button" onClick={copy}>
           Copy link
@@ -138,21 +148,28 @@ function Totals({ patch, plan }: { patch: Patch; plan: PlanState }) {
   const troops = totalTroopsProduced(patch, plan.stronghold);
   const hasBuildingData = patch.buildings.length + patch.upgrades.length > 0;
   return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">
-      <dt className="font-medium">Army, to recruit</dt>
-      <dd>{formatCostTotal(army.recruit)}</dd>
-      <dt className="font-medium">Army, to fight</dt>
-      <dd>{formatCostTotal(army.fight)}</dd>
-      <dt className="font-medium">Stronghold</dt>
-      <dd>{hasBuildingData ? formatCostTotal(totalStrongholdCosts(patch, plan)) : NO_BUILDING_DATA}</dd>
-      <dt className="font-medium">Troops produced</dt>
-      <dd>
-        {hasBuildingData
-          ? troops.length > 0
-            ? troops.map(formatTroopTotal).join("; ")
-            : "none"
-          : NO_BUILDING_DATA}
-      </dd>
+    <dl className="flex flex-col gap-3 text-sm">
+      <CostTiles label="Army, to recruit" total={army.recruit} />
+      <CostTiles label="Army, to fight" total={army.fight} />
+      {hasBuildingData ? (
+        <CostTiles label="Stronghold" total={totalStrongholdCosts(patch, plan)} />
+      ) : null}
+      <div className="flex flex-col gap-1.5">
+        <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          Troops produced
+        </dt>
+        <dd>
+          {hasBuildingData ? (
+            troops.length > 0 ? (
+              troops.map(formatTroopTotal).join("; ")
+            ) : (
+              "none"
+            )
+          ) : (
+            <span className="stat-tile stat-unknown">{NO_BUILDING_DATA}</span>
+          )}
+        </dd>
+      </div>
     </dl>
   );
 }
@@ -164,29 +181,22 @@ export function PlanSections({ plan, patch, update }: PlanProps) {
   return (
     <div className="flex flex-col gap-6">
       <Section title="Faction">
-        <label className="flex flex-col gap-1 text-sm font-medium">
-          Your faction
-          <select
-            className={`${fieldClass} w-full sm:w-fit`}
-            value={plan.factionId ?? ""}
-            onChange={(e) => update(selectFaction(patch, plan, e.target.value || null))}
-          >
-            <option value="">Not picked yet</option>
-            {patch.factions.map((faction) => (
-              <option key={faction.id} value={faction.id}>
-                {faction.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <FactionPicker
+          patch={patch}
+          value={plan.factionId}
+          onChange={(id) => update(selectFaction(patch, plan, id))}
+        />
       </Section>
 
       <Section title="Your army">
-        <PickList
-          label="Add a unit"
+        <TilePicker
+          label="Your army"
+          patch={patch}
           groups={armyGroups(patch, plan.factionId)}
           picks={armyPicks(patch, plan.army)}
-          emptyText="No units yet."
+          resolve={(id) => ({ kind: "unit", id })}
+          emptyText="No units yet. Click a unit to add it."
+          addPhrase="to your army"
           onAdd={(id) => update({ ...plan, army: editArmy(plan.army, id, 1) })}
           onCount={(id, count) => update({ ...plan, army: editArmy(plan.army, id, count) })}
           onRemove={(id) => update({ ...plan, army: editArmy(plan.army, id, null) })}
@@ -211,11 +221,14 @@ export function CounterSections({ plan, patch, update }: PlanProps) {
   return (
     <div className="flex flex-col gap-6">
       <Section title="The enemy">
-        <PickList
-          label="Add an enemy unit or class"
+        <TilePicker
+          label="The enemy"
+          patch={patch}
           groups={enemyGroups(patch)}
           picks={enemyPicks(patch, plan.enemy)}
-          emptyText="No enemies yet."
+          resolve={parseEnemyValue}
+          emptyText="No enemies yet. Click a class or a unit you expect to face."
+          addPhrase="as an enemy"
           onAdd={(value) => update({ ...plan, enemy: editEnemy(plan.enemy, value, 1) })}
           onCount={(value, count) => update({ ...plan, enemy: editEnemy(plan.enemy, value, count) })}
           onRemove={(value) => update({ ...plan, enemy: editEnemy(plan.enemy, value, null) })}
@@ -223,6 +236,7 @@ export function CounterSections({ plan, patch, update }: PlanProps) {
       </Section>
 
       <Section title="Counter advice">
+        <CounterMatrix patch={patch} plan={plan} />
         <AdviceList advice={adviseAgainst(patch, plan.enemy)} />
         <WeaknessList matchups={findWeaknesses(patch, plan.army.map((a) => a.unitId))} />
       </Section>
