@@ -176,7 +176,7 @@ export const BuildingLevel = z.strictObject({
   level: z.int().positive(),
   /** The cost of this level alone, not the running total. */
   cost: z.array(Cost),
-  /** What the building produces at this level. */
+  /** The troops this level unlocks or changes. Troops from lower levels carry over. */
   produces: z.array(
     z.strictObject({
       unitId: Id,
