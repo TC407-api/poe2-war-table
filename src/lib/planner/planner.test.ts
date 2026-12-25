@@ -297,6 +297,29 @@ describe("share links", () => {
     expect((await decodePlan(unknownUnit, getFixturePatch)).ok).toBe(false);
   });
 
+  it.each<[string, Partial<PlanState>]>([
+    ["army unit", { army: [{ unitId: "paladin", count: 1 }, { unitId: "paladin", count: 2 }] }],
+    ["enemy pick", { enemy: [{ kind: "unitClass", id: "undead", count: 1 }, { kind: "unitClass", id: "undead", count: 2 }] }],
+    ["building", { stronghold: [{ buildingId: "barracks", level: 1 }, { buildingId: "barracks", level: 2 }] }],
+    ["upgrade", { upgrades: ["sharp-swords", "sharp-swords"] }],
+  ])("rejects a link that lists the same %s twice, which would count its cost twice", async (_, repeated) => {
+    const param = await encodePlan({ ...plan, ...repeated });
+    expect(await decodePlan(param, getFixturePatch)).toMatchObject({ ok: false });
+  });
+
+  it("accepts a unit and a class with the same id as two enemy picks", async () => {
+    const sameId = {
+      ...fixturePatch,
+      units: [...fixturePatch.units, { ...fixturePatch.units[1], id: "undead", name: "Undead" }],
+    };
+    const enemy: PlanState["enemy"] = [
+      { kind: "unitClass", id: "undead", count: 1 },
+      { kind: "unit", id: "undead", count: 1 },
+    ];
+    const result = await decodePlan(await encodePlan({ ...plan, enemy }), () => sameId);
+    expect(result.ok).toBe(true);
+  });
+
   it("decodes a link pinned to an older patch on that patch", async () => {
     const old = { ...plan, patch: "fixture-1" };
     const result = await decodePlan(await encodePlan(old), getFixturePatch);
