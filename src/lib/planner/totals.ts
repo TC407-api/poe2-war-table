@@ -1,4 +1,4 @@
-import type { Cost, Patch } from "@/lib/game-data/schema";
+import type { Building, Cost, Patch } from "@/lib/game-data/schema";
 import type { PlanState } from "@/lib/game-data/share-state";
 
 /**
@@ -70,13 +70,25 @@ export function totalStrongholdCosts(
   return total;
 }
 
-/** The troops the buildings produce, read from each building's chosen level. */
+/**
+ * The troops a building makes at a level. A level lists only the troops it
+ * unlocks or changes, so each troop is read from the highest level, up to the
+ * chosen one, that lists it.
+ */
+function producedAt(building: Building | undefined, level: number): Building["levels"][number]["produces"] {
+  if (!building?.levels.some((l) => l.level === level)) return [];
+  const byUnit = new Map<string, Building["levels"][number]["produces"][number]>();
+  const reached = building.levels.filter((l) => l.level <= level).sort((a, b) => a.level - b.level);
+  for (const made of reached.flatMap((l) => l.produces)) byUnit.set(made.unitId, made);
+  return [...byUnit.values()];
+}
+
+/** The troops the buildings produce at their chosen levels. */
 export function totalTroopsProduced(patch: Patch, stronghold: PlanState["stronghold"]): TroopTotal[] {
   const totals = new Map<string, TroopTotal>();
   for (const { buildingId, level } of stronghold) {
     const building = patch.buildings.find((b) => b.id === buildingId);
-    const produces = building?.levels.find((l) => l.level === level)?.produces ?? [];
-    for (const { unitId, amount } of produces) {
+    for (const { unitId, amount } of producedAt(building, level)) {
       const name = patch.units.find((u) => u.id === unitId)?.name ?? unitId;
       const line = totals.get(unitId) ?? { unitId, name, known: 0, hasUnknown: false };
       if (amount.value === null) line.hasUnknown = true;
