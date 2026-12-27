@@ -25,7 +25,7 @@ export type PlanView = {
   unreadable: boolean;
 };
 
-function isEmptyPlan(plan: PlanState): boolean {
+export function isEmptyPlan(plan: PlanState): boolean {
   const { factionId, army, enemy, stronghold, upgrades } = plan;
   return factionId === null && army.length + enemy.length + stronghold.length + upgrades.length === 0;
 }

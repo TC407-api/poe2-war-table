@@ -72,3 +72,55 @@ export function allArt(): ArtRef[] {
     ...Object.values(FALLBACK_ART),
   ].filter((ref): ref is ArtRef => ref !== undefined);
 }
+
+/**
+ * Icons are drawn by hand in `src/components/icons/game-icons.tsx`; this only
+ * says which drawing goes with which class or resource id. An id with no
+ * entry, such as one a later patch adds, gets the generic icon.
+ */
+export const ICON_NAMES = [
+  "helm",
+  "skull",
+  "shield",
+  "bow",
+  "person",
+  "sword",
+  "arrow",
+  "feather",
+  "paw",
+  "mountain",
+  "coins",
+  "crate",
+  "gem",
+  "hammer",
+  "generic",
+] as const;
+export type IconName = (typeof ICON_NAMES)[number];
+export type EntityIconKind = "classes" | "resources";
+
+export const FALLBACK_ICON: IconName = "generic";
+
+export const ENTITY_ICONS: Record<EntityIconKind, Record<string, IconName>> = {
+  classes: {
+    knight: "helm",
+    undead: "skull",
+    shield: "shield",
+    archer: "bow",
+    human: "person",
+    melee: "sword",
+    ranged: "arrow",
+    lightweight: "feather",
+    beast: "paw",
+    gargantuan: "mountain",
+  },
+  resources: {
+    gold: "coins",
+    supplies: "crate",
+    jade: "gem",
+    "building-cost": "hammer",
+  },
+};
+
+export function iconFor(kind: EntityIconKind, id: string): IconName {
+  return ENTITY_ICONS[kind][id] ?? FALLBACK_ICON;
+}

@@ -12,6 +12,7 @@ import {
 import type { PlanProps } from "@/components/plan/plan-editor";
 import type { Patch, Unit } from "@/lib/game-data/schema";
 import { findStrengths, findWeaknesses } from "@/lib/planner/counters";
+import { useRoom } from "./room-context";
 
 export const CODEX_SEARCH_ID = "war-room-codex-search";
 
@@ -59,6 +60,7 @@ export function CodexPanel({ plan, patch, update }: PlanProps) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   const statusId = useId();
+  const { inspect } = useRoom();
   const units = searchUnits(patch, query);
   const inArmy = new Set(plan.army.map((a) => a.unitId));
   const inEnemy = new Set(
@@ -128,7 +130,13 @@ export function CodexPanel({ plan, patch, update }: PlanProps) {
                 className="codex-row rounded-md border border-border/60 bg-card/40 p-2"
               >
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-medium">{unit.name}</span>
+                  <button
+                    type="button"
+                    className="link-button font-medium"
+                    onClick={() => inspect?.({ kind: "unit", id: unit.id })}
+                  >
+                    {unit.name}
+                  </button>
                   <SourceBadge source={unit.source} sourceRef={unit.ref} />
                   <span className="text-xs text-muted-foreground">
                     {factionName(patch, unit)}
