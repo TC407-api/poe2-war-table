@@ -49,6 +49,7 @@ import {
   PANEL_IDS,
   PANEL_LABELS,
   parseLayout,
+  pinHolds,
   preset,
   PRESET_LABELS,
   RAIL_MAX,
@@ -261,16 +262,18 @@ export function WarRoom() {
 
   const inspect = useCallback(
     (target: Target) => {
-      if (pinned)
+      const shown = { desktop: isDesktop(), rail: layout.right.open, sheet };
+      if (pinHolds(pinned, shown))
         return setAnnouncement(
           "The inspector is pinned. Unpin it to see something else.",
         );
+      setPinned(false);
       setSelected(target);
       setSheet(true);
       if (isDesktop() && !layout.right.open)
         commit(setRail(layout, "right", { open: true }));
     },
-    [commit, layout, pinned],
+    [commit, layout, pinned, sheet],
   );
   const room = useMemo(() => ({ inspect, selected }), [inspect, selected]);
 

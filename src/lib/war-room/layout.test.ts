@@ -18,6 +18,7 @@ import {
   openPanels,
   PANEL_IDS,
   parseLayout,
+  pinHolds,
   preset,
   PRESET_IDS,
   railsFor,
@@ -352,5 +353,20 @@ describe("describePosition", () => {
       "Compare is closed.",
     );
     expect(locate(preset("plan-focus"), "counters")).toEqual({ column: 1, pane: 0, tab: 1 });
+  });
+});
+
+describe("the inspector pin", () => {
+  it("holds only while the inspector is on screen", () => {
+    expect(pinHolds(true, { desktop: true, rail: true, sheet: false })).toBe(true);
+    expect(pinHolds(true, { desktop: false, rail: false, sheet: true })).toBe(true);
+    expect(pinHolds(false, { desktop: true, rail: true, sheet: true })).toBe(false);
+  });
+
+  it("lets the next click through once a pinned inspector is hidden", () => {
+    // A phone's sheet is closed although the saved desktop rail is still open.
+    expect(pinHolds(true, { desktop: false, rail: true, sheet: false })).toBe(false);
+    // Hiding the desktop rail with its toggle leaves the sheet flag set.
+    expect(pinHolds(true, { desktop: true, rail: false, sheet: true })).toBe(false);
   });
 });

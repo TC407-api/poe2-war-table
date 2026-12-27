@@ -630,3 +630,14 @@ export function describePosition(layout: Layout, id: PanelId): string {
 function ordinal(n: number): string {
   return ["first", "second", "third", "fourth"][n - 1] ?? `number ${n}`;
 }
+
+/**
+ * A pin only holds while the inspector is on screen. Phones show it as a sheet
+ * and ignore the rail, so a hidden pinned inspector must give way to the next click.
+ */
+export function pinHolds(
+  pinned: boolean,
+  shown: { desktop: boolean; rail: boolean; sheet: boolean },
+): boolean {
+  return pinned && (shown.desktop ? shown.rail : shown.sheet);
+}
